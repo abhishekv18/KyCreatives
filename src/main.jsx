@@ -25,12 +25,16 @@ import "./styles/partners.css";
 import "./styles/rhythm.css";
 
 import App from "./App";
+import { trackContactClicks } from "./lib/analytics";
 
 // A refresh always opens at the top of the page, rather than where the
 // browser last left it; links to an #anchor still land on their section.
 if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
 if (!window.location.hash) window.scrollTo(0, 0);
 window.addEventListener("beforeunload", () => window.scrollTo(0, 0));
+
+// phone, email and WhatsApp clicks are reported to analytics once it is installed
+trackContactClicks();
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

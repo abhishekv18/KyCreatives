@@ -51,7 +51,7 @@ const sections = [
           <dt>Usage data</dt>
           <dd>Data collected automatically when the website is used, such as the duration of a page visit.</dd>
           <dt>Website</dt>
-          <dd>KY Creatives, accessible from https://kycreatives.com/</dd>
+          <dd>KY Creatives, accessible from https://www.kycreatives.com/</dd>
           <dt>You</dt>
           <dd>The individual using the website, or the company or legal entity on whose behalf they use it.</dd>
         </dl>

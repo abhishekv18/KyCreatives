@@ -7,12 +7,17 @@ import { ArrowUpRight, ArrowRight, ArrowUp, Phone, MapPin } from "lucide-react";
 import { WhatsAppMark } from "../ui/WhatsAppButton";
 import Logo from "../ui/Logo";
 import SocialIcon from "../ui/SocialIcon";
-import { allServices as services } from "../../data/services";
+import { services as liveServices } from "../../data/services";
 import { company, social, legalNav } from "../../data/site";
 
 // Read once when the app loads; the copyright year follows the visitor's clock.
 const YEAR = new Date().getFullYear();
 const MARK = "KY Creatives";
+
+// The core service pages, in the order the homepage presents them.
+const FOOTER_SERVICES = ["web-apps-websites", "d2c", "mobile-apps", "portals"]
+  .map((slug) => liveServices.find((s) => s.slug === slug))
+  .filter(Boolean);
 
 // Glides back to the top of the page, then moves keyboard focus there too.
 function backToTop() {
@@ -117,8 +122,8 @@ export default function Footer() {
           <div className="footer__brand">
             <Logo size={26} />
             <p>
-              An international digital development partner, designing and developing e-commerce platforms, mobile
-              applications and custom software for businesses worldwide since {company.foundedYear}.
+              KY Creatives is a website and software development company building e-commerce platforms, mobile applications
+              and custom digital products for businesses worldwide.
             </p>
           </div>
 
@@ -146,7 +151,7 @@ export default function Footer() {
           <nav className="footer__col footer__col--services" aria-label="Footer: services">
             <h2 className="footer__h t-meta">Services</h2>
             <ul role="list">
-              {services.map((s) => (
+              {FOOTER_SERVICES.map((s) => (
                 <li key={s.slug}>
                   <Link to={s.path}>{s.name}</Link>
                 </li>

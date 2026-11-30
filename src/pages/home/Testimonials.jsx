@@ -116,7 +116,7 @@ export default function Testimonials() {
         <div className="reviews__head">
           <p className="kicker t-meta">Client reviews</p>
           <div id="reviews-title">
-            <SplitHeading as="h2" className="reviews__title" lines={["In their", "own words."]} />
+            <SplitHeading as="h2" className="reviews__title" lines={["What clients say", "about working with us."]} />
           </div>
           <p className="reviews__sources t-muted" data-reveal="up">
             Words from the businesses we have designed and built for, published just as they wrote them.

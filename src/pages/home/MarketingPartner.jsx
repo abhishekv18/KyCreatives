@@ -17,14 +17,15 @@ export default function MarketingPartner() {
     <section className="mkp" data-tone="light" aria-labelledby="mkp-title">
       <div className="container">
         <div className="mkp__head">
-          <p className="kicker kicker--dusk t-meta">Our marketing partner</p>
+          <p className="kicker kicker--dusk t-meta">A connected growth partner</p>
           <div>
             <div id="mkp-title">
-              <SplitHeading as="h2" className="mkp__title" lines={["The marketing behind", "the launch."]} />
+              <SplitHeading as="h2" className="mkp__title" lines={["Development is the foundation.", "Growth is the next step."]} />
             </div>
           </div>
           <p className="mkp__side t-muted" data-reveal="up">
-            We build the software and technology, and BrandGap brings the right people to it, so launch day is only the start.
+            For businesses that need more than a digital product, we can connect the build with brand, content and
+            performance marketing through our specialist partner, BrandGap.
           </p>
         </div>
 
@@ -40,8 +41,8 @@ export default function MarketingPartner() {
             </p>
             <p className="mkp__tagline">Where brand becomes growth.</p>
             <p className="mkp__body">
-              A website can only sell to the people who reach it. BrandGap is the growth agency we work with to bring them
-              there, helping D2C, e-commerce and service businesses grow.
+              A website can only sell to the people who reach it. BrandGap is an independent growth agency and our
+              specialist marketing partner, helping D2C, e-commerce and service businesses grow.
             </p>
             <p className="mkp__body">A good store and good media, planned together from the first conversation.</p>
             <ul role="list" className="mkp__services">
@@ -50,7 +51,7 @@ export default function MarketingPartner() {
               ))}
             </ul>
             <a className="mkp__link" href={PARTNER.liveUrl} target="_blank" rel="noopener noreferrer">
-              Visit BrandGap
+              Explore BrandGap
               <ArrowUpRight size={18} strokeWidth={1.75} aria-hidden="true" />
               <span className="sr-only"> (opens in a new tab)</span>
             </a>

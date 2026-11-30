@@ -20,9 +20,12 @@ import ContactCTA from "../components/ui/ContactCTA";
 */
 export default function Home() {
   usePageMeta({
-    title: null,
+    fullTitle: "Website & Software Development Company | KY Creatives",
     description:
-      "KY Creatives designs and develops e-commerce platforms, mobile applications and custom software for businesses worldwide. Discuss your next digital project with our team.",
+      "KY Creatives designs and develops e-commerce websites, mobile apps and custom software for ambitious businesses worldwide.",
+    ogTitle: "Website, E-commerce & Application Development | KY Creatives",
+    ogDescription:
+      "Explore e-commerce websites, mobile applications and custom software built by KY Creatives for growing businesses.",
   });
 
   return (
@@ -41,7 +44,10 @@ export default function Home() {
       <Partners />
       <Positioning />
       <MarketingPartner />
-      <ContactCTA />
+      <ContactCTA
+        lines={["Have a website, app or", "software project in mind?"]}
+        lead="Tell us what your business needs to build. Share a few details and our team will discuss the next steps with you."
+      />
     </>
   );
 }

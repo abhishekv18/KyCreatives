@@ -2366,3 +2366,46 @@
   background-size: 170.76% 100%;
   background-position: 100% 0;
 }
+
+/* Who we are: the heading is the large statement, with a short description
+   beneath it in the same column */
+.manifesto__body {
+  display: grid;
+  gap: clamp(1rem, 2vw, var(--s-4));
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  .manifesto__body {
+    grid-column: 3 / span 9;
+  }
+}
+
+.manifesto__body .manifesto__text {
+  grid-column: auto;
+  margin: 0;
+}
+
+/* compound words such as "E-commerce" never break at their hyphen */
+.nobr {
+  white-space: nowrap;
+}
+
+.manifesto__copy {
+  max-width: 62ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--text-muted);
+}
+
+/* Hero H1: three set lines, each kept on one row. The size never exceeds what
+   fits the longest line ("Application Development", about 12.2em) inside the
+   page gutters, and the measure is wide enough to hold it. */
+.hero__title.hero__title--long {
+  max-width: 12.6em;
+  font-size: min(clamp(2.25rem, 0.85rem + 3.9vw, 4.25rem), calc((100vw - 2 * var(--gutter)) / 12.5));
+}
+
+.hero__title--long .split-line > span {
+  white-space: nowrap;
+}

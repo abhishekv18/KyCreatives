@@ -1,7 +1,7 @@
 import SplitHeading from "../../components/ui/SplitHeading";
 
 /*
-  The platforms the studio builds on, as a slow, continuous slider of
+  The platforms the studio builds with (not a claim of official partnership), as a slow, continuous slider of
   full-colour logos on white cards that keeps moving; with reduced motion it
   becomes a still, wrapping set.
 */
@@ -32,21 +32,22 @@ export default function TechPartners() {
   return (
     <section className="tps" data-tone="light" aria-labelledby="tps-title">
       <div className="container tps__head">
-        <p className="kicker kicker--dusk t-meta">Our technology partners</p>
+        <p className="kicker kicker--dusk t-meta">Platforms we build with</p>
         <div>
           <div id="tps-title">
-            <SplitHeading as="h2" className="tps__title" lines={["Built on platforms", "the world trusts."]} />
+            <SplitHeading as="h2" className="tps__title" lines={["Built with the platforms", "that power modern businesses."]} />
           </div>
         </div>
         <div className="tps__side" data-reveal="up">
           <p className="t-muted">
-            Hosting, checkout, payments and growth tools we build with every day, chosen for speed, security and scale.
+            We work with established e-commerce, hosting, payment and digital tools to build reliable experiences around
+            each business’s needs.
           </p>
         </div>
       </div>
 
       <div className="tps__rail">
-        <ul role="list" className="tps__track" aria-label="Technology partner logos">
+        <ul role="list" className="tps__track" aria-label="Platforms and tools we build with">
           {PARTNERS.map((p) => (
             <Card key={p.name} p={p} />
           ))}

@@ -1,3 +1,4 @@
+import { track } from "./analytics";
 /* Every form on the site sends through Web3Forms, which delivers each
    submission to the inbox the access key was created for
    (contact@kycreatives.com). The key is public by design: it can only send
@@ -76,7 +77,10 @@ export async function sendEnquiry({ kind = "enquiry", subject, botcheck = false,
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.success) throw new Error(data.message || "Send failed");
 
-  // bots caught by the trap never reach the sheet
-  if (!botcheck) await toSheet(kind, row);
+  // bots caught by the trap never reach the sheet or the analytics
+  if (!botcheck) {
+    track("generate_lead", { form: kind });
+    await toSheet(kind, row);
+  }
   return data;
 }

@@ -209,10 +209,10 @@ export default function Work() {
         <div className="work__head">
           <p className="kicker kicker--aqua t-meta">Selected work</p>
           <div id="work-title">
-            <SplitHeading as="h2" className="work__title" lines={["Stores and sites", "already in business."]} />
+            <SplitHeading as="h2" className="work__title" lines={["Digital products built", "for real businesses."]} />
           </div>
           <p className="work__lead" data-reveal="up">
-            A selection from our portfolio. Every screen here is a real client site, captured live.
+            A selection of websites and digital experiences designed and developed to solve practical business needs.
           </p>
         </div>
 
@@ -226,7 +226,7 @@ export default function Work() {
           <div className="work-index__head">
             <h3 className="work-index__title">More from the portfolio</h3>
             <Link to="/portfolio" className="work-index__all">
-              See the full portfolio
+              View all projects
               <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
             </Link>
           </div>

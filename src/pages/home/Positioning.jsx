@@ -1,4 +1,4 @@
-import { ArrowRight, Gauge, ShoppingBag, LifeBuoy } from "lucide-react";
+import { ArrowRight, Gauge, Users, LifeBuoy } from "lucide-react";
 import { Link } from "react-router-dom";
 import SplitHeading from "../../components/ui/SplitHeading";
 import { company } from "../../data/site";
@@ -14,15 +14,15 @@ const PROMISES = [
     commit: "Tested on real devices before launch",
   },
   {
-    Icon: ShoppingBag,
-    title: "Made to sell",
-    lead: "Your store is designed around the sale.",
-    body: "Every page is planned for conversion, retention and repeat purchase, on Shopify or custom code.",
-    commit: "Product, cart and checkout as one journey",
+    Icon: Users,
+    title: "Designed around the user",
+    lead: "Every screen starts with the people using it.",
+    body: "Journeys, content and interactions are planned around your customers and your team, so the product is clear and easy to use on any device.",
+    commit: "Design reviewed with you at every stage",
   },
   {
     Icon: LifeBuoy,
-    title: "Here after launch",
+    title: "Supported beyond launch",
     lead: "We stay on after your site goes live.",
     body: "Fixes, updates and improvements once you launch, so your website or app keeps working as the business grows.",
     commit: "Care and maintenance plans available",
@@ -38,7 +38,7 @@ export default function Positioning() {
           <div>
             <p className="kicker t-meta">How we think</p>
             <div id="pos-title">
-              <SplitHeading as="h2" className="pos2__title" lines={["Three promises", "behind every project."]} />
+              <SplitHeading as="h2" className="pos2__title" lines={["Three principles", "behind every project."]} />
             </div>
           </div>
           <div className="pos2__intro">

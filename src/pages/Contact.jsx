@@ -5,7 +5,7 @@ import PageHero from "../components/ui/PageHero";
 import PartnersStrip from "../components/ui/PartnersStrip";
 import Button from "../components/ui/Button";
 import { Arcs, Glow } from "../components/art/Art";
-import { services } from "../data/services";
+import { Link } from "react-router-dom";
 import { serviceIcons } from "../components/ui/serviceIcons";
 import SocialIcon from "../components/ui/SocialIcon";
 import { company, social, reviewLinks } from "../data/site";
@@ -13,9 +13,16 @@ import Toast, { formErrorToast } from "../components/ui/Toast";
 
 import { ENQUIRY_EMAIL, sendEnquiry } from "../lib/enquiry";
 
-const NOT_SURE = "Not sure yet";
-const SERVICE_OPTIONS = [...services.map((s) => s.name), NOT_SURE];
-const SERVICE_ICON = Object.fromEntries(services.map((s) => [s.name, serviceIcons[s.slug]]));
+// Project types, in the order the homepage presents the services
+const OTHER = "Other";
+const PROJECT_TYPES = [
+  ["Website", "web-apps-websites"],
+  ["E-commerce store", "d2c"],
+  ["Mobile app", "mobile-apps"],
+  ["Custom software / web application", "portals"],
+];
+const SERVICE_OPTIONS = [...PROJECT_TYPES.map(([label]) => label), OTHER];
+const SERVICE_ICON = Object.fromEntries(PROJECT_TYPES.map(([label, slug]) => [label, serviceIcons[slug]]));
 
 const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" });
 
@@ -79,11 +86,10 @@ const NEXT = [
 
 const EMPTY = { name: "", email: "", company: "", phone: "", services: [], budget: "", details: "" };
 
-/* "Not sure yet" stands alone: picking it clears the services, picking a service clears it. */
+/* Any mix of project types, kept in the order they are listed. */
 function toggleService(list, option) {
   if (list.includes(option)) return list.filter((o) => o !== option);
-  if (option === NOT_SURE) return [NOT_SURE];
-  return SERVICE_OPTIONS.filter((o) => o !== NOT_SURE && (o === option || list.includes(o)));
+  return SERVICE_OPTIONS.filter((o) => o === option || list.includes(o));
 }
 
 function serviceSummary(list) {
@@ -102,7 +108,7 @@ function validate(v) {
   const digits = phone.replace(/\D/g, "").length;
   if (phone && (!/^[+\d\s().-]+$/.test(phone) || digits < 7 || digits > 15))
     e.phone = "Check the phone number. Include the country code, for example +1 202 555 0143.";
-  if (!v.services.length) e.services = "Choose at least one service, or Not sure yet.";
+  if (!v.services.length) e.services = "Choose at least one project type, or Other.";
   if (!v.details.trim()) e.details = "Tell us a little about the project.";
   return e;
 }
@@ -117,9 +123,9 @@ function buildEmail(v) {
     "---",
     `Name: ${v.name.trim()}`,
     `Email: ${v.email.trim()}`,
-    v.company.trim() ? `Company or brand: ${v.company.trim()}` : null,
+    v.company.trim() ? `Company or website: ${v.company.trim()}` : null,
     v.phone.trim() ? `Phone: ${v.phone.trim()}` : null,
-    `${v.services.length > 1 ? "Services" : "Service"}: ${v.services.join(", ")}`,
+    `Project type: ${v.services.join(", ")}`,
     v.budget.trim() ? `Budget: ${v.budget.trim()}` : null,
   ].filter((l) => l !== null);
   const body = lines.join("\n");
@@ -309,7 +315,7 @@ function EnquiryForm() {
             aria-describedby={describedBy("name")}
           />
         </Field>
-        <Field id={id("email")} label="Email" error={errors.email}>
+        <Field id={id("email")} label="Work email" error={errors.email}>
           <input
             id={id("email")}
             name="email"
@@ -325,7 +331,7 @@ function EnquiryForm() {
       </div>
 
       <div className="form__row">
-        <Field id={id("company")} label="Company or brand" optional>
+        <Field id={id("company")} label="Company or website" optional>
           <input
             id={id("company")}
             name="company"
@@ -357,9 +363,9 @@ function EnquiryForm() {
         </legend>
       <fieldset className={`field choice ${errors.services ? "has-error" : ""}`}>
         <legend className="field__label choice__legend" id={`${id("services")}-label`}>
-          <span>Services</span>
+          <span>Project type</span>
           <span className="choice__count" aria-live="polite">
-            {values.services.length > 0 && values.services[0] !== NOT_SURE ? `${values.services.length} selected` : ""}
+            {values.services.length > 0 ? `${values.services.length} selected` : ""}
           </span>
         </legend>
         <p id={`${id("services")}-hint`} className="field__hint">
@@ -377,7 +383,7 @@ function EnquiryForm() {
           {SERVICE_OPTIONS.map((o) => {
             const Icon = SERVICE_ICON[o] || HelpCircle;
             return (
-              <label key={o} className={`choice__item ${o === NOT_SURE ? "choice__item--alt" : ""}`}>
+              <label key={o} className={`choice__item ${o === OTHER ? "choice__item--alt" : ""}`}>
                 <input
                   type="checkbox"
                   name="services"
@@ -437,7 +443,10 @@ function EnquiryForm() {
       <div className="form__foot">
         <div className="form__note" id={`${base}-note`}>
           <Info size={16} strokeWidth={1.75} aria-hidden="true" />
-          <p>Your enquiry goes straight to our team. We reply within 24 hours.</p>
+          <p>
+            Your enquiry goes straight to our team. We reply within 24 hours. See how we handle your details in our{" "}
+            <Link to="/privacy-policy">privacy policy</Link>.
+          </p>
         </div>
         <button
           type="submit"

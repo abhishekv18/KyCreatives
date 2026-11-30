@@ -4,11 +4,37 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import SplitHeading from "../../components/ui/SplitHeading";
 import ServiceVisual from "../../components/visuals/ServiceVisual";
-import { services } from "../../data/services";
 import { serviceIcons, serviceStage } from "../../components/ui/serviceIcons";
 import { gsap, prefersReducedMotion } from "../../lib/motion";
 
+/*
+  Three service pillars. General website development is folded into the
+  first pillar with e-commerce; each pillar links to its own service page.
+  `slug` picks the visual, icon and colour stage already drawn for it.
+*/
+const PILLARS = [
+  {
+    slug: "d2c",
+    name: "Website & E-commerce Development",
+    path: "/services/website-development",
+    desc: "Business websites and e-commerce stores designed to present your brand, improve the customer journey and support online sales, on Shopify, WooCommerce or a custom build.",
+  },
+  {
+    slug: "mobile-apps",
+    name: "Mobile App Development",
+    path: "/services/mobile-app-development",
+    desc: "Mobile applications planned, designed and developed around your product, users and business requirements, including testing and release support.",
+  },
+  {
+    slug: "portals",
+    name: "Custom Software & Web Application Development",
+    path: "/services/custom-software-development",
+    desc: "Custom web applications, customer portals, internal tools, SaaS products, CRM-style systems and workflow automation built around the way your business operates.",
+  },
+];
+
 export default function ServicesIndex() {
+  const services = PILLARS;
   const [active, setActive] = useState(services[0].slug);
   const ref = useRef(null);
 
@@ -58,11 +84,11 @@ export default function ServicesIndex() {
         <div className="svcx__head">
           <p className="kicker kicker--dusk t-meta">Services</p>
           <div id="svcx-title">
-            <SplitHeading as="h2" className="svcx__title" lines={["Four ways", "we can help."]} />
+            <SplitHeading as="h2" className="svcx__title" lines={["Three ways", "we can help."]} />
           </div>
           <p className="t-lead" data-reveal="up">
-            Websites, online stores, mobile apps and custom software, designed and engineered by one team. Start with the one
-            you need now; the rest are there when you are ready.
+            Websites and online stores, mobile apps and custom software, designed and engineered by one team. Start with the
+            one you need now; the rest are there when you are ready.
           </p>
         </div>
 
@@ -82,10 +108,20 @@ export default function ServicesIndex() {
                     <span className="svcx__num t-meta" aria-hidden="true">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="svcx__name">
-                      {s.name}
-                    </span>
-                    <span className="svcx__desc">{s.index}</span>
+                    <h3 className="svcx__name">
+                      <span>
+                        {s.name.split(/(E-commerce)/).map((part, k) =>
+                          part === "E-commerce" ? (
+                            <span key={k} className="nobr">
+                              {part}
+                            </span>
+                          ) : (
+                            part
+                          )
+                        )}
+                      </span>
+                    </h3>
+                    <span className="svcx__desc">{s.desc}</span>
                     <span className="svcx__go" aria-hidden="true">
                       <Icon size={20} strokeWidth={1.5} />
                       <ArrowUpRight size={20} strokeWidth={1.5} />

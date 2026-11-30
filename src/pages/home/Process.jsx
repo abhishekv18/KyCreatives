@@ -9,7 +9,7 @@ import { process as steps } from "../../data/services";
  * stays beside the stages and turns over as each one is reached; a line fills
  * with scroll progress. No pinning: the page always scrolls normally.
  */
-export default function Process({ title = ["From first call", "to launch, and after."], lead }) {
+export default function Process({ title = ["A clear process, from", "first conversation to launch."], lead }) {
   const ref = useRef(null);
   const [current, setCurrent] = useState(0);
 

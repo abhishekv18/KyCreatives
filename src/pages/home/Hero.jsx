@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { useGSAP } from "@gsap/react";
-import { ArrowRight, ArrowDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { gsap, whenReady, prefersReducedMotion } from "../../lib/motion";
 import { projectBySlug } from "../../data/projects";
 
@@ -144,35 +144,35 @@ export default function Hero() {
           <h1
             id="hero-title"
             className="hero__title hero__title--long"
-            aria-label="We design and build digital solutions for ambitious businesses."
+            aria-label="Website, E-commerce & Application Development for Growing Businesses"
             data-reveal-manual=""
           >
             <span className="split-line" aria-hidden="true">
-              <span>We design and build</span>
+              <span>Website, E-commerce &amp;</span>
             </span>
             <span className="split-line" aria-hidden="true">
-              <span>digital solutions for</span>
+              <span>Application Development</span>
             </span>
             <span className="split-line" aria-hidden="true">
               <span>
-                <em className="hero__word">ambitious businesses.</em>
+                for <em className="hero__word">Growing Businesses</em>
               </span>
             </span>
           </h1>
 
           <p className="hero__lead hero__fade">
-            From high-performing e-commerce stores to mobile applications and custom software, we turn complex business
-            requirements into digital solutions built to work, scale and grow.
+            We design and build high-performing websites, e-commerce platforms, mobile applications and custom software that
+            help businesses launch, operate and grow.
           </p>
           <div className="hero__actions hero__fade">
             <Link to="/contact" className="btn btn--primary">
               <span>Start a project</span>
               <ArrowRight className="btn__icon" size={18} strokeWidth={1.75} aria-hidden="true" />
             </Link>
-            <a href="#work" className="btn btn--ghost">
-              <span>See our work</span>
-              <ArrowDown className="btn__icon" size={18} strokeWidth={1.75} aria-hidden="true" />
-            </a>
+            <Link to="/portfolio" className="btn btn--ghost">
+              <span>Explore our work</span>
+              <ArrowRight className="btn__icon" size={18} strokeWidth={1.75} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </div>

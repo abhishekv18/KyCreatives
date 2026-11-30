@@ -372,7 +372,7 @@ export function CampaignSet() {
           <img src="/brand/ky-flame-icon.png" alt="" width="512" height="512" loading="lazy" />
           <span>
             <b>KY Creatives</b>
-            <em>https://kycreatives.com</em>
+            <em>https://www.kycreatives.com</em>
           </span>
         </div>
         <p className="cset__title">E-commerce, Mobile Apps &amp; Custom Software | KY Creatives</p>
