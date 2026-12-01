@@ -149,10 +149,10 @@ export default function Hero() {
           >
             <span className="split-line" aria-hidden="true">
               <span>Website, E-commerce &amp;</span>
-            </span>
+            </span>{" "}
             <span className="split-line" aria-hidden="true">
               <span>Application Development</span>
-            </span>
+            </span>{" "}
             <span className="split-line" aria-hidden="true">
               <span>
                 for <em className="hero__word">Growing Businesses</em>

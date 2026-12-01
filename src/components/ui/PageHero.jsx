@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import SplitHeading from "./SplitHeading";
 
 const DARK = new Set(["ink", "violet", "dusk"]);
@@ -10,6 +11,7 @@ const DARK = new Set(["ink", "violet", "dusk"]);
  */
 export default function PageHero({
   kicker,
+  breadcrumb,
   kickerTone,
   lines,
   lead,
@@ -34,7 +36,29 @@ export default function PageHero({
       )}
       <div className="container phero__grid">
         <div className="phero__copy">
-          {kicker && <p className={`kicker ${kickerTone ? `kicker--${kickerTone}` : ""} t-meta`}>{kicker}</p>}
+          {breadcrumb ? (
+            // the trail sits where the kicker does and looks the same; earlier steps are links
+            <nav aria-label="Breadcrumb" className={`kicker ${kickerTone ? `kicker--${kickerTone}` : ""} t-meta phero__crumbs`}>
+              <ol role="list">
+                {breadcrumb.map((c, i) => (
+                  <li key={c.label}>
+                    {i > 0 && (
+                      <span className="phero__crumb-sep" aria-hidden="true">
+                        /
+                      </span>
+                    )}
+                    {c.to ? (
+                      <Link to={c.to}>{c.label}</Link>
+                    ) : (
+                      <span aria-current={i === breadcrumb.length - 1 ? "page" : undefined}>{c.label}</span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          ) : (
+            kicker && <p className={`kicker ${kickerTone ? `kicker--${kickerTone}` : ""} t-meta`}>{kicker}</p>
+          )}
           <SplitHeading as="h1" className="phero__title" lines={lines} />
           {lead && (
             <p className="t-lead phero__lead" data-reveal="up" data-delay="0.2">

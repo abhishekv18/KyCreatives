@@ -14,8 +14,15 @@ import ContactCTA from "../../components/ui/ContactCTA";
 import PartnersStrip from "../../components/ui/PartnersStrip";
 import { Arcs } from "../../components/art/Art";
 import { StorefrontMock, ConceptLabel, PhoneMock } from "../../components/visuals/Visuals";
+import JsonLd from "../../components/seo/JsonLd";
+import { serviceSchema } from "../../lib/serviceSchema";
 
 const service = serviceBySlug.d2c;
+const SCHEMA = serviceSchema(service, {
+  serviceType: "E-commerce website development",
+  description:
+    "Shopify and custom e-commerce development for D2C brands, B2B businesses and wholesale teams: store design and build, redesign and migration, checkout and payment integrations, shipping and order automation, and conversion optimisation.",
+});
 
 // What a product page has to do, in the order a shopper meets it.
 const ANATOMY = [
@@ -76,12 +83,7 @@ function Anatomy() {
         <figure className="anat__visual">
           <div className="anat__stage stage stage--flame" data-reveal="wipe">
             <div className="anat__mock">
-              <StorefrontMock />
-              {[1, 2, 3, 4, 5].map((n) => (
-                <span key={n} className={`anat__pin anat__pin--${n} t-meta`} aria-hidden="true">
-                  {n}
-                </span>
-              ))}
+              <StorefrontMock pins />
             </div>
           </div>
           <figcaption>
@@ -97,7 +99,8 @@ export default function D2C() {
   useServiceMeta(service);
   return (
     <div className="svcpage svcpage--flame">
-      <ServiceHero service={service} theme="flame" aside={<HeroPhones />} />
+      <JsonLd data={SCHEMA} />
+      <ServiceHero service={service} theme="flame" aside={<HeroPhones />} breadcrumb />
       <ServiceEnquiry service={service} />
       <RelatedWork
         slugs={service.related}
@@ -110,7 +113,7 @@ export default function D2C() {
         title={["Everything an online store needs,", "from first page to delivery."]}
         lead="For D2C brands, B2B and wholesale buyers and multi-vendor marketplaces. Pick one piece or the whole store; we are clear about what your platform allows before we quote."
       />
-      <Deliverables items={service.deliverables} tone="ink" title={["What a store", "project includes"]} />
+      <Deliverables items={service.deliverables} tone="ink" title={["What a store", "project includes."]} />
       <ServiceFaq faqs={service.faqs} />
       <OtherServices current={service.slug} />
       <PartnersStrip />

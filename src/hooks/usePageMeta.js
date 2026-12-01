@@ -3,6 +3,10 @@ import { useLocation } from "react-router-dom";
 
 const SITE = "KY Creatives";
 const ORIGIN = "https://www.kycreatives.com";
+const DEFAULT_IMAGE = {
+  src: "/og/kycreatives-website-software-development.jpg",
+  alt: "KY Creatives: website, e-commerce and application development for growing businesses",
+};
 
 function setMeta(selector, attr, value) {
   let el = document.head.querySelector(selector);
@@ -27,7 +31,16 @@ function setCanonical(href) {
 
 /** Page meta for a service page, from its entry in data/services. */
 export function useServiceMeta(service) {
-  usePageMeta({ title: service.meta.title, description: service.meta.description });
+  const m = service.meta;
+  usePageMeta({
+    title: m.title,
+    fullTitle: m.fullTitle,
+    description: m.description,
+    ogTitle: m.ogTitle,
+    ogDescription: m.ogDescription,
+    ogImage: m.ogImage,
+    ogImageAlt: m.ogImageAlt,
+  });
 }
 
 /**
@@ -37,7 +50,7 @@ export function useServiceMeta(service) {
  * from its search snippet. `noindex` keeps a page (such as the 404) out of
  * search results.
  */
-export function usePageMeta({ title, fullTitle, description, ogTitle, ogDescription, noindex = false }) {
+export function usePageMeta({ title, fullTitle, description, ogTitle, ogDescription, ogImage, ogImageAlt, noindex = false }) {
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -60,5 +73,11 @@ export function usePageMeta({ title, fullTitle, description, ogTitle, ogDescript
       setMeta('meta[property="og:description"]', "content", shareDescription);
       setMeta('meta[name="twitter:description"]', "content", shareDescription);
     }
-  }, [title, fullTitle, description, ogTitle, ogDescription, noindex, pathname]);
+
+    // a page may have its own 1200 x 630 social image; otherwise the site default
+    const image = `${ORIGIN}${ogImage || DEFAULT_IMAGE.src}`;
+    setMeta('meta[property="og:image"]', "content", image);
+    setMeta('meta[name="twitter:image"]', "content", image);
+    setMeta('meta[property="og:image:alt"]', "content", ogImage ? ogImageAlt || shareTitle : DEFAULT_IMAGE.alt);
+  }, [title, fullTitle, description, ogTitle, ogDescription, ogImage, ogImageAlt, noindex, pathname]);
 }

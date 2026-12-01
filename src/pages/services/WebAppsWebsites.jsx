@@ -14,7 +14,6 @@ import SplitHeading from "../../components/ui/SplitHeading";
 import ContactCTA from "../../components/ui/ContactCTA";
 import PartnersStrip from "../../components/ui/PartnersStrip";
 import { Blueprint, Glow } from "../../components/art/Art";
-import { ConceptLabel } from "../../components/visuals/Visuals";
 import WebBuildScene from "../../components/visuals/WebBuildScene";
 
 const service = serviceBySlug["web-apps-websites"];
@@ -23,7 +22,7 @@ function HeroVisual() {
   return (
     <div className="web-hero">
       <WebBuildScene />
-      <ConceptLabel tone="dark">Concept website and web app</ConceptLabel>
+      <p className="web-hero__cap t-meta">Concept: an interior studio’s website and booking app</p>
     </div>
   );
 }

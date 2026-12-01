@@ -14,6 +14,10 @@ import { company, social, legalNav } from "../../data/site";
 const YEAR = new Date().getFullYear();
 const MARK = "KY Creatives";
 
+// Privacy, terms and refunds links in the bottom bar: hidden for now. The pages
+// stay live at their URLs; set this to true to show the links again.
+const SHOW_LEGAL = false;
+
 // The core service pages, in the order the homepage presents them.
 const FOOTER_SERVICES = ["web-apps-websites", "d2c", "mobile-apps", "portals"]
   .map((slug) => liveServices.find((s) => s.slug === slug))
@@ -232,6 +236,7 @@ export default function Footer() {
         <p className="t-meta">
           &copy; {YEAR} {company.name}. <span className="footer__rights">All rights reserved.</span>
         </p>
+        {SHOW_LEGAL && (
         <ul role="list" className="footer__legal">
           {legalNav.map((l) => (
             <li key={l.to}>
@@ -244,6 +249,7 @@ export default function Footer() {
             </li>
           ))}
         </ul>
+        )}
         <div className="footer__end">
           <button type="button" className="footer__totop" onClick={backToTop} aria-label="Back to top">
             <span className="footer__totop-label t-meta" aria-hidden="true">

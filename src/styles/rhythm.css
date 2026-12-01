@@ -2431,3 +2431,478 @@
 .prep__t a:focus-visible {
   background-size: 100% 1px;
 }
+
+/* Service hero breadcrumb: reads as the kicker it replaces, with real links */
+.phero__crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.45em;
+  margin: 0;
+  padding: 0;
+}
+
+.phero__crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.phero__crumbs a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.phero__crumbs a:hover {
+  opacity: 0.7;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* headings that keep the look of the labels they replace */
+.rwork__name,
+.others__title {
+  margin: 0;
+}
+
+/* consultation form: the privacy link sits quietly in the reassurance line */
+.qe__note .qe__privacy {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.qe__note .qe__privacy:hover {
+  color: var(--text);
+}
+
+/* Mobile app hero: the caption is a small dark pill under the phones, like
+   the e-commerce hero's, so the background arcs never run through the text */
+.app-hero__cap {
+  justify-self: center;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(6px, 1.5vw, 8px) clamp(12px, 2vw, 16px);
+  border-radius: var(--radius-control);
+  background: rgb(23 18 31 / 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--ky-white);
+  font-size: var(--fs-meta-sm);
+  letter-spacing: 0.01em;
+}
+
+.app-hero__cap::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ky-cyan);
+  flex: none;
+}
+
+/* Order-status phone: a delivery estimate above the timeline */
+.mock-phone__eta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(6px, 1.4vw, 8px) clamp(8px, 2vw, 10px);
+  padding: clamp(7px, 1.6vw, 10px) clamp(9px, 2vw, 12px);
+  border-radius: clamp(12px, 3vw, 16px);
+  background: var(--ky-ink);
+  color: var(--ky-white);
+}
+
+.mock-phone__eta-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(26px, 6vw, 32px);
+  height: clamp(26px, 6vw, 32px);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.mock-phone__eta-text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.mock-phone__eta-text b {
+  font-weight: 700;
+}
+
+.mock-phone__eta-text em {
+  font-style: normal;
+  font-size: 0.86em;
+  color: rgb(255 255 255 / 0.66);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mock-phone__eta-bar {
+  grid-column: 1 / -1;
+  height: 4px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.16);
+  overflow: hidden;
+}
+
+.mock-phone__eta-bar i {
+  display: block;
+  width: 78%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--ky-cyan), var(--ky-cobalt));
+}
+
+/* the order screen holds one more card, so its timeline rows sit a little closer */
+.mock-phone--order .mock-phone__steps {
+  padding-block: clamp(6px, 1.5vw, 9px);
+}
+
+.mock-phone--order .mock-phone__steps span {
+  padding-block: clamp(4px, 0.8vw, 6px);
+}
+
+/* order screen: the cards share the screen's height evenly at every size */
+.mock-phone--order .mock-phone__screen {
+  justify-content: space-between;
+  gap: clamp(6px, 1.4vw, 9px);
+}
+
+.mock-phone--order .mock-phone__card {
+  margin-bottom: clamp(4px, 1vw, 8px);
+}
+
+/* Cart phone: free-delivery banner, discount code and a fuller summary */
+.mock-phone__perk {
+  display: grid;
+  gap: 5px;
+  padding: clamp(7px, 1.6vw, 9px) clamp(9px, 2vw, 11px);
+  border-radius: clamp(10px, 2vw, 12px);
+  background: rgb(31 157 99 / 0.08);
+  color: #157a4c;
+  font-size: clamp(8.5px, 1.4vw, 10px);
+  font-weight: 600;
+}
+
+.mock-phone__perk > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mock-phone__perk svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+
+.mock-phone__perk i {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--ky-success);
+}
+
+.mock-phone__promo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(7px, 1.6vw, 9px) clamp(9px, 2vw, 11px);
+  border: 1px dashed rgb(23 18 31 / 0.2);
+  border-radius: clamp(10px, 2vw, 12px);
+  font-size: clamp(8.5px, 1.4vw, 10px);
+  color: var(--ky-slate);
+}
+
+.mock-phone__promo b {
+  color: var(--ky-ink);
+  font-weight: 700;
+}
+
+.mock-phone__totals {
+  gap: clamp(4px, 1vw, 6px);
+}
+
+.mock-phone__totals .mock-phone__total {
+  margin-top: 2px;
+  padding-top: clamp(5px, 1.2vw, 7px);
+  border-top: 1px solid rgb(23 18 31 / 0.06);
+}
+
+.mock-phone__totals span > span {
+  color: var(--ky-ink);
+}
+
+.mock-phone__totals small {
+  justify-self: end;
+  margin-top: -2px;
+  font-size: 0.82em;
+  color: var(--ky-slate);
+}
+
+/* the cart screen holds more, so item names stay on one line and rows sit closer */
+.mock-phone--cart .mock-phone__screen {
+  gap: clamp(6px, 1.4vw, 9px);
+}
+
+.mock-phone--cart .mock-phone__item span {
+  min-width: 0;
+}
+
+.mock-phone--cart .mock-phone__item b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mock-phone--cart .mock-phone__items {
+  gap: clamp(5px, 1.2vw, 7px);
+}
+
+.mock-phone--cart .mock-phone__totals {
+  padding-block: clamp(6px, 1.4vw, 9px) clamp(2px, 0.6vw, 4px);
+}
+
+/* =========================================================
+   Website hero scene, refined: one concept client (an interior
+   design studio) with its own warm palette, real copy in place
+   of placeholder bars, a fuller deploy log and a caption pill.
+   ========================================================= */
+
+/* the studio's site uses its own palette, not ours */
+.wbs-site__nav {
+  font-size: 1.3cqi;
+}
+
+.wbs-site__nav em {
+  background: #2b2420;
+}
+
+.wbs-site__hero {
+  background: #f7f1e9;
+}
+
+.wbs-site__eyebrow {
+  color: #8a6f55;
+  font-family: var(--font-sans);
+  font-size: 1.15cqi;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.wbs-site__title {
+  font-size: 3.5cqi;
+}
+
+.wbs-site__title span {
+  color: #b5603f;
+  font-style: italic;
+}
+
+.wbs-site__actions {
+  display: flex;
+  align-items: center;
+  gap: 1.8cqi;
+  margin-top: 1.7cqi;
+}
+
+.wbs-site__actions .wbs-site__cta {
+  margin-top: 0;
+  background: #2b2420;
+  color: var(--ky-white);
+  font-weight: 500;
+}
+
+.wbs-site__link {
+  color: #2b2420;
+  font-size: 1.4cqi;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgb(43 36 32 / 0.35);
+  text-underline-offset: 0.35cqi;
+}
+
+/* service cards: a small room thumbnail, a title and one line of copy */
+.wbs-site__cards li {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.2cqi;
+  padding: 1.1cqi;
+}
+
+.wbs-site__cards li > span {
+  display: grid;
+  gap: 0.2cqi;
+  min-width: 0;
+}
+
+.wbs-site__cards b {
+  font-size: 1.4cqi;
+}
+
+.wbs-site__cards em {
+  overflow: hidden;
+  color: var(--ky-slate);
+  font-size: 1.12cqi;
+  font-style: normal;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wbs-thumb {
+  width: 4.2cqi;
+  height: 4.2cqi;
+  border-radius: 0.7cqi;
+}
+
+.wbs-thumb--a {
+  background:
+    linear-gradient(180deg, transparent 62%, #c27654 62% 82%, transparent 82%),
+    linear-gradient(180deg, #efe6da 0 70%, #d8c3a8 70%);
+}
+
+.wbs-thumb--b {
+  background:
+    linear-gradient(90deg, transparent 18%, #2b2420 18% 22%, transparent 22% 78%, #2b2420 78% 82%, transparent 82%) 0 100% / 100% 40% no-repeat,
+    linear-gradient(180deg, transparent 58%, #8a6f55 58% 64%, transparent 64%),
+    linear-gradient(180deg, #e9e4dc 0 70%, #cfc5b8 70%);
+}
+
+.wbs-thumb--c {
+  background:
+    radial-gradient(circle at 50% 58%, #6f8461 0 22%, transparent 23%),
+    radial-gradient(circle at 38% 46%, #7f9470 0 16%, transparent 17%),
+    linear-gradient(180deg, transparent 70%, #b9a284 70% 86%, transparent 86%),
+    linear-gradient(180deg, #f2ebe1, #e6dacb);
+}
+
+/* the app carries the studio's initial */
+.wbs-app__logo {
+  display: grid;
+  place-items: center;
+  background: #b5603f;
+  color: var(--ky-white);
+  font-family: var(--font-display);
+  font-size: 1.7cqi;
+  font-style: normal;
+}
+
+.wbs-app__label {
+  display: block !important;
+  margin: 0 0 0.8cqi !important;
+  color: var(--ky-slate);
+  font-size: 1.2cqi !important;
+}
+
+.wbs-app__chart svg {
+  height: 13cqi;
+}
+
+.wbs-app__who {
+  display: grid;
+  gap: 0.15cqi;
+  min-width: 0;
+}
+
+.wbs-app__list .wbs-app__who {
+  color: inherit;
+  font-family: var(--font-sans);
+  font-size: inherit;
+}
+
+.wbs-app__who em {
+  overflow: hidden;
+  color: var(--ky-slate);
+  font-size: 1.12cqi;
+  font-style: normal;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wbs-app__list li {
+  padding-block: 0.95cqi;
+}
+
+/* deploy log, in the strip of the code panel the site leaves showing */
+.wbs-log {
+  top: 13.5cqi;
+  right: 2.4cqi;
+  gap: 1.2cqi;
+  display: grid;
+}
+
+.wbs-log__head {
+  margin: 0;
+  color: rgb(255 255 255 / 0.4);
+  font-size: 1.2cqi;
+  letter-spacing: 0.04em;
+}
+
+.wbs-log ul {
+  display: grid;
+  gap: 1.35cqi;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wbs-log li:last-child {
+  color: var(--ky-white);
+}
+
+.wbs-log li:last-child::before {
+  background: #4ade80;
+  box-shadow: 0 0 0 0.45cqi rgb(74 222 128 / 0.18);
+}
+
+/* the toast says what the site just did */
+.wbs__toast {
+  font-size: 1.8cqi;
+}
+
+/* caption: a small dark pill under the scene, like the mobile app hero */
+.web-hero__cap {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: clamp(6px, 1.5vw, 8px) clamp(12px, 2vw, 16px);
+  border-radius: var(--radius-control);
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  color: rgb(255 255 255 / 0.78);
+  font-size: var(--fs-meta-sm);
+  letter-spacing: 0.01em;
+}
+
+.web-hero__cap::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ky-cyan);
+  flex: none;
+}
+
+/* the old placeholder-bar rule must not touch the card's text wrapper */
+.wbs-site__cards li > span,
+.wbs-site__cards li > span:last-child {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+}
+
+.web-hero__cap {
+  font-size: clamp(11px, 1.1vw, 13px);
+}

@@ -13,9 +13,17 @@ import SplitHeading from "../../components/ui/SplitHeading";
 import ContactCTA from "../../components/ui/ContactCTA";
 import PartnersStrip from "../../components/ui/PartnersStrip";
 import { Arcs } from "../../components/art/Art";
-import { PhoneMock, ConceptLabel } from "../../components/visuals/Visuals";
+import { PhoneMock } from "../../components/visuals/Visuals";
+import JsonLd from "../../components/seo/JsonLd";
+import { serviceSchema } from "../../lib/serviceSchema";
 
 const service = serviceBySlug["mobile-apps"];
+
+const SCHEMA = serviceSchema(service, {
+  serviceType: "Mobile app development",
+  description:
+    "iOS and Android mobile app development for businesses, startups and growing brands: product strategy, UI/UX design, native and cross-platform development, backend and API integrations, testing and app-store launch.",
+});
 
 function HeroPhones() {
   return (
@@ -27,9 +35,7 @@ function HeroPhones() {
       <div className="app-hero__b" data-reveal="up" data-delay="0.3">
         <PhoneMock variant="order" />
       </div>
-      <p className="app-hero__cap">
-        <ConceptLabel tone="dark">Concept screens</ConceptLabel>
-      </p>
+      <p className="app-hero__cap t-meta">Concept app: home screen and order tracking</p>
     </div>
   );
 }
@@ -97,7 +103,8 @@ export default function MobileApps() {
   useServiceMeta(service);
   return (
     <div className="svcpage svcpage--violet">
-      <ServiceHero service={service} theme="violet" aside={<HeroPhones />} />
+      <JsonLd data={SCHEMA} />
+      <ServiceHero service={service} theme="violet" aside={<HeroPhones />} breadcrumb />
       <ServiceEnquiry service={service} />
       <Offerings
         service={service}

@@ -1,4 +1,5 @@
 import { useCallback, useId, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { AlertCircle, Send, ShieldCheck, Check } from "lucide-react";
 import Toast, { formErrorToast } from "./Toast";
 import LaptopSlides from "./LaptopSlides";
@@ -134,7 +135,7 @@ export default function QuickEnquiry({
         <div className="qe__intro">
           <p className="kicker t-meta">{kicker}</p>
           <h2 id={id("title")} className="qe__title">
-            <Qmark text={lines[0]} />
+            <Qmark text={lines[0]} />{" "}
             <br />
             <span>
               <Qmark text={lines[1]} />
@@ -190,7 +191,10 @@ export default function QuickEnquiry({
             {sending ? <span className="form__spinner" aria-hidden="true" /> : <Send size={18} strokeWidth={1.75} aria-hidden="true" className="btn__icon" />}
           </button>
           <p className="qe__note t-meta">
-            <ShieldCheck size={14} strokeWidth={1.75} aria-hidden="true" /> No spam. Your details go only to our team.
+            <ShieldCheck size={14} strokeWidth={1.75} aria-hidden="true" /> No spam. Your details go only to our team.{" "}
+            <Link to="/privacy-policy" className="qe__privacy">
+              Privacy policy
+            </Link>
           </p>
         </form>
       </div>

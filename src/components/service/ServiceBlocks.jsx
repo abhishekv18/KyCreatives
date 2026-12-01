@@ -14,11 +14,16 @@ import QuickEnquiry from "../ui/QuickEnquiry";
 const DARK = new Set(["ink", "violet"]);
 
 /** Service page opener: a themed colour field, page-specific art and centrepiece. */
-export function ServiceHero({ service, aside, art, theme = "cloud", focus = false }) {
+export function ServiceHero({ service, aside, art, theme = "cloud", focus = false, breadcrumb = false }) {
   const dark = DARK.has(theme);
   return (
     <PageHero
       theme={theme}
+      breadcrumb={
+        breadcrumb
+          ? [{ label: "Home", to: "/" }, { label: "Services", to: "/#services" }, { label: service.name }]
+          : undefined
+      }
       kicker={focus ? `${service.name}, our focus area` : `Services / ${service.name}`}
       kickerTone={service.accent === "flame" ? undefined : service.accent}
       lines={service.hero.lines}
@@ -44,7 +49,13 @@ export function ServiceHero({ service, aside, art, theme = "cloud", focus = fals
 const ENQUIRY = {
   "web-apps-websites": { tone: "violet", theme: "web", interest: "Website" },
   d2c: { tone: "flame", theme: "d2c", interest: "E-commerce store" },
-  "mobile-apps": { tone: "violet", theme: "mobile", interest: "Mobile application" },
+  "mobile-apps": {
+    tone: "violet",
+    theme: "mobile",
+    interest: "Mobile application",
+    lines: ["Let's bring your", "app idea to life."],
+    lead: "Tell us about your app idea, the people it will serve and what you want it to achieve. We’ll review your requirements and get back to you with a clear next step.",
+  },
   portals: { tone: "cobalt", theme: "portals", interest: "Custom software" },
   marketing: { tone: "orange", theme: "marketing", interest: "Marketing" },
   "design-graphics": { tone: "cyan", theme: "design", interest: "Branding" },
@@ -52,7 +63,16 @@ const ENQUIRY = {
 
 export function ServiceEnquiry({ service }) {
   const e = ENQUIRY[service.slug] || ENQUIRY["web-apps-websites"];
-  return <QuickEnquiry source={service.name} tone={e.tone} theme={e.theme} interest={e.interest} />;
+  return (
+    <QuickEnquiry
+      source={service.name}
+      tone={e.tone}
+      theme={e.theme}
+      interest={e.interest}
+      {...(e.lines ? { lines: e.lines } : {})}
+      {...(e.lead ? { lead: e.lead } : {})}
+    />
+  );
 }
 
 /** Numbered index of offerings. Rows fill with the page accent on hover. */
@@ -150,7 +170,10 @@ export function AppCases({ slugs, title = ["Case studies"], lead }) {
           {list.map((a) => (
             <li key={a.slug} className="acases__item" data-reveal="up">
               <div className="acases__phone">
-                <PhoneFrame src={a.screens[a.slug === "maacubs" ? 1 : 0]} alt={`${a.name} app screen`} />
+                <PhoneFrame
+                  src={a.screens[a.slug === "maacubs" ? 1 : 0]}
+                  alt={`${a.name} ${a.kind.toLowerCase()} screen on a phone`}
+                />
               </div>
               <div className="acases__body">
                 <p className="acases__sector t-meta">
@@ -167,7 +190,7 @@ export function AppCases({ slugs, title = ["Case studies"], lead }) {
                   ))}
                 </ul>
                 <Link to="/portfolio/apps" className="acases__link">
-                  See the full case study
+                  See the full case study<span className="sr-only">: {a.name}</span>
                   <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
                 </Link>
               </div>
@@ -202,10 +225,17 @@ export function RelatedWork({ slugs, title = ["Work in this area"], lead }) {
               <li key={slug} className={`rwork__item rwork__item--${(i % 3) + 1} rwork__item--${slug}`} data-reveal="rise">
                 <figure>
                   <div className="rwork__img">
-                    <img src={p.image} alt={`${p.name} website`} loading="lazy" width="520" height="650" />
+                    <img
+                      src={p.image}
+                      alt={`${p.name} ${p.kind === "E-commerce store" ? "online store" : "website"}: home page screenshot`}
+                      loading="lazy"
+                      decoding="async"
+                      width="520"
+                      height="650"
+                    />
                   </div>
                   <figcaption>
-                    <span className="rwork__name">{p.name}</span>
+                    <h3 className="rwork__name">{p.name}</h3>
                     <span className="rwork__sector">{p.sector}</span>
                     {p.liveUrl && (
                       <a className="rwork__link" href={p.liveUrl} target="_blank" rel="noopener noreferrer">
@@ -232,7 +262,7 @@ export function ServiceFaq({ faqs }) {
         <div className="sfaq__intro">
           <p className="kicker t-meta">Questions</p>
           <h2 id="sfaq-title" className="sfaq__title" data-reveal="up">
-            Asked before we start
+            Asked before we start.
           </h2>
           <p className="t-muted" data-reveal="up">
             Something else on your mind?{" "}
@@ -255,7 +285,7 @@ export function OtherServices({ current }) {
   return (
     <nav className="others" data-tone="light" aria-label="Other services">
       <div className="container">
-        <p className="kicker t-meta">Other services</p>
+        <h2 className="kicker t-meta others__title">Other services</h2>
         <ul role="list" className="others__list">
           {others.map((s) => {
             const Icon = serviceIcons[s.slug];

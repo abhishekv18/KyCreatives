@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 /**
  * A line ending in "?": the display face's tight tracking pulls the mark into
  * the last letter, so it gets a hair of space of its own.
@@ -27,11 +29,16 @@ export default function SplitHeading({ as: Tag = "h2", lines, className = "", ma
       {...(delay ? { "data-delay": delay } : {})}
     >
       {lines.map((line, i) => (
-        <span className="split-line" aria-hidden="true" key={i}>
-          <span>
-            <Qmark text={line} />
+        // the space keeps the words apart in the page text (each line is a block,
+        // so it adds nothing visible)
+        <Fragment key={i}>
+          {i > 0 && " "}
+          <span className="split-line" aria-hidden="true">
+            <span>
+              <Qmark text={line} />
+            </span>
           </span>
-        </span>
+        </Fragment>
       ))}
     </Tag>
   );

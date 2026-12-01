@@ -11,55 +11,182 @@ export function ConceptLabel({ children = "Concept", tone = "light" }) {
   return <span className={`concept-label concept-label--${tone} t-meta`}>{children}</span>;
 }
 
-/* A product detail page for an online store */
-export function StorefrontMock() {
+/* The ceramic vase from the concept store, drawn as a studio product shot */
+function Vase({ tone = "sand", branch = true, crop = false }) {
+  const t = {
+    sand: ["#e8d6c0", "#c9ab8b", "#9c7c5e"],
+    clay: ["#e2a27e", "#c0714d", "#8d4a30"],
+    charcoal: ["#6b6670", "#45404c", "#26222b"],
+  }[tone];
+  const id = `vase-${tone}`;
   return (
-    <div className="mock mock-pdp" aria-hidden="true">
-      <div className="mock-pdp__nav">
-        <span className="mock-pdp__brand">your brand</span>
-        <span className="mock-pdp__links">
+    <svg
+      viewBox={crop ? "58 118 84 84" : "0 0 200 240"}
+      preserveAspectRatio="xMidYMid slice"
+      className="pdp__vase"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <linearGradient id={`${id}-b`} x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor={t[1]} />
+          <stop offset="0.38" stopColor={t[0]} />
+          <stop offset="0.72" stopColor={t[1]} />
+          <stop offset="1" stopColor={t[2]} />
+        </linearGradient>
+        <radialGradient id={`${id}-s`} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#3b2a1f" stopOpacity="0.28" />
+          <stop offset="1" stopColor="#3b2a1f" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx="100" cy="222" rx="62" ry="9" fill={`url(#${id}-s)`} />
+      {branch && (
+        <g fill="none" stroke="#7a6a52" strokeLinecap="round" strokeWidth="1.6">
+          <path d="M98 92 C96 64 92 40 84 14" />
+          <path d="M91 52 C82 46 74 44 66 46" />
+          <path d="M95 70 C104 60 114 56 126 56" />
+          <path d="M88 30 C94 24 100 22 108 22" />
+          <g fill="#b89a74" stroke="none">
+            <ellipse cx="84" cy="14" rx="3.2" ry="5" transform="rotate(-20 84 14)" />
+            <ellipse cx="66" cy="46" rx="3" ry="4.6" transform="rotate(-70 66 46)" />
+            <ellipse cx="126" cy="56" rx="3" ry="4.6" transform="rotate(70 126 56)" />
+            <ellipse cx="108" cy="22" rx="3" ry="4.6" transform="rotate(60 108 22)" />
+          </g>
+        </g>
+      )}
+      <path
+        d="M86 86 C86 98 82 104 74 112 C56 128 52 150 54 172 C56 198 72 220 100 220 C128 220 144 198 146 172 C148 150 144 128 126 112 C118 104 114 98 114 86 Z"
+        fill={`url(#${id}-b)`}
+      />
+      <ellipse cx="100" cy="86" rx="14" ry="3.2" fill={t[2]} opacity="0.55" />
+      <path d="M70 140 C68 160 72 184 84 202" stroke="#fff" strokeOpacity="0.28" strokeWidth="5" fill="none" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/* A linen cushion in clay, for the cart thumbnail */
+function Cushion() {
+  return (
+    <svg viewBox="0 0 100 100" className="pdp__cushion" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="cushion-b" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#d58a65" />
+          <stop offset="1" stopColor="#a75a3d" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="50" cy="86" rx="34" ry="5" fill="#3b2a1f" opacity="0.18" />
+      <path d="M18 24 Q50 16 82 24 Q90 50 82 78 Q50 86 18 78 Q10 50 18 24 Z" fill="url(#cushion-b)" />
+      <path d="M22 30 Q50 23 78 30 Q85 50 78 72 Q50 79 22 72 Q15 50 22 30 Z" fill="none" stroke="#fff" strokeOpacity="0.22" strokeWidth="1.4" strokeDasharray="3 3" />
+      <path d="M30 34 Q42 30 54 33" stroke="#fff" strokeOpacity="0.25" strokeWidth="3" fill="none" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/*
+  A product page from the concept store ("maison", the same store as the
+  phones in the e-commerce hero). `pins` numbers the five parts of the page
+  in the order a shopper meets them.
+*/
+export function StorefrontMock({ pins = false }) {
+  const Pin = ({ n }) => (pins ? <span className={`pdp__pin pdp__pin--${n}`}>{n}</span> : null);
+  return (
+    <div className="mock pdp" aria-hidden="true">
+      <div className="pdp__nav">
+        <span className="pdp__brand">maison</span>
+        <span className="pdp__links">
           <i>New in</i>
-          <i>Shop</i>
+          <i className="is-on">Ceramics</i>
+          <i>Living</i>
           <i>Journal</i>
         </span>
-        <span className="mock-pdp__icons">
+        <span className="pdp__icons">
           <Search {...ico} />
           <Heart {...ico} />
-          <ShoppingBag {...ico} />
+          <span className="pdp__bag">
+            <ShoppingBag {...ico} />
+            <b>2</b>
+          </span>
         </span>
       </div>
-      <div className="mock-pdp__body">
-        <div className="mock-pdp__gallery">
-          <div className="mock-pdp__hero" />
-          <div className="mock-pdp__thumbs">
-            <i className="is-on" />
-            <i />
-            <i />
-            <i />
+
+      <div className="pdp__body">
+        <div className="pdp__gallery">
+          <div className="pdp__shot">
+            <Pin n={1} />
+            <span className="pdp__tag">New season</span>
+            <Vase tone="sand" />
+            <span className="pdp__count">1 / 4</span>
+          </div>
+          <div className="pdp__thumbs">
+            <i className="is-on">
+              <Vase tone="sand" branch={false} />
+            </i>
+            <i>
+              <Vase tone="clay" branch={false} />
+            </i>
+            <i>
+              <Vase tone="charcoal" branch={false} />
+            </i>
+            <i className="pdp__thumb-detail">
+              <Vase tone="sand" branch={false} crop />
+            </i>
           </div>
         </div>
-        <div className="mock-pdp__info">
-          <span className="mock-pdp__crumb">Home / Planters</span>
-          <span className="mock-pdp__title">Hand-glazed stoneware planter</span>
-          <span className="mock-pdp__rating">
-            <Star {...ico} />
-            <Star {...ico} />
-            <Star {...ico} />
-            <Star {...ico} />
-            <Star {...ico} />
-            <em>Reviews</em>
-          </span>
-          <span className="mock-pdp__price">Price shown here</span>
-          <span className="mock-pdp__label">Size</span>
-          <span className="mock-pdp__sizes">
-            <i>S</i>
-            <i className="is-on">M</i>
-            <i>L</i>
-          </span>
-          <span className="mock-pdp__cta">Add to cart</span>
-          <span className="mock-pdp__ship">
-            <Truck {...ico} /> Delivery date shown before checkout
-          </span>
+
+        <div className="pdp__info">
+          <span className="pdp__crumb">Home / Ceramics / Vases</span>
+          <div className="pdp__block">
+            <Pin n={2} />
+            <span className="pdp__title">Ceramic table vase</span>
+            <span className="pdp__price">
+              <b>₹1,890</b>
+              <em>Inclusive of all taxes</em>
+            </span>
+            <span className="pdp__rating">
+              <span className="pdp__stars">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <Star key={i} {...ico} />
+                ))}
+              </span>
+              <u>4.8 · 126 reviews</u>
+            </span>
+          </div>
+
+          <div className="pdp__block pdp__opts">
+            <Pin n={3} />
+            <span className="pdp__label">
+              Colour <b>Sand</b>
+            </span>
+            <span className="pdp__swatches">
+              <i className="is-on pdp__sw--sand" />
+              <i className="pdp__sw--clay" />
+              <i className="pdp__sw--charcoal" />
+            </span>
+            <span className="pdp__label">Size</span>
+            <span className="pdp__sizes">
+              <i>Small</i>
+              <i className="is-on">Medium</i>
+              <i className="is-out">Large</i>
+            </span>
+          </div>
+
+          <div className="pdp__block pdp__buy">
+            <Pin n={4} />
+            <span className="pdp__cta">Add to bag</span>
+            <span className="pdp__wish">
+              <Heart {...ico} />
+            </span>
+          </div>
+
+          <div className="pdp__block pdp__ship">
+            <Pin n={5} />
+            <span>
+              <Truck {...ico} /> Delivered by <b>Thu, 12 Dec</b>
+            </span>
+            <span>
+              <Check {...ico} /> Free returns within 7 days
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -129,13 +256,19 @@ export function PhoneMock({ variant = "home" }) {
               <span>Your bag</span>
               <span className="mock-phone__count">2 items</span>
             </div>
+            <div className="mock-phone__perk">
+              <span>
+                <Truck {...ico} /> You’ve unlocked free delivery
+              </span>
+              <i />
+            </div>
             <div className="mock-phone__items">
               {[
-                ["Ceramic table vase", "Sand", "₹1,890", "a"],
-                ["Linen cushion cover", "Clay", "₹990", "b"],
+                ["Ceramic vase", "Sand", "₹1,890", "a"],
+                ["Linen cushion", "Clay", "₹990", "b"],
               ].map(([name, opt, price, k]) => (
                 <span key={k} className="mock-phone__item">
-                  <i className={`mock-phone__thumb mock-phone__thumb--${k}`} />
+                  <i className={`mock-phone__thumb mock-phone__thumb--${k}`}>{k === "a" ? <Vase tone="sand" branch={false} /> : <Cushion />}</i>
                   <span>
                     <b>{name}</b>
                     <em>{opt} · Qty 1</em>
@@ -144,14 +277,19 @@ export function PhoneMock({ variant = "home" }) {
                 </span>
               ))}
             </div>
+            <div className="mock-phone__promo">
+              <span>Add a discount code</span>
+              <b>Apply</b>
+            </div>
             <div className="mock-phone__totals">
               <span>
                 Delivery <em>Free</em>
               </span>
-              <span>
+              <span className="mock-phone__total">
                 <b>Total</b>
                 <b>₹2,880</b>
               </span>
+              <small>Inclusive of all taxes</small>
             </div>
             <span className="mock-phone__buy">
               <Lock {...ico} /> Checkout
@@ -207,6 +345,18 @@ export function PhoneMock({ variant = "home" }) {
           <>
             <div className="mock-phone__hello">
               <span>Order status</span>
+            </div>
+            <div className="mock-phone__eta">
+              <span className="mock-phone__eta-icon">
+                <Truck {...ico} />
+              </span>
+              <span className="mock-phone__eta-text">
+                <b>Arriving today</b>
+                <em>By 7:00 pm · Order #1048</em>
+              </span>
+              <span className="mock-phone__eta-bar">
+                <i />
+              </span>
             </div>
             <div className="mock-phone__steps">
               {["Order placed", "Packed", "Out for delivery", "Delivered"].map((s, i) => (

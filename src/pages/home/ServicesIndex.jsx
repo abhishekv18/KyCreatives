@@ -79,7 +79,7 @@ export default function ServicesIndex() {
   );
 
   return (
-    <section className="svcx" ref={ref} data-tone="light" aria-labelledby="svcx-title">
+    <section id="services" className="svcx" ref={ref} data-tone="light" aria-labelledby="svcx-title">
       <div className="container">
         <div className="svcx__head">
           <p className="kicker kicker--dusk t-meta">Services</p>

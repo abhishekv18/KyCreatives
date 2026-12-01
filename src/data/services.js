@@ -90,12 +90,17 @@ export const allServices = [
     accent: "flame",
     meta: {
       title: "E-commerce development: Shopify and custom online stores",
+      fullTitle: "E-commerce Website Development Company | KY Creatives",
       description:
-        "KY Creatives designs and develops e-commerce stores: Shopify and custom builds, redesign and migration, checkout and payments, shipping automation and conversion optimisation.",
+        "Build a better online store with KY Creatives. Shopify and custom e-commerce development, store redesigns, payment integrations and order automation.",
+      ogTitle: "E-commerce Development | KY Creatives",
+      ogDescription: "E-commerce stores designed and developed around your products, customers, operations and growth goals.",
+      ogImage: "/og/kycreatives-ecommerce-development.jpg",
+      ogImageAlt: "KY Creatives e-commerce development: online stores built for D2C, B2B and wholesale brands",
     },
     hero: {
       lines: ["Build an online store", "your customers love to shop."],
-      lead: "We design and develop e-commerce experiences that make shopping easier, streamline operations and help ambitious brands sell online.",
+      lead: "We design and develop Shopify and custom e-commerce stores for D2C brands, B2B businesses and wholesale teams. From product pages and checkout to payments, shipping and order workflows, we build shopping experiences around the way your business sells.",
     },
     offerings: [
       {
@@ -127,9 +132,9 @@ export const allServices = [
     ],
     deliverables: [
       "Store design for home, collection, product, cart and content pages",
-      "Shopify or custom build, connected to your products and payments",
+      "Shopify or custom build, connected to your products, payments and the integrations scoped for your store",
       "Mobile and desktop testing on real devices",
-      "Launch checklist: redirects, metadata, analytics, payment test orders",
+      "Launch checklist: redirects, metadata, analytics, payment test orders and any agreed data migration",
       "Handover session so your team can run the store day to day",
     ],
     faqs: [
@@ -163,68 +168,74 @@ export const allServices = [
     accent: "aqua",
     meta: {
       title: "Mobile app development for iOS and Android",
+      fullTitle: "Mobile App Development Company | iOS & Android Apps | KY Creatives",
       description:
-        "KY Creatives designs and develops iOS, Android and cross-platform apps: UI/UX, backend and APIs, payments, testing, app-store deployment and ongoing improvements.",
+        "KY Creatives builds iOS and Android mobile apps, from UI/UX and backend development to integrations, testing and app-store launch. Discuss your app idea.",
+      ogTitle: "Mobile App Development | KY Creatives",
+      ogDescription:
+        "Plan, design and build iOS and Android apps with product design, backend integrations, testing and launch support.",
+      ogImage: "/og/kycreatives-mobile-app-development.jpg",
+      ogImageAlt: "KY Creatives mobile app development: iOS and Android apps from idea to app store",
     },
     hero: {
       lines: ["From your idea to an app", "people use every day."],
-      lead: "We design and develop mobile applications that connect businesses with customers, simplify operations and bring digital products to life.",
+      lead: "KY Creatives designs and develops iOS and Android mobile apps for businesses, startups and growing brands. From product strategy and UI/UX to development, integrations and app-store launch, we turn your idea into an app built around the people who use it.",
     },
     offerings: [
       {
         title: "iOS development",
-        body: "iPhone and iPad apps that follow Apple's guidelines and feel at home on the platform.",
+        body: "iPhone and iPad applications designed for Apple's platform, with attention to performance, usability and App Store requirements.",
       },
       {
         title: "Android development",
-        body: "Apps for the wide range of Android phones, tested across screen sizes and OS versions.",
+        body: "Android applications built for a wide range of devices, with testing across relevant screen sizes and OS versions.",
       },
       {
         title: "Cross-platform applications",
-        body: "One codebase for iOS and Android when it suits the product. We explain the trade-offs before you decide.",
+        body: "One shared codebase for iOS and Android where it suits the product, budget and delivery plan. We explain the platform trade-offs before development.",
       },
       {
         title: "UI/UX and product design",
-        body: "User flows, clear navigation and every state of every screen: loading, empty, error and offline.",
+        body: "User journeys, wireframes and interface design for clear navigation and consistent screen states.",
       },
       {
         title: "Backend and API integrations",
-        body: "The APIs and admin tools an app needs, or connections to the systems you already run.",
+        body: "Backend systems, admin tools and API integrations connected to the services and workflows your app needs.",
         scoped: true,
       },
       {
         title: "Authentication and payment systems",
-        body: "Secure sign-in, OTP and social logins, and in-app or gateway payments.",
+        body: "Secure sign-in options, OTP or social login, and in-app or payment-gateway integrations where supported.",
         scoped: true,
       },
       {
         title: "Testing and app-store deployment",
-        body: "Test builds you can install along the way, then store listings, review and release.",
+        body: "Installable test builds, device testing, store listing preparation and release support for the relevant app stores.",
       },
       {
         title: "Maintenance and feature improvements",
-        body: "Updates for new OS versions, fixes, and new features released in small, regular steps.",
+        body: "Post-launch fixes, compatibility updates and planned feature improvements as the product evolves.",
       },
     ],
     deliverables: [
       "Product scope and feature priorities",
       "User flows and interface design",
       "App build, with test builds you can install along the way",
-      "Store listing preparation and release support",
+      "App-store listing preparation and release support",
       "Post-launch fixes and an improvement plan",
     ],
     faqs: [
       {
         q: "Native or cross-platform?",
-        a: "It depends on the features, budget and timeline. We recommend one after discovery and write down why, so you can decide with the full picture.",
+        a: "It depends on the app’s features, budget, timeline and long-term plans. We review your requirements and recommend native iOS and Android apps or a cross-platform build, explaining the trade-offs before development begins.",
       },
       {
         q: "Can you build the back end as well?",
-        a: "Yes. We can build the APIs and admin tools an app needs, or connect to systems you already run.",
+        a: "Yes. We can develop the backend, APIs, database structure and admin tools required by the app, and integrate relevant third-party services. The exact scope is defined after reviewing your requirements.",
       },
       {
         q: "Do you help with app-store submission?",
-        a: "Yes. We prepare the build and listing material and support you through review, using your developer accounts.",
+        a: "Yes. We support app-store listing preparation, test builds and the release process for the relevant stores. Store approval is subject to Apple’s and Google’s review policies and decisions.",
       },
     ],
     cta: "Tell us who the app is for and what it should do.",
