@@ -18,11 +18,12 @@ import { company } from "../data/site";
 import { TIERS, tierFor, RECURRING, REPRESENT, STEPS, ROLES, REWARDS, FIT, FAQS, MARKETS, BACKGROUNDS, TERMS, NEXT, COHORT } from "../data/partners-program";
 
 import { ENQUIRY_EMAIL, sendEnquiry } from "../lib/enquiry";
+import { track } from "../lib/analytics";
 
 const usd = (n) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(Math.round(n));
 const pct = (r) => `${Math.round(r * 100)}%`;
 
-/* Hero art: a wireframe globe, meridians and parallels, for an international program */
+/* Hero art: a wireframe globe, meridians and parallels, for an international programme */
 function Globe() {
   const meridians = [0.18, 0.42, 0.66, 0.88];
   const parallels = [-0.66, -0.36, 0, 0.36, 0.66];
@@ -55,9 +56,9 @@ function Globe() {
   (or tapping) the pill opens the details again.
 */
 const COHORT_POINTS = [
-  ["Only 8 founding partners", "The cohort is capped at 8 and closes when it is full."],
+  ["Up to 8 founding partners", "The cohort is capped at 8 and closes when it is full."],
   ["Selected on profile strength", "Each seat is offered on the strength of the applicant’s profile."],
-  ["A flat 15% for 12 months", "The top rate on every project, regardless of how many you bring."],
+  ["A flat 15% for 12 months", "The top rate on every eligible project, as confirmed in the signed partner agreement."],
   ["Founding partner benefits", "Recognition and rewards, early access to new partnership models and tiers, and a dedicated support team for your leads."],
 ];
 
@@ -279,6 +280,20 @@ function Calculator() {
     return { t, collected, month, perProject, recurring };
   }, [count, value, care, fee]);
 
+  // one event once the visitor settles on a set of numbers
+  const moved = useRef(false);
+  useEffect(() => {
+    if (!moved.current) {
+      moved.current = true;
+      return;
+    }
+    const t = setTimeout(
+      () => track("partner_calculator_change", { project_count: count, tier: pct(r.t.rate), average_value: value }),
+      800
+    );
+    return () => clearTimeout(t);
+  }, [count, value, r.t.rate]);
+
   const fill = (v, min, max) => ({ "--fill": `${((v - min) / (max - min)) * 100}%` });
 
   return (
@@ -482,7 +497,7 @@ function AskDialog({ open, onClose }) {
       requestAnimationFrame(() => ref.current?.querySelector('[aria-invalid="true"]')?.focus());
       return;
     }
-    const subject = `Partner program question from ${v.name.trim()}`;
+    const subject = `Partner programme question from ${v.name.trim()}`;
     setStatus("sending");
     try {
       await sendEnquiry({
@@ -527,7 +542,7 @@ function AskDialog({ open, onClose }) {
         <Toast toast={toast} onClose={() => setToast(null)} container={ref.current} />
         <div className="pask__head">
           <div>
-            <p className="pask__kicker">Partner program</p>
+            <p className="pask__kicker">Partner programme</p>
             <h2 id={id("title")} className="pask__title">
               Ask us directly
             </h2>
@@ -552,7 +567,7 @@ function AskDialog({ open, onClose }) {
           </div>
         ) : (
           <form className="pask__form" onSubmit={submit} noValidate>
-            <p className="pask__lead">A question about the program, the terms or the cohort? We reply within 24 hours.</p>
+            <p className="pask__lead">A question about the programme, the terms or the cohort? We reply within 24 hours.</p>
             <input ref={botRef} type="checkbox" name="botcheck" className="form__trap" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <div className="pask__row">
               <div className={`field ${errors.name ? "has-error" : ""}`}>
@@ -702,6 +717,8 @@ function Apply() {
         linkedin: v.linkedin.trim(),
         experience: v.experience,
       });
+      // only after the form service confirms receipt
+      track("partner_application_submit", { form_id: "partner_application", page_path: window.location.pathname });
       setStatus("done");
       setToast({ id: Date.now(), tone: "success", title: "Application received", text: "We will reply within 24 hours." });
     } catch {
@@ -741,6 +758,14 @@ function Apply() {
   );
 
   const errorList = Object.entries(errors);
+
+  // the first time the visitor starts filling in the form
+  const started = useRef(false);
+  const onStart = () => {
+    if (started.current) return;
+    started.current = true;
+    track("partner_application_start", { form_id: "partner_application" });
+  };
 
   return (
     <section id="apply" className="papply section" data-tone="light" aria-labelledby="apply-title">
@@ -790,7 +815,7 @@ function Apply() {
               )}
             </div>
           ) : (
-            <form className="form" onSubmit={onSubmit} noValidate>
+            <form className="form" onSubmit={onSubmit} onFocus={onStart} noValidate>
               <Toast toast={toast} onClose={() => setToast(null)} />
               <input ref={botRef} type="checkbox" name="botcheck" className="form__trap" tabIndex={-1} autoComplete="off" aria-hidden="true" />
               <div className="form__head">
@@ -874,10 +899,38 @@ function Apply() {
 
 export default function Partners() {
   usePageMeta({
-    title: "Founding Partner Program",
+    fullTitle: "Founding Partner Programme | Earn Commission with KY Creatives",
     description:
-      "Join KY Creatives as a founding partner. Bring international businesses the websites, apps and custom software they need, and earn 10% to 15% commission on the projects you create.",
+      "Partner with KY Creatives to connect businesses with website, e-commerce, app and software development. Earn commission on eligible projects you help bring in.",
+    ogTitle: "Become a KY Creatives Founding Partner",
+    ogDescription:
+      "Bring businesses that need digital products. KY Creatives handles technical discovery and delivery while you earn commission on eligible closed projects.",
   });
+
+  // apply-CTA and contact clicks, by where they sit on the page
+  useEffect(() => {
+    const onClick = (e) => {
+      const a = e.target.closest?.("a[href]");
+      if (!a) return;
+      const href = a.getAttribute("href") || "";
+      if (href === "#apply") {
+        const where = a.closest(".phero")
+          ? "hero"
+          : a.closest(".calc")
+            ? "calculator"
+            : a.closest(".cta")
+              ? "final"
+              : a.closest(".pfc-pill")
+                ? "cohort"
+                : "page";
+        track("partner_apply_click", { cta_location: where });
+      } else if (href.startsWith("mailto:")) track("partner_contact_click", { contact_type: "email" });
+      else if (href.startsWith("tel:")) track("partner_contact_click", { contact_type: "phone" });
+      else if (/wa\.me|whatsapp/.test(href)) track("partner_contact_click", { contact_type: "whatsapp" });
+    };
+    document.addEventListener("click", onClick, { capture: true });
+    return () => document.removeEventListener("click", onClick, { capture: true });
+  }, []);
 
   const years = new Date().getFullYear() - company.foundedYear;
   const [ask, setAsk] = useState(false);
@@ -886,9 +939,10 @@ export default function Partners() {
     <>
       <PageHero
         theme="ink"
+        kicker="Founding partner programme"
         kickerTone="aqua"
         lines={["Build global relationships.", "Earn on the business", "you create."]}
-        lead="Join KY Creatives as a founding partner. Bring international businesses the websites, apps and custom software they need. Built, backed and completely handled by us."
+        lead="Join KY Creatives as an independent founding partner. Introduce businesses that need websites, e-commerce platforms, mobile apps or custom software. You build the relationship and bring the opportunity; our team handles technical discovery, proposals and delivery."
         art={
           <>
             <Glow />
@@ -905,7 +959,8 @@ export default function Partners() {
           </Button>
         </div>
         <p className="pearn" data-reveal="up" data-delay="0.4">
-          Earn up to <strong>10% to 15%</strong> per project, in USD.
+          Earn <strong>10% to 15%</strong> on eligible project value, based on the applicable partner tier. Founding-partner
+          terms are explained below.
         </p>
       </PageHero>
 
@@ -924,7 +979,7 @@ export default function Partners() {
           <ol role="list" className="ptiers__list" data-stagger="">
             {TIERS.map((t, i) => (
               <li key={t.label} className={`ptier ptier--${i + 1}`}>
-                <span className="ptier__label t-meta">{t.label} a month</span>
+                <h3 className="ptier__label t-meta">{t.label} a month</h3>
                 <span className="ptier__rate">{pct(t.rate)}</span>
                 <span className="ptier__note">{t.note}</span>
                 <span className="ptier__eg">
@@ -1021,10 +1076,12 @@ export default function Partners() {
             </div>
           </div>
           <ol role="list" className="prep__list" data-stagger="">
-            {REPRESENT.map(([t, d], i) => (
+            {REPRESENT.map(([t, d, to], i) => (
               <li key={t}>
                 <span className="prep__n t-meta">{String(i + 1).padStart(2, "0")}</span>
-                <span className="prep__t">{t}</span>
+                <h3 className="prep__t">
+                  <Link to={to}>{t}</Link>
+                </h3>
                 <span className="prep__d">{d}</span>
               </li>
             ))}
@@ -1046,7 +1103,7 @@ export default function Partners() {
           </div>
           <div className="proles__grid" data-stagger="">
             <div className="proles__col proles__col--you">
-              <p className="proles__h">You own</p>
+              <h3 className="proles__h">You own</h3>
               <ul role="list">
                 {ROLES.you.map((x) => (
                   <li key={x}>
@@ -1057,7 +1114,7 @@ export default function Partners() {
               </ul>
             </div>
             <div className="proles__col proles__col--us">
-              <p className="proles__h">KY Creatives handles</p>
+              <h3 className="proles__h">KY Creatives handles</h3>
               <ul role="list">
                 {ROLES.us.map((x) => (
                   <li key={x}>
@@ -1154,7 +1211,7 @@ export default function Partners() {
               </button>
             </p>
             <div className="pterms" data-reveal="up">
-              <p className="pterms__head t-meta">The program at a glance</p>
+              <p className="pterms__head t-meta">The programme at a glance</p>
               <dl className="pterms__list">
                 {TERMS.map(([k, val]) => (
                   <div key={k}>
@@ -1177,7 +1234,7 @@ export default function Partners() {
       <ContactCTA
         kicker="Next step / Become a partner"
         lines={["Bring the client.", "We’ll build the rest."]}
-        lead="Apply now. We read every application ourselves and reply within 24 hours, with a call to talk it through if it looks like a fit."
+        lead="Apply now. We review every application and, if there’s a fit, arrange a call to discuss your markets, network and the opportunities you can create."
         cta="Apply to become a partner"
         to="#apply"
       />

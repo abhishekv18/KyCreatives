@@ -2409,3 +2409,25 @@
 .hero__title--long .split-line > span {
   white-space: nowrap;
 }
+
+/* Partners: card and column titles are now headings; they keep their look */
+.ptier__label,
+.proles__h {
+  margin: 0;
+}
+
+/* "What you will represent": each category links to its service page */
+.prep__t a {
+  color: inherit;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 400ms var(--ease-out);
+}
+
+.prep__t a:hover,
+.prep__t a:focus-visible {
+  background-size: 100% 1px;
+}

@@ -15,12 +15,14 @@ export const tierFor = (n) => TIERS.find((t) => n >= t.min && n <= t.max) || TIE
 // option that uses it stays hidden (SHOW_MAINTENANCE in Partners.jsx).
 export const RECURRING = { rate: 0.05, months: 12 };
 
+// The five categories a partner represents, each linked to the live service
+// page that covers it (SaaS has no page of its own; custom software covers it).
 export const REPRESENT = [
-  ["Websites", "Company sites, landing pages and content-managed sites."],
-  ["Web applications", "Dashboards, portals and tools that run in the browser."],
-  ["Mobile apps", "Android and iOS apps, from first design to store release."],
-  ["SaaS", "Subscription products, built and grown with the founders."],
-  ["Custom software", "Internal systems shaped around how a business works."],
+  ["Websites", "Company sites, landing pages and content-managed sites.", "/services/website-development"],
+  ["Web applications", "Dashboards, portals and browser-based tools.", "/services/custom-software-development"],
+  ["Mobile apps", "Android and iOS apps from design to store release.", "/services/mobile-app-development"],
+  ["SaaS", "Subscription products built and grown with founders.", "/services/custom-software-development"],
+  ["Custom software", "Internal systems shaped around business operations.", "/services/custom-software-development"],
 ];
 
 export const STEPS = [
@@ -101,10 +103,10 @@ export const TERMS = [
 
 // What happens after an application is sent
 export const NEXT = [
-  ["Send your application", "No fee, no obligation."],
-  ["Hear back within 24 hours", "We read every application ourselves."],
-  ["A 30-minute call", "Meet the team and talk through your markets and network."],
-  ["Onboarding", "Your partner agreement, the services you will represent and how to register leads."],
+  ["Send your application", "No fee, no obligation. Applying does not create a partnership or guarantee acceptance."],
+  ["Hear back within 24 hours", "Every application is read individually, with a reply within 24 hours on working days (IST)."],
+  ["A 30-minute call", "If there is a fit, we arrange a call with you to discuss your markets and network."],
+  ["Onboarding", "Once accepted: your partner agreement, the services you will represent and how to register leads."],
 ];
 
 // The founding cohort: shown as a sliding sequence on the Partners page
