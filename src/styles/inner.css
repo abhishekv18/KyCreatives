@@ -199,7 +199,7 @@
   color: var(--ky-cyan);
 }
 
-/* About hero: one phone with a concept "About us" screen for the studio */
+/* About hero: one phone with a concept "About us" screen for KY Creatives */
 .ahero {
   position: relative;
   display: grid;
@@ -788,7 +788,7 @@
   border-top: 1px solid var(--line-strong);
 }
 
-/* Studio figures under the intro, filling the column beside the list */
+/* Company figures under the intro, filling the column beside the list */
 .acap__figs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1279,7 +1279,7 @@
   line-height: 1.6;
 }
 
-/* Studio card: the same white card as the form, so the two read as a pair */
+/* Office card: the same white card as the form, so the two read as a pair */
 .scard {
   display: grid;
   border-radius: var(--radius-card);
@@ -2029,7 +2029,7 @@
 }
 
 /* Phones and tablets: the hero card already carries email, WhatsApp and
-   phone, so the studio card shows only what it adds (studio, socials,
+   phone, so the office card shows only what it adds (office, socials,
    reviews), and sits before the form so nothing is buried under it. */
 @media (max-width: 959px) {
   .contact__dup,

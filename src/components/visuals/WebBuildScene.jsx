@@ -2,8 +2,8 @@ import { CalendarDays, Check, LayoutGrid, Plus, Settings, Users } from "lucide-r
 
 /*
   The Website development hero: what the service makes, drawn rather than
-  screenshotted. One concept client, an interior design studio ("Linden
-  Studio"): its website in a browser window, the booking app behind it, and
+  screenshotted. One concept client, an interior design firm ("Linden
+  Interiors"): its website in a browser window, the booking app behind it, and
   the code and deploy log that join the two. Built from the brand palette and
   scaled as one with container units. It is a concept, labelled as one, so it
   shows no client work and no real figures.
@@ -11,18 +11,18 @@ import { CalendarDays, Check, LayoutGrid, Plus, Settings, Users } from "lucide-r
 const TODAY = [
   ["MR", "Site visit", "Mehta residence", "10:30", "wbs-dot--violet"],
   ["AO", "Design review", "Arora office", "14:00", "wbs-dot--cobalt"],
-  ["KS", "Handover", "Kapoor studio", "17:00", "wbs-dot--flame"],
+  ["KA", "Handover", "Kapoor apartment", "17:00", "wbs-dot--flame"],
 ];
 
 const CARDS = [
   ["Residential", "Homes and apartments", "a"],
-  ["Workspaces", "Offices and studios", "b"],
+  ["Workspaces", "Offices and showrooms", "b"],
   ["Styling", "Furniture and finishes", "c"],
 ];
 
 const LOG = ["Design approved", "Build passed", "Tests passed", "Speed check 98", "Live"];
 
-/* the studio's hero image: a calm living room under an arched window */
+/* the firm's hero image: a calm living room under an arched window */
 function Room() {
   return (
     <svg viewBox="0 0 200 180" className="wbs-site__art" aria-hidden="true" focusable="false">
@@ -84,10 +84,10 @@ function Site() {
         <i />
         <i />
         <i />
-        <span>lindenstudio.com</span>
+        <span>lindeninteriors.com</span>
       </div>
       <div className="wbs-site__nav">
-        <b>Linden Studio</b>
+        <b>Linden Interiors</b>
         <span>Projects</span>
         <span>Services</span>
         <span>Journal</span>
@@ -95,7 +95,7 @@ function Site() {
       </div>
       <div className="wbs-site__hero">
         <div>
-          <p className="wbs-site__eyebrow">Interior design studio</p>
+          <p className="wbs-site__eyebrow">Interior design</p>
           <p className="wbs-site__title">
             Rooms shaped around
             <br />
@@ -228,7 +228,7 @@ export default function WebBuildScene() {
     <div
       className="wbs"
       role="img"
-      aria-label="A concept website for an interior design studio in a browser window, the booking app behind it and a panel of the code that joins them."
+      aria-label="A concept website for an interior design firm in a browser window, the booking app behind it and a panel of the code that joins them."
     >
       <div className="wbs__code" data-reveal="up" data-delay="0.1" aria-hidden="true">
         <Code />

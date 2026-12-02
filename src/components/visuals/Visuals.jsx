@@ -11,7 +11,7 @@ export function ConceptLabel({ children = "Concept", tone = "light" }) {
   return <span className={`concept-label concept-label--${tone} t-meta`}>{children}</span>;
 }
 
-/* The ceramic vase from the concept store, drawn as a studio product shot */
+/* The ceramic vase from the concept store, drawn as a product photograph */
 function Vase({ tone = "sand", branch = true, crop = false }) {
   const t = {
     sand: ["#e8d6c0", "#c9ab8b", "#9c7c5e"],
@@ -479,7 +479,7 @@ export function DashboardMock() {
   A campaign creative set in KY Creatives' own identity, shown as the formats
   it would actually run in: a 9:16 story, a 1:1 feed post and an organic
   search listing. Headlines are the examples from the brand guidelines; the
-  search snippet is the studio's own description. No metrics are shown.
+  search snippet is KY Creatives' own description. No metrics are shown.
   Sized with container query units, so it scales as one piece.
 */
 export function CampaignSet() {
@@ -536,7 +536,7 @@ export function CampaignSet() {
 }
 
 /*
-  KY Creatives' identity applied, as a studio would present it: the website
+  KY Creatives' identity applied, as an agency would present it: the website
   on screen, the brand guidelines cover, the palette, and the flame mark as an
   app icon. Real assets and real details only.
 */

@@ -15,14 +15,22 @@ import ContactCTA from "../../components/ui/ContactCTA";
 import PartnersStrip from "../../components/ui/PartnersStrip";
 import { Blueprint, Glow } from "../../components/art/Art";
 import WebBuildScene from "../../components/visuals/WebBuildScene";
+import JsonLd from "../../components/seo/JsonLd";
+import { serviceSchema } from "../../lib/serviceSchema";
 
 const service = serviceBySlug["web-apps-websites"];
+
+const SCHEMA = serviceSchema(service, {
+  serviceType: "Website development",
+  description:
+    "Business website, landing page and content-managed website design and development: website redesign, responsive builds, SEO foundations and analytics, and integrations with forms, CRM, email and booking tools.",
+});
 
 function HeroVisual() {
   return (
     <div className="web-hero">
       <WebBuildScene />
-      <p className="web-hero__cap t-meta">Concept: an interior studio’s website and booking app</p>
+      <p className="web-hero__cap t-meta">Concept: an interior design firm’s website and booking app</p>
     </div>
   );
 }
@@ -47,7 +55,7 @@ const COMPARE = [
       "Your team runs on spreadsheets and copy-paste",
       "Customers should book, pay or order without calling",
       "Clients log in to check status, orders or documents",
-      "Your tools don't talk to each other",
+      "Your tools do not talk to each other",
       "You want to grow without adding admin staff",
     ],
   },
@@ -94,9 +102,12 @@ export default function WebAppsWebsites() {
   useServiceMeta(service);
   return (
     <div className="svcpage svcpage--dusk">
+      <JsonLd data={SCHEMA} />
       <ServiceHero
         service={service}
         theme="ink"
+        breadcrumb
+        start="#consultation"
         art={
           <>
             <Blueprint />
@@ -115,7 +126,7 @@ export default function WebAppsWebsites() {
       <RelatedWork
         slugs={["thelabelbysiya", "shabdmailnews", "shivangikaur", "abhinaybuilders", "property-box", "pinkdinosaur", "couponvolume", "bigbrothervisa", "brandgap"]}
         title={["Built for very", "different businesses."]}
-        lead="Fashion, news, coaching, property, real estate, staffing, deals, visas and marketing, for clients worldwide."
+        lead="Websites for fashion, news, coaching, property, real estate, staffing, travel and service businesses, built for clients across different markets."
       />
       <Deliverables items={service.deliverables} tone="cyan" />
       <ServiceFaq faqs={service.faqs} />

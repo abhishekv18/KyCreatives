@@ -513,7 +513,7 @@
   text-decoration-color: rgb(255 255 255 / 0.4);
 }
 
-/* 3. Wordmark: the studio name as a quiet signature */
+/* 3. Wordmark: the company name as a quiet signature */
 .footer__mark {
   padding-inline: var(--gutter);
   /* letters stand exactly on the hairline of the base row (measured baseline offset) */

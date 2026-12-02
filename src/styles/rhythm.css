@@ -2673,11 +2673,11 @@
 
 /* =========================================================
    Website hero scene, refined: one concept client (an interior
-   design studio) with its own warm palette, real copy in place
+   design firm) with its own warm palette, real copy in place
    of placeholder bars, a fuller deploy log and a caption pill.
    ========================================================= */
 
-/* the studio's site uses its own palette, not ours */
+/* the client's site uses its own palette, not ours */
 .wbs-site__nav {
   font-size: 1.3cqi;
 }
@@ -2785,7 +2785,7 @@
     linear-gradient(180deg, #f2ebe1, #e6dacb);
 }
 
-/* the app carries the studio's initial */
+/* the app carries the client's initial */
 .wbs-app__logo {
   display: grid;
   place-items: center;
@@ -2905,4 +2905,263 @@
 
 .web-hero__cap {
   font-size: clamp(11px, 1.1vw, 13px);
+}
+
+/* portfolio card titles link to the live site and keep their look */
+.rwork__name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rwork__name a:hover,
+.rwork__name a:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+/* the consultation form is a jump target; keep it clear of the fixed header */
+.qe[id] {
+  scroll-margin-top: calc(var(--header-h, 72px) + 16px);
+}
+
+/* Client logos: the whole card is a link to the client's live website */
+.pcard,
+.pstrip__item {
+  position: relative;
+}
+
+.logo-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.logo-link:focus-visible {
+  outline: 2px solid var(--ky-violet);
+  outline-offset: 3px;
+}
+
+.pstrip__item:has(.logo-link):hover {
+  transform: translateY(-2px);
+}
+
+.pstrip__item {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+/* portfolio card titles link to the live site and keep their look */
+.pf-card__name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pf-card__name a:hover,
+.pf-card__name a:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+/* "Replies within a day" beside the form title, as on the consultation forms */
+.form__reply {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+}
+
+.form__reply .qe__live {
+  margin-left: 0;
+}
+
+/* Project type: the long option takes two columns where there is room, so its
+   label reads on one line; the grid fills any gap it leaves */
+.field.choice {
+  container-type: inline-size;
+}
+
+/* only when three options fit in a row: the long one then takes two of them */
+@container (min-width: 36rem) {
+  .choice__item--wide {
+    grid-column: span 2;
+  }
+}
+
+/* =========================================================
+   Contact hero: "Talk to our team" card, refined
+   ========================================================= */
+.reach--v2 .reach__head {
+  gap: 8px;
+  padding: clamp(1.25rem, 3vw, 1.6rem) clamp(1.25rem, 3vw, 1.6rem) clamp(1.1rem, 2.6vw, 1.35rem);
+}
+
+.reach--v2 .reach__sub {
+  max-width: 38ch;
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ky-slate);
+}
+
+.reach--v2 .reach__list {
+  display: grid;
+  gap: 2px;
+  padding: 6px clamp(0.5rem, 1.6vw, 0.7rem);
+}
+
+.reach--v2 .reach__list li + li {
+  border-top: 0;
+}
+
+.reach--v2 .reach__list li + li a::before {
+  content: "";
+  position: absolute;
+  left: clamp(0.75rem, 2vw, 0.9rem);
+  right: clamp(0.75rem, 2vw, 0.9rem);
+  top: -1px;
+  height: 1px;
+  background: var(--line);
+  transition: opacity 260ms var(--ease-out);
+}
+
+.reach--v2 .reach__list a {
+  position: relative;
+  gap: clamp(0.8rem, 2vw, 1rem);
+  padding: clamp(0.85rem, 2vw, 1rem) clamp(0.75rem, 2vw, 0.9rem);
+  border-radius: 14px;
+}
+
+.reach--v2 .reach__list a:hover,
+.reach--v2 .reach__list a:focus-visible {
+  background: var(--ky-cloud);
+}
+
+/* the divider hides next to a highlighted row */
+.reach--v2 .reach__list li:hover + li a::before,
+.reach--v2 .reach__list li:hover a::before {
+  opacity: 0;
+}
+
+.reach--v2 .reach__icon {
+  width: clamp(2.4rem, 6vw, 2.75rem);
+  height: clamp(2.4rem, 6vw, 2.75rem);
+  border-radius: 13px;
+  transition: transform 300ms var(--ease-out);
+}
+
+.reach--v2 .reach__icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.reach--v2 .reach__icon--mail {
+  background: rgb(123 77 217 / 0.1);
+  color: var(--ky-violet);
+}
+
+.reach--v2 .reach__icon--wa {
+  background: #25d366;
+  color: var(--ky-white);
+}
+
+.reach--v2 .reach__icon--call {
+  background: var(--ky-ink);
+  color: var(--ky-white);
+}
+
+.reach--v2 .reach__list a:hover .reach__icon {
+  transform: scale(1.05);
+}
+
+/* the shared hover tint from the old card does not apply */
+.reach--v2 .reach__list a:hover .reach__icon--mail {
+  background: rgb(123 77 217 / 0.16);
+  color: var(--ky-violet);
+}
+
+.reach--v2 .reach__list a:hover .reach__icon--wa {
+  background: #1fb457;
+  color: var(--ky-white);
+}
+
+.reach--v2 .reach__list a:hover .reach__icon--call {
+  background: var(--ky-ink);
+  color: var(--ky-white);
+}
+
+.reach--v2 .reach__text {
+  gap: 1px;
+}
+
+.reach--v2 .reach__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.reach--v2 .reach__value {
+  font-size: clamp(1rem, 1.3vw, 1.075rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.reach--v2 .reach__note {
+  font-size: var(--fs-meta-sm);
+  color: var(--ky-slate);
+}
+
+.reach--v2 .reach__go {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgb(23 18 31 / 0.12);
+  color: var(--ky-ink);
+  transition:
+    background-color 300ms var(--ease-out),
+    border-color 300ms var(--ease-out),
+    color 300ms var(--ease-out);
+}
+
+.reach--v2 .reach__go svg {
+  transition: transform 300ms var(--ease-out);
+}
+
+.reach--v2 .reach__list a:hover .reach__go {
+  background: var(--ky-ink);
+  border-color: var(--ky-ink);
+  color: var(--ky-white);
+}
+
+.reach--v2 .reach__list a:hover .reach__go svg {
+  transform: translate(1px, -1px);
+}
+
+.reach--v2 .reach__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: clamp(0.8rem, 2vw, 0.95rem) clamp(1.25rem, 3vw, 1.6rem);
+  font-size: var(--fs-meta-sm);
+}
+
+.reach--v2 .reach__reply {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ky-ink);
+}
+
+.reach--v2 .reach__reply .qe__live {
+  margin-left: 0;
+}
+
+.reach--v2 .reach__clock {
+  color: var(--ky-slate);
+}
+
+.reach--v2 .reach__clock strong {
+  font-weight: 500;
+  color: var(--ky-ink);
+  font-variant-numeric: tabular-nums;
 }

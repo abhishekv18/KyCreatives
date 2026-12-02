@@ -14,7 +14,7 @@ import ContactCTA from "../components/ui/ContactCTA";
 
 /*
   Colour rhythm of the homepage, as chapters of rising intensity:
-  Ink hero -> White studio sheet with the client names -> partners and Ink work
+  Ink hero -> White sheet with the client names -> partners and Ink work
   -> Cloud services with colour stages -> Violet process -> Cloud quotes and
   principles -> Flame CTA -> Ink footer.
 */

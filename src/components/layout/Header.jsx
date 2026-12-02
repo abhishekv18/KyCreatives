@@ -61,7 +61,7 @@ function useHeaderState(pathname, headerRef) {
   return { scrolled, tone };
 }
 
-/* Studio local time: a small, true detail for an international studio. */
+/* Local time in Mathura: a small, true detail for an international team. */
 const timeFormat = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" });
 // function StudioClock() {
 //   const [now, setNow] = useState(() => timeFormat.format(new Date()));

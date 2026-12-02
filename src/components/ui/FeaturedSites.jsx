@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { projectBySlug, shotSrc } from "../../data/projects";
 import { prefersReducedMotion } from "../../lib/motion";
+import { track } from "../../lib/analytics";
 
 const domainOf = (url) => url.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "");
 const HOLD = 5200;
@@ -30,7 +31,7 @@ export default function FeaturedSites({ slugs }) {
         <div className="fsites__side">
           <p className="kicker t-meta">Featured</p>
           <h2 id="fsites-title" className="fsites__title">
-            Stores that sell
+            Stores that sell{" "}
             <br />
             <span>every day.</span>
           </h2>
@@ -73,7 +74,7 @@ export default function FeaturedSites({ slugs }) {
                     src={s.src}
                     srcSet={s.srcSet}
                     sizes="(min-width: 960px) 60vw, 92vw"
-                    alt={k === i ? `${p.name} website home page` : ""}
+                    alt={k === i ? `Homepage preview of ${/^the /i.test(p.name) ? "" : "the "}${p.name} online store` : ""}
                     aria-hidden={k === i ? undefined : "true"}
                     width="1440"
                     height="900"
@@ -86,7 +87,12 @@ export default function FeaturedSites({ slugs }) {
           </div>
           <div className="fsites__caption">
             <p>{cur.summary}</p>
-            <a href={cur.liveUrl} target="_blank" rel="noopener noreferrer">
+            <a
+              href={cur.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track("project_click", { project_name: cur.name, link_url: cur.liveUrl })}
+            >
               Visit {domainOf(cur.liveUrl)}
               <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
               <span className="sr-only"> (opens in a new tab)</span>

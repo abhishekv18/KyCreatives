@@ -3,7 +3,7 @@
 // brand positioning. Anything that depends on a project's platform or scope is
 // marked `scoped: true` so the page can say so plainly instead of promising it.
 
-// Every service the studio offers. Marketing and Design & Graphics are not
+// Every service KY Creatives offers. Marketing and Design & Graphics are not
 // promoted across the site for now: they stay in the footer, keep their
 // pages, and are delivered with BrandGap.
 export const allServices = [
@@ -17,63 +17,69 @@ export const allServices = [
     accent: "dusk",
     meta: {
       title: "Website development for businesses",
+      fullTitle: "Website Development Company | Business Websites & Web Design | KY Creatives",
       description:
-        "KY Creatives designs and develops business websites, landing pages and content-managed sites that load fast, rank well and are easy to update.",
+        "KY Creatives designs and develops fast, responsive business websites, landing pages and CMS websites, with clear messaging, integrations and SEO foundations.",
+      ogTitle: "Website Development Services | KY Creatives",
+      ogDescription:
+        "Professional business websites, landing pages and CMS websites designed to explain your business clearly and turn visitors into enquiries.",
+      ogImage: "/og/kycreatives-website-development.jpg",
+      ogImageAlt: "KY Creatives website development: business websites, landing pages and CMS websites",
     },
     hero: {
       lines: ["A website that explains", "your business clearly."],
-      lead: "We design and develop company websites and landing pages that load fast, read clearly on every screen and stay easy for your team to update after launch.",
+      lead: "KY Creatives designs and develops professional business websites, landing pages and content-managed websites that make your business easy to understand and act on. We combine clear messaging, thoughtful design and reliable development to help turn visitors into enquiries and customers.",
     },
     offerings: [
       {
         title: "Business websites",
-        body: "Company websites that say what you do in plain words and lead visitors to the next step.",
+        body: "Company websites that explain what you do in plain language, build trust and guide visitors to the next step.",
       },
       {
         title: "Landing pages",
-        body: "Focused pages for one campaign, one product or one audience, ready to connect to your ads and forms.",
+        body: "Focused pages for a campaign, product or audience, designed to connect your marketing traffic with a clear action.",
       },
       {
         title: "Content-managed websites",
-        body: "WordPress or a headless CMS set up so your team can publish pages, news and case studies without a developer.",
+        body: "WordPress or another suitable CMS setup that lets your team publish and update pages, news and case studies without relying on a developer for routine edits.",
       },
       {
         title: "Website redesign",
-        body: "A clearer structure, a modern design and faster pages, with redirects in place so search rankings carry over.",
+        body: "A clearer structure, updated visual design and improved page experience, with relevant URL redirects planned to preserve existing search visibility.",
       },
       {
         title: "Responsive build",
-        body: "Layouts tested from small phones to wide monitors, with accessible markup and visible focus states.",
+        body: "Layouts designed and tested for mobile phones, tablets and desktop screens, with accessible navigation and usable controls.",
       },
       {
         title: "SEO foundations and analytics",
-        body: "Clean page structure, metadata, sitemaps and analytics set up from day one.",
+        body: "Clear page structure, metadata, XML sitemap and analytics setup, with technical SEO foundations included in the build.",
       },
       {
         title: "Integrations",
-        body: "Forms, CRM, email and booking tools connected to the site, in code another developer can pick up.",
+        body: "Forms, CRM, email, booking and other business tools connected to the website. Integration scope is confirmed for each project.",
         scoped: true,
       },
     ],
     deliverables: [
       "Sitemap and page structure",
       "Interface design for desktop and mobile",
-      "Front-end and back-end build on an agreed stack",
+      "Front-end and back-end build on an agreed technology stack",
       "Content entry, SEO basics and analytics setup",
       "Documentation and a handover call",
     ],
     faqs: [
       {
         q: "Which technologies do you use?",
-        a: "Our recent work includes WordPress, Shopify, PHP, Node.js and hand-written front ends. We choose the stack per project and explain the reason.",
+        a: "Our recent work includes WordPress, Shopify, PHP, Node.js and custom front ends. We choose the technology based on your website requirements, content needs, integrations, performance goals and plans for future updates. We explain the recommended stack before development begins.",
       },
       {
         q: "Can we update the content ourselves?",
-        a: "Yes. We set up a content system your team can use and show you how.",
+        a: "Yes. Where the project includes a content management system, we set up editable page content and provide a handover so your team can manage routine updates such as text, images, blog posts and other agreed content. The exact editing access depends on the platform and project scope.",
       },
       {
         q: "Do you work with clients in other countries?",
-        a: "Yes. We work with businesses across time zones and plan calls and reviews around your working hours.",
+        a: "Yes. We work with businesses in India and internationally. Project communication, meetings and delivery are handled remotely, with the scope, timeline and payment terms agreed before work begins.",
       },
     ],
     cta: "Tell us what the website needs to do.",

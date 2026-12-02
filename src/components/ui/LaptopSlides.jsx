@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { prefersReducedMotion } from "../../lib/motion";
 
 /*
-  The consultation laptop: the website designs from the studio's earlier site,
+  The consultation laptop: the website designs from KY Creatives' earlier site,
   cross-fading one into the next with a slow push-in on each. Every section
   starts on a different design; with reduced motion the screen stays still.
 */

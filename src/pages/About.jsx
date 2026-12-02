@@ -47,7 +47,7 @@ const WAYS = [
   },
 ];
 
-/* Hero centrepiece: a concept "About us" screen for the studio, on one phone */
+/* Hero centrepiece: a concept "About us" screen for KY Creatives, on one phone */
 function HeroVisual() {
   return (
     <figure className="ahero">
@@ -143,7 +143,7 @@ const KINDS = [
   ["Non-profit", "Non-profits and organisations"],
 ];
 
-// The first ten websites, in the order of the studio's own list.
+// The first ten websites, in the order of KY Creatives own list.
 const STRIP = projects.slice(0, 10).map((p) => p.slug);
 
 /*
@@ -272,7 +272,7 @@ function Essence() {
 
 export default function About() {
   usePageMeta({
-    title: "About the studio",
+    title: "About KY Creatives",
     description:
       "KY Creatives is an international digital development partner, based in Mathura, building e-commerce platforms, mobile apps and custom software for businesses worldwide since 2019.",
   });

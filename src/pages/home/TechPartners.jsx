@@ -1,7 +1,7 @@
 import SplitHeading from "../../components/ui/SplitHeading";
 
 /*
-  The platforms the studio builds with (not a claim of official partnership), as a slow, continuous slider of
+  The platforms KY Creatives builds with (not a claim of official partnership), as a slow, continuous slider of
   full-colour logos on white cards that keeps moving; with reduced motion it
   becomes a still, wrapping set.
 */

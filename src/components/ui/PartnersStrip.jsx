@@ -17,6 +17,16 @@ function Logo({ p, hidden }) {
         <img src={p.image} alt={hidden ? "" : `${p.name} logo`} loading="lazy" decoding="async" />
       )}
       {!hidden && p.wordmark && <span className="sr-only">{p.name}</span>}
+      {p.url && (
+        <a
+          className="logo-link"
+          href={p.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visit ${p.name} website (opens in a new tab)`}
+          tabIndex={hidden ? -1 : undefined}
+        />
+      )}
     </li>
   );
 }
@@ -26,7 +36,7 @@ function Logo({ p, hidden }) {
   line on the left and the logos gliding past on the right. The full two-row
   section stays on the home page; both read from the same partners list.
 */
-export default function PartnersStrip() {
+export default function PartnersStrip({ seeAll = "/portfolio" }) {
   return (
     <section className="pstrip" data-tone="light" aria-labelledby="pstrip-title">
       <div className="container pstrip__inner">
@@ -35,10 +45,17 @@ export default function PartnersStrip() {
           <h2 id="pstrip-title" className="pstrip__title">
             Trusted by <b>growing</b> businesses
           </h2>
-          <Link to="/portfolio" className="pstrip__link">
-            See their websites
-            <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
-          </Link>
+          {seeAll.startsWith("#") ? (
+            <a href={seeAll} className="pstrip__link">
+              See their websites
+              <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
+            </a>
+          ) : (
+            <Link to={seeAll} className="pstrip__link">
+              See their websites
+              <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
+            </Link>
+          )}
         </div>
         <div className="pstrip__rail">
           <ul role="list" className="pstrip__track" aria-label="Client logos">

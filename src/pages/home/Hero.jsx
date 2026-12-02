@@ -137,7 +137,7 @@ export default function Hero() {
             <span className="hero__top-brand">
               KY Creatives<span aria-hidden="true"> · </span>
             </span>
-            Design-led studio<span aria-hidden="true"> · </span>Est. {company.foundedYear}
+            Digital development partner<span aria-hidden="true"> · </span>Est. {company.foundedYear}
           </p> */}
 
 

@@ -178,7 +178,7 @@
 }
 
 /* =========================================================
-   PORTFOLIO PAGE: every website, in the order of the studio's
+   PORTFOLIO PAGE: every website, in the order of KY Creatives'
    own list, as a grid of tall cards.
    ========================================================= */
 .pf {
@@ -269,7 +269,7 @@
 
 @media (min-width: 1680px) {
   .pf__grid[role="list"] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

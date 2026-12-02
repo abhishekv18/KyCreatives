@@ -1,4 +1,4 @@
-// The studio's websites, in the order of the KY Creatives Linktree
+// KY Creatives' websites, in the order of the KY Creatives Linktree
 // (linktr.ee/kycreatives). Descriptions only state what each site is, as
 // visible on the live site itself. No results or metrics are claimed.
 // Screenshots in /images/work were captured from the live sites (October 2026).
@@ -54,7 +54,7 @@ export const projects = [
     "https://shabdmailnews.com/"),
   p("shivangikaur", "Coach Shivangi Kaur", "Tarot and wellness coaching", "Workshop website", "business",
     "A website for a coach's live tarot and energy-healing workshop, built around the programme and registration.",
-    "http://shivangikaur.com/"),
+    "https://shivangikaur.com/"),
   p("abhinaybuilders", "Abhinay Builders", "Property sales and marketing", "Business website", "business",
     "A website for a nationwide property marketing and sales partner, setting out how it markets and sells projects for developers.",
     "https://greenyellow-goldfish-811242.hostingersite.com/"),

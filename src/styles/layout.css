@@ -176,7 +176,7 @@
   transform: rotate(180deg);
 }
 
-/* ---------- Right side: studio clock + CTA ---------- */
+/* ---------- Right side: local clock + CTA ---------- */
 .site-header__actions {
   display: flex;
   align-items: center;
@@ -192,7 +192,7 @@
   white-space: nowrap;
 }
 
-/* a small live pulse: the studio clock is running */
+/* a small live pulse: the clock is running */
 .site-header__clock-dot {
   position: relative;
   width: 6px;
@@ -330,7 +330,7 @@
   width: 18px;
 }
 
-/* Thin rule separating the studio clock from the call to action */
+/* Thin rule separating the clock from the call to action */
 .site-header__divider {
   display: none;
   width: 1px;

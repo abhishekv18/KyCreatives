@@ -1,7 +1,7 @@
 import { useId } from "react";
 
 /*
-  Brand marks for the studio's social profiles. lucide-react no longer ships
+  Brand marks for KY Creatives' social profiles. lucide-react no longer ships
   brand icons, so the official glyphs are inlined here (filled marks from
   Simple Icons, CC0; Instagram drawn as its outline glyph).
 

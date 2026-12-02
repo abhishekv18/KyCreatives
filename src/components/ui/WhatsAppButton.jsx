@@ -38,7 +38,7 @@ export default function WhatsAppButton() {
     >
       <span className="wa__label" aria-hidden="true">
         <span className="wa__title">Chat with us</span>
-        <span className="wa__sub">Talk to the studio directly</span>
+        <span className="wa__sub">Talk to our team directly</span>
       </span>
       <span className="wa__icon" aria-hidden="true">
         <WhatsAppMark />

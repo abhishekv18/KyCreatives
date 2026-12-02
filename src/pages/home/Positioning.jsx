@@ -82,7 +82,7 @@ export default function Positioning() {
             </li>
           </ul>
           <Link to="/about" className="pos2__link">
-            More about the studio
+            More about KY Creatives
             <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
           </Link>
         </div>

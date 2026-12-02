@@ -820,6 +820,9 @@ function Apply() {
               <input ref={botRef} type="checkbox" name="botcheck" className="form__trap" tabIndex={-1} autoComplete="off" aria-hidden="true" />
               <div className="form__head">
                 <p className="form__title">Partner application</p>
+                <p className="form__meta form__reply t-meta">
+                  <span className="qe__live" aria-hidden="true" /> Replies within a day
+                </p>
               </div>
               {tried && errorList.length > 0 && (
                 <div className="form-errors" ref={summaryRef} tabIndex={-1} role="alert">

@@ -6,6 +6,7 @@ import PartnersStrip from "../components/ui/PartnersStrip";
 import Button from "../components/ui/Button";
 import { Arcs, Glow } from "../components/art/Art";
 import { Link } from "react-router-dom";
+import { WhatsAppMark } from "../components/ui/WhatsAppButton";
 import { serviceIcons } from "../components/ui/serviceIcons";
 import SocialIcon from "../components/ui/SocialIcon";
 import { company, social, reviewLinks } from "../data/site";
@@ -26,7 +27,7 @@ const SERVICE_ICON = Object.fromEntries(PROJECT_TYPES.map(([label, slug]) => [la
 
 const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" });
 
-/* The quickest ways to reach the studio, with the studio's local time. */
+/* The quickest ways to reach the team, with the local time in Mathura. */
 function ReachCard() {
   const [now, setNow] = useState(() => clock.format(new Date()));
   useEffect(() => {
@@ -34,37 +35,44 @@ function ReachCard() {
     return () => clearInterval(t);
   }, []);
   const ways = [
-    { icon: Mail, label: "Email", value: company.email, href: `mailto:${company.email}` },
-    { icon: MessageCircle, label: "WhatsApp", value: "Message us", href: company.whatsapp, external: true },
-    { icon: Phone, label: "Call", value: company.phoneDisplay, href: company.phoneHref },
+    { key: "mail", icon: <Mail size={18} strokeWidth={1.7} />, label: "Email", value: company.email, note: "Briefs, documents and quotes", href: `mailto:${company.email}` },
+    { key: "wa", icon: <WhatsAppMark />, label: "WhatsApp", value: company.phoneDisplay, note: "Quick questions and voice notes", href: company.whatsapp, external: true },
+    { key: "call", icon: <Phone size={18} strokeWidth={1.7} />, label: "Call", value: company.phoneDisplay, note: "Talk it through with the team", href: company.phoneHref },
   ];
   return (
-    <div className="reach" data-reveal="up" data-delay="0.25">
+    <div className="reach reach--v2" data-reveal="up" data-delay="0.25">
       <div className="reach__head">
-        <p className="reach__title">Quickest ways to reach us</p>
-        <p className="reach__time t-meta">
-          <span className="reach__dot" aria-hidden="true" />
-          Mathura <strong>{now}</strong> IST
-        </p>
+        <p className="reach__title">Talk to our team</p>
+        <p className="reach__sub">Write, message or call. Your message goes straight to the people who build your project.</p>
       </div>
       <ul role="list" className="reach__list">
-        {ways.map(({ icon: Icon, label, value, href, external }) => (
-          <li key={label}>
+        {ways.map(({ key, icon, label, value, note, href, external }) => (
+          <li key={key}>
             <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-              <span className="reach__icon" aria-hidden="true">
-                <Icon size={18} strokeWidth={1.6} />
+              <span className={`reach__icon reach__icon--${key}`} aria-hidden="true">
+                {icon}
               </span>
               <span className="reach__text">
                 <span className="reach__label t-meta">{label}</span>
                 <span className="reach__value">{value}</span>
+                <span className="reach__note">{note}</span>
               </span>
-              <ArrowUpRight className="reach__arrow" size={18} strokeWidth={1.75} aria-hidden="true" />
+              <span className="reach__go" aria-hidden="true">
+                <ArrowUpRight size={16} strokeWidth={1.75} />
+              </span>
               {external && <span className="sr-only"> (opens in a new tab)</span>}
             </a>
           </li>
         ))}
       </ul>
-      <p className="reach__foot">We reply within 24 hours.</p>
+      <div className="reach__foot">
+        <span className="reach__reply">
+          <span className="qe__live" aria-hidden="true" /> Replies within a day
+        </span>
+        <span className="reach__clock">
+          Mathura <strong>{now}</strong> IST
+        </span>
+      </div>
     </div>
   );
 }
@@ -279,6 +287,9 @@ function EnquiryForm() {
       />
       <div className="form__head">
         <p className="form__title">Project enquiry</p>
+        <p className="form__meta form__reply t-meta">
+          <span className="qe__live" aria-hidden="true" /> Replies within a day
+        </p>
       </div>
       {submitted && errorList.length > 0 && (
         <div className="form-errors" ref={summaryRef} tabIndex={-1} role="alert">
@@ -383,7 +394,7 @@ function EnquiryForm() {
           {SERVICE_OPTIONS.map((o) => {
             const Icon = SERVICE_ICON[o] || HelpCircle;
             return (
-              <label key={o} className={`choice__item ${o === OTHER ? "choice__item--alt" : ""}`}>
+              <label key={o} className={`choice__item ${o === OTHER ? "choice__item--alt" : ""} ${o.length > 24 ? "choice__item--wide" : ""}`}>
                 <input
                   type="checkbox"
                   name="services"
@@ -572,7 +583,7 @@ export default function Contact() {
               </ul>
 
               <div className="scard__social">
-                <p className="scard__label t-meta">Follow the studio</p>
+                <p className="scard__label t-meta">Follow KY Creatives</p>
                 <ul role="list" className="scard__icons">
                   {social.map((s) => (
                     <li key={s.label}>

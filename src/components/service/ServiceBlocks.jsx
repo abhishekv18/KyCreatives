@@ -14,7 +14,7 @@ import QuickEnquiry from "../ui/QuickEnquiry";
 const DARK = new Set(["ink", "violet"]);
 
 /** Service page opener: a themed colour field, page-specific art and centrepiece. */
-export function ServiceHero({ service, aside, art, theme = "cloud", focus = false, breadcrumb = false }) {
+export function ServiceHero({ service, aside, art, theme = "cloud", focus = false, breadcrumb = false, start = "/contact" }) {
   const dark = DARK.has(theme);
   return (
     <PageHero
@@ -33,9 +33,15 @@ export function ServiceHero({ service, aside, art, theme = "cloud", focus = fals
       className={`shero shero--${service.slug}`}
     >
       <div className="phero__actions" data-reveal="up" data-delay="0.3">
-        <Button to="/contact" variant={dark ? "flame" : "primary"}>
-          Start a project
-        </Button>
+        {start.startsWith("#") ? (
+          <Button href={start} variant={dark ? "flame" : "primary"}>
+            Start a project
+          </Button>
+        ) : (
+          <Button to={start} variant={dark ? "flame" : "primary"}>
+            Start a project
+          </Button>
+        )}
         <Button href="#offerings" variant="ghost">
           What we offer
         </Button>
@@ -47,7 +53,13 @@ export function ServiceHero({ service, aside, art, theme = "cloud", focus = fals
 // The consultation form under each service hero, in the page's accent, with
 // designed slides on the laptop that match the service.
 const ENQUIRY = {
-  "web-apps-websites": { tone: "violet", theme: "web", interest: "Website" },
+  "web-apps-websites": {
+    tone: "violet",
+    theme: "web",
+    interest: "Website",
+    lines: ["Let's build a website that", "works for your business."],
+    lead: "Tell us about your business, what your website needs to achieve and what you would like to improve. We’ll review your requirements and get back to you with a clear next step.",
+  },
   d2c: { tone: "flame", theme: "d2c", interest: "E-commerce store" },
   "mobile-apps": {
     tone: "violet",
@@ -71,6 +83,7 @@ export function ServiceEnquiry({ service }) {
       interest={e.interest}
       {...(e.lines ? { lines: e.lines } : {})}
       {...(e.lead ? { lead: e.lead } : {})}
+      anchor="consultation"
     />
   );
 }
@@ -235,10 +248,29 @@ export function RelatedWork({ slugs, title = ["Work in this area"], lead }) {
                     />
                   </div>
                   <figcaption>
-                    <h3 className="rwork__name">{p.name}</h3>
+                    <h3 className="rwork__name">
+                      {p.liveUrl ? (
+                        <a
+                          href={p.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${p.name} website (opens in a new tab)`}
+                        >
+                          {p.name}
+                        </a>
+                      ) : (
+                        p.name
+                      )}
+                    </h3>
                     <span className="rwork__sector">{p.sector}</span>
                     {p.liveUrl && (
-                      <a className="rwork__link" href={p.liveUrl} target="_blank" rel="noopener noreferrer">
+                      <a
+                        className="rwork__link"
+                        href={p.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Visit ${p.name} at ${domainOf(p.liveUrl)} (opens in a new tab)`}
+                      >
                         {domainOf(p.liveUrl)}
                         <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
                         <span className="sr-only"> (opens in a new tab)</span>

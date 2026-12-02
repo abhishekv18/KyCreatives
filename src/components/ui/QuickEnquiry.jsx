@@ -33,6 +33,7 @@ export default function QuickEnquiry({
   lead = "Tell us a little about what you need. We reply within 24 hours, with honest advice and a clear next step.",
   theme = "web",
   interest,
+  anchor,
   tone = "violet",
 }) {
   const base = useId();
@@ -130,7 +131,7 @@ export default function QuickEnquiry({
   );
 
   return (
-    <section className={`qe qe--${tone}`} data-tone="light" aria-labelledby={id("title")}>
+    <section id={anchor} className={`qe qe--${tone}`} data-tone="light" aria-labelledby={id("title")}>
       <div className="container qe__grid">
         <div className="qe__intro">
           <p className="kicker t-meta">{kicker}</p>

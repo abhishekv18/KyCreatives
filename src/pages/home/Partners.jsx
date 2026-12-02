@@ -24,6 +24,16 @@ function Card({ p, hidden }) {
         )}
       </span>
       <span className="pcard__name">{p.short || p.name || "Client"}</span>
+      {p.url && (
+        <a
+          className="logo-link"
+          href={p.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visit ${p.name} website (opens in a new tab)`}
+          tabIndex={hidden ? -1 : undefined}
+        />
+      )}
     </li>
   );
 }

@@ -39,7 +39,7 @@ function backToTop() {
 /*
   Footer on Ink. Four bands, top to bottom:
   1. Invitation: a short line and the email on the left, the CTA on the right.
-  2. Index: studio blurb and four link columns on the 12-column grid.
+  2. Index: company blurb and four link columns on the 12-column grid.
   3. Wordmark: "KY Creatives" set very large in a faint tint, as a signature.
   4. Base: copyright, legal links and location.
 */
@@ -48,10 +48,10 @@ const INVITES = {
   default: { kicker: "Have a project in mind?", line: "Let’s build what’s next, together.", cta: "Start a project", to: "/contact" },
   "/about": { kicker: "Work with the team", line: "Meet the people who will build it.", cta: "Start a project", to: "/contact" },
   "/contact": { kicker: "Prefer a quick chat?", line: "Message us. We reply within a day.", cta: "Fill in the enquiry", to: "/contact#enquiry" },
-  "/portfolio": { kicker: "Like what you see?", line: "Your website could be the next one here.", cta: "Start your website", to: "/contact" },
+  "/portfolio": { kicker: "Like what you see?", line: "Your website could be the next one here.", cta: "Start your website", to: "/portfolio#enquiry" },
   "/portfolio/apps": { kicker: "Have an app in mind?", line: "Let’s put it on your customers’ phones.", cta: "Start your app", to: "/contact" },
   "/partners": { kicker: "Questions before you apply?", line: "Talk to us about partnering.", cta: "Apply now", to: "/partners#apply" },
-  "/services/website-development": { kicker: "Need a website?", line: "Let’s build one that’s fast and easy to update.", cta: "Start your website", to: "/contact" },
+  "/services/website-development": { kicker: "Need a website?", line: "Let’s build one that’s fast and easy to update.", cta: "Start your website", to: "/services/website-development#consultation" },
   "/services/ecommerce-development": { kicker: "Selling online?", line: "Let’s build a store customers love to shop.", cta: "Start your store", to: "/contact" },
   "/services/mobile-app-development": { kicker: "Planning an app?", line: "Let’s build one people use every day.", cta: "Start your app", to: "/contact" },
   "/services/custom-software-development": { kicker: "Outgrown spreadsheets?", line: "Let’s build software around your business.", cta: "Start your project", to: "/contact" },
@@ -131,8 +131,8 @@ export default function Footer() {
             </p>
           </div>
 
-          <nav className="footer__col footer__col--studio" aria-label="Footer: studio">
-            <h2 className="footer__h t-meta">Studio</h2>
+          <nav className="footer__col footer__col--studio" aria-label="Footer: company">
+            <h2 className="footer__h t-meta">Company</h2>
             <ul role="list">
               <li>
                 <Link to="/">Home</Link>
