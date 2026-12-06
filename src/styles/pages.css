@@ -90,42 +90,47 @@
   transform-origin: 50% 50%;
 }
 
+/* Each column holds its sites three times and travels exactly one set, so the loop
+   joins without a seam. Odd columns rise, even columns fall, at a steady
+   pace with no pause or turn. The bottom padding equals the gap, so one set
+   (sites plus gaps) is exactly a third of the column. */
 .hero__wall-col {
+  --wall-gap: clamp(14px, 1.6vw, 24px);
   display: grid;
-  gap: clamp(14px, 1.6vw, 24px);
+  gap: var(--wall-gap);
+  padding-bottom: var(--wall-gap);
   align-content: start;
-  animation: wallDrift 16s ease-in-out infinite alternate;
+  animation: wallRise 260s linear infinite;
+  will-change: transform;
 }
 
 .hero__wall-col:nth-child(even) {
   margin-top: 14%;
-  animation-direction: alternate-reverse;
+  animation-name: wallFall;
 }
 
-@keyframes wallDrift {
+@keyframes wallRise {
   from {
-    transform: translateY(-3%);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateY(3%);
+    transform: translate3d(0, -33.3333%, 0);
   }
 }
 
-/* Phones: the columns are shorter, so the same drift reads slower; a quicker
-   cycle and a little more travel give it the same life as on desktop */
+@keyframes wallFall {
+  from {
+    transform: translate3d(0, -33.3333%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Phones: shorter columns, so a shorter cycle keeps the same visible pace */
 @media (max-width: 767px) {
   .hero__wall-col {
-    animation-name: wallDriftSm;
-    animation-duration: 16s;
-  }
-}
-
-@keyframes wallDriftSm {
-  from {
-    transform: translateY(-6%);
-  }
-  to {
-    transform: translateY(6%);
+    animation-duration: 140s;
   }
 }
 

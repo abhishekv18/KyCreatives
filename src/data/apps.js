@@ -22,7 +22,16 @@ export const apps = [
     ],
     platforms: ["Android", "Doctor consultations"],
     link: { href: "https://www.maacubs.com/", label: "maacubs.com" },
+    category: "MedicalApplication",
     screens: screens("maacubs", 5),
+    // what each screen shows, in order
+    alts: [
+      "MaaCubs welcome screen: your pregnancy journey starts here",
+      "MaaCubs care journey screen: planning for baby, pregnancy care, baby and child care, doctor consultation",
+      "MaaCubs fertility library screen: yoga, diet and nutrition, fertility education and wellness",
+      "MaaCubs doctor consultation screen: doctors by specialty and consultation language",
+      "MaaCubs welcome screen: track growth and stay vaccinated",
+    ],
   },
   {
     slug: "achievam",
@@ -41,7 +50,13 @@ export const apps = [
     ],
     platforms: ["Android", "Google Play"],
     link: { href: "https://play.google.com/store/apps/details?id=com.achievam.scholar", label: "Google Play" },
+    category: "EducationalApplication",
     screens: screens("achievam", 3),
+    alts: [
+      "Achievam exam preparation app home screen: exam categories and top test series",
+      "Achievam CBSE Board test series screen with chapter-wise practice papers",
+      "Achievam exam preparation app login screen: email, mobile and Google sign-in",
+    ],
   },
 ].filter((a) => a.screens.length);
 

@@ -11,6 +11,54 @@ import ContactCTA from "../components/ui/ContactCTA";
 import { Glow, Orbits } from "../components/art/Art";
 import { apps, designs } from "../data/apps";
 import { gsap, prefersReducedMotion } from "../lib/motion";
+import { Link } from "react-router-dom";
+import JsonLd from "../components/seo/JsonLd";
+import { ORIGIN } from "../lib/serviceSchema";
+import { track } from "../lib/analytics";
+
+// The app portfolio as structured data: the page, its breadcrumb, and the two
+// apps in the order shown. Only verified details; no ratings, prices or downloads.
+const PAGE_URL = `${ORIGIN}/portfolio/apps`;
+const SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${PAGE_URL}#page`,
+      url: PAGE_URL,
+      name: "Mobile App Portfolio",
+      description: "Mobile apps designed and developed by KY Creatives, including MaaCubs healthcare and Achievam exam preparation applications.",
+      isPartOf: { "@id": `${ORIGIN}/#website` },
+      creator: { "@id": `${ORIGIN}/#organization` },
+      publisher: { "@id": `${ORIGIN}/#organization` },
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: apps.length,
+        itemListElement: apps.map((a, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": "MobileApplication",
+            name: a.name,
+            operatingSystem: "Android",
+            applicationCategory: a.category,
+            description: a.summary,
+            url: a.link.href,
+            creator: { "@id": `${ORIGIN}/#organization` },
+          },
+        })),
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${ORIGIN}/` },
+        { "@type": "ListItem", position: 2, name: "Our Work", item: `${ORIGIN}/portfolio` },
+        { "@type": "ListItem", position: 3, name: "Applications and Software", item: PAGE_URL },
+      ],
+    },
+  ],
+};
 
 /** A slim phone frame around a real app screen. */
 function Phone({ src, alt = "", className = "", eager = false }) {
@@ -109,9 +157,9 @@ function AppCase({ app, index }) {
               <span>{String(index + 1).padStart(2, "0")}</span>
               {app.kind}
             </p>
-            <h2 id={`acase-${app.slug}`} className="acase__name">
+            <h3 id={`acase-${app.slug}`} className="acase__name">
               {app.name}
-            </h2>
+            </h3>
             <p className="acase__sector">{app.sector}</p>
           </div>
           <div className="acase__about">
@@ -122,7 +170,18 @@ function AppCase({ app, index }) {
                   <li key={p}>{p}</li>
                 ))}
               </ul>
-              <a className="acase__link" href={app.link.href} target="_blank" rel="noopener noreferrer">
+              <a
+                className="acase__link"
+                href={app.link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={
+                  app.link.label === "Google Play"
+                    ? `${app.name} on Google Play (opens in a new tab)`
+                    : `Visit the ${app.name} website, ${app.link.label} (opens in a new tab)`
+                }
+                onClick={() => track("project_click", { project_name: app.name, link_url: app.link.href })}
+              >
                 {app.link.label}
                 <ArrowUpRight size={18} strokeWidth={1.75} aria-hidden="true" />
                 <span className="sr-only"> (opens in a new tab)</span>
@@ -136,7 +195,7 @@ function AppCase({ app, index }) {
         <ul role="list" className="acase__phones" ref={rowRef} data-stagger="" aria-label={`${app.name} screens`}>
           {app.screens.map((src, k) => (
             <li key={src}>
-              <Phone src={src} alt={`${app.name} app, screen ${k + 1}`} />
+              <Phone src={src} alt={app.alts?.[k] || `${app.name} app, screen ${k + 1}`} />
             </li>
           ))}
         </ul>
@@ -182,18 +241,28 @@ function DesignCase({ design }) {
 
 export default function Apps() {
   usePageMeta({
-    title: "Applications and Software",
-    description: "Mobile apps designed and built by KY Creatives: healthcare and exam preparation apps for Android, shown screen by screen.",
+    fullTitle: "Mobile App Portfolio | Healthcare & Education Apps | KY Creatives",
+    description:
+      "Explore mobile apps designed and developed by KY Creatives, including MaaCubs healthcare and Achievam exam preparation applications.",
+    ogTitle: "Mobile App Portfolio | KY Creatives",
+    ogDescription: "See mobile applications designed and developed by KY Creatives, with real app screens and feature highlights.",
+    ogImage: "/og/kycreatives-app-portfolio.jpg",
+    ogImageAlt: "MaaCubs and Achievam app screens, designed and developed by KY Creatives",
   });
 
   return (
     <>
+      <JsonLd data={SCHEMA} />
       <PageHero
         theme="ink"
-        kicker="Our Work / Applications and Software"
+        breadcrumb={[
+          { label: "Home", to: "/" },
+          { label: "Our Work", to: "/portfolio" },
+          { label: "Applications and Software" },
+        ]}
         kickerTone="aqua"
         lines={["Apps people", "keep on their phone."]}
-        lead="Healthcare, learning and everyday services, designed and engineered by the same team. Every screen here is from an app in use."
+        lead="Explore mobile applications designed and developed by KY Creatives for healthcare, education and everyday needs. From user journeys and interface design to app development and release, we bring the complete product experience together."
         art={
           <>
             <Glow />
@@ -204,7 +273,7 @@ export default function Apps() {
         className="phero--apps"
       >
         <div className="phero__actions" data-reveal="up" data-delay="0.3">
-          <Button to="/contact" variant="flame">
+          <Button href="#enquiry" variant="flame">
             Start your app
           </Button>
           <Button href="#apps" variant="ghost">
@@ -222,7 +291,7 @@ export default function Apps() {
           </li>
           <li>
             <span>Delivered</span>
-            Design to app-store release
+            Design to app release
           </li>
         </ul>
       </PageHero>
@@ -230,9 +299,17 @@ export default function Apps() {
       <div className="aintro" id="apps">
         <div className="container aintro__inner">
           <SplitHeading as="h2" className="aintro__title" lines={["Real screens,", "from apps in use."]} />
-          <p className="aintro__lead" data-reveal="up">
-            Each app below is shown screen by screen, as its users see it, with the features we designed and built.
-          </p>
+          <div className="aintro__side">
+            <p className="aintro__lead" data-reveal="up">
+              Each app below is shown screen by screen, as its users see it, with the features we designed and built.
+            </p>
+            <p className="aintro__more" data-reveal="up">
+              Looking for websites and online stores?{" "}
+              <Link to="/portfolio" className="link-u">
+                See our website portfolio
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
 
@@ -251,9 +328,10 @@ export default function Apps() {
         lead="Tell us who the app is for and what it needs to do. We reply within 24 hours."
         theme="mobile"
         interest="Mobile application"
+        anchor="enquiry"
       />
       <PartnersStrip />
-      <ContactCTA lines={["Your app could", "be the next one."]} />
+      <ContactCTA lines={["Your app could", "be the next one."]} to="#enquiry" />
     </>
   );
 }

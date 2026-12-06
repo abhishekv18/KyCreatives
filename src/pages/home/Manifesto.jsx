@@ -54,9 +54,9 @@ export default function Manifesto() {
           })}
         </h2>
         <p className="manifesto__copy">
-          KY Creatives is a website and software development company helping businesses turn ideas into reliable digital
-          products. From e-commerce websites and mobile apps to custom web applications, we bring strategy, design and
-          engineering together from the first conversation to launch.
+          KY Creatives is a website and software development company turning ideas into reliable digital products. From
+          e-commerce and mobile apps to custom web applications, we combine strategy, design and engineering from first
+          conversation to launch.
         </p>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ScrollTrigger } from "../lib/motion";
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { usePageMeta } from "../hooks/usePageMeta";
 import PageHero from "../components/ui/PageHero";
@@ -193,6 +194,9 @@ export default function Portfolio() {
             <p className="sr-only" aria-live="polite">
               Showing: {shownLabel}
             </p>
+            <Link to="/portfolio/apps" className="pf__apps link-u">
+              App portfolio
+            </Link>
           </div>
 
           <ol role="list" className="pf__grid">

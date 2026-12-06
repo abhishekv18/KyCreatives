@@ -15,8 +15,16 @@ import ContactCTA from "../../components/ui/ContactCTA";
 import PartnersStrip from "../../components/ui/PartnersStrip";
 import { Blueprint } from "../../components/art/Art";
 import { PortalMock, ConceptLabel } from "../../components/visuals/Visuals";
+import JsonLd from "../../components/seo/JsonLd";
+import { serviceSchema } from "../../lib/serviceSchema";
 
 const service = serviceBySlug.portals;
+
+const SCHEMA = serviceSchema(service, {
+  serviceType: "Custom software development",
+  description:
+    "Custom business software, web applications and digital platforms: business applications, CRM and ERP systems, SaaS products, customer, vendor and employee portals, internal management systems, workflow automation, integrations and cloud deployment.",
+});
 
 // Each role, what it does, and the screens it can reach. Illustrative of a
 // typical portal; the real map is drawn with each client in discovery.
@@ -56,7 +64,11 @@ const TYPES = ["Sales CRM", "B2B portals", "B2C portals", "Online exam systems",
 
 function HeroVisual() {
   return (
-    <div className="portal-hero">
+    <div
+      className="portal-hero"
+      role="img"
+      aria-label="Concept screen of a supplier portal, showing the supplier role and a purchase order waiting for approval"
+    >
       <div className="portal-hero__mock" data-reveal="up">
         <PortalMock />
       </div>
@@ -148,7 +160,15 @@ export default function Portals() {
   useServiceMeta(service);
   return (
     <div className="svcpage svcpage--cobalt">
-      <ServiceHero service={service} theme="cobalt" art={<Blueprint tone="light" />} aside={<HeroVisual />} />
+      <JsonLd data={SCHEMA} />
+      <ServiceHero
+        service={service}
+        theme="cobalt"
+        art={<Blueprint tone="light" />}
+        aside={<HeroVisual />}
+        breadcrumb
+        start="#consultation"
+      />
       <ServiceEnquiry service={service} />
       <RoleMap />
       <Offerings
@@ -159,7 +179,7 @@ export default function Portals() {
       <section className="ptypes" data-tone="light" aria-labelledby="ptypes-title">
         <div className="container ptypes__inner">
           <h2 id="ptypes-title" className="ptypes__title" data-reveal="up">
-            Systems we have delivered
+            Systems we have delivered.
           </h2>
           <ul role="list" className="ptypes__list" data-stagger="">
             {TYPES.map((t, i) => (
@@ -174,9 +194,9 @@ export default function Portals() {
       <AppCases
         slugs={["achievam"]}
         title={["Software we have", "designed and built."]}
-        lead="A learning platform with test series, instructor and student management, built and run by our team."
+        lead="An exam-preparation platform with test series, practice papers and instructor browsing, designed and built by our team."
       />
-      <Deliverables items={service.deliverables} tone="violet" title={["From process map", "to trained team"]} />
+      <Deliverables items={service.deliverables} tone="violet" title={["From process map", "to trained team."]} />
       <ServiceFaq faqs={service.faqs} />
       <OtherServices current={service.slug} />
       <PartnersStrip />

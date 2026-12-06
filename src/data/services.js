@@ -258,46 +258,52 @@ export const allServices = [
     accent: "dusk",
     meta: {
       title: "Custom software development: business apps, CRM, ERP and SaaS",
+      fullTitle: "Custom Software Development Company | KY Creatives",
       description:
-        "KY Creatives develops custom software: business applications, CRM and ERP systems, SaaS products, customer and vendor portals, internal tools, workflow automation and API integrations.",
+        "KY Creatives builds custom business software, web applications, CRM and ERP systems, portals and workflow automation tailored to your operations.",
+      ogTitle: "Custom Software Development | KY Creatives",
+      ogDescription:
+        "Custom business software, portals, CRM, ERP and workflow automation designed around the way your organisation works.",
+      ogImage: "/og/kycreatives-custom-software-development.jpg",
+      ogImageAlt: "KY Creatives custom software development: business software, portals, CRM, ERP and workflow automation",
     },
     hero: {
       lines: ["Software built around your business,", "not the other way around."],
-      lead: "We develop custom software, business platforms and web applications that solve operational challenges and support the way your organisation works.",
+      lead: "KY Creatives designs and develops custom business software, web applications and digital platforms around the way your organisation works. From internal management systems and customer portals to CRM, ERP and workflow automation, we build tools that bring your processes, people and data together.",
     },
     offerings: [
       {
         title: "Custom business applications",
-        body: "Web applications built around one process your team runs every day, from booking and quoting to approvals.",
+        body: "Web applications built around the processes your team runs every day, from booking and quoting to approvals.",
       },
       {
         title: "CRM and ERP systems",
-        body: "Sales pipelines, customer records, inventory, purchasing and reporting in one system shaped to your business.",
+        body: "Sales pipelines, customer records, inventory, purchasing and reporting in one system shaped around your business.",
       },
       {
         title: "SaaS product development",
-        body: "Subscription products with onboarding, accounts, billing and the everyday screens your users return to.",
+        body: "Subscription-based software with user onboarding, accounts, billing and the everyday tools customers return to.",
       },
       {
         title: "Customer, vendor and employee portals",
-        body: "One secure place where each person sees what they need: orders, documents, requests and updates.",
+        body: "A secure workspace where each user sees the orders, documents, requests and updates relevant to their role.",
       },
       {
         title: "Internal management systems",
-        body: "Admin dashboards and back-office tools that replace spreadsheets and email threads.",
+        body: "Admin dashboards and back-office tools that bring operational work out of disconnected spreadsheets and email threads.",
       },
       {
         title: "Workflow automation",
-        body: "Routine steps such as notifications, approvals and data entry handled by the system, not by hand.",
+        body: "Routine steps such as notifications, approvals and data entry handled by the system instead of manually.",
       },
       {
         title: "API and third-party integrations",
-        body: "Connections to payment, accounting, messaging and the other tools you already use.",
+        body: "Connections to payment, accounting, messaging and other tools your business already uses. Scope and provider access are confirmed for each project.",
         scoped: true,
       },
       {
         title: "Cloud deployment and maintenance",
-        body: "Hosting, backups, monitoring and updates on cloud infrastructure, agreed with you before launch.",
+        body: "Deployment, backups, monitoring and updates on agreed cloud infrastructure, with responsibilities defined before launch.",
       },
     ],
     deliverables: [
@@ -310,15 +316,15 @@ export const allServices = [
     faqs: [
       {
         q: "Can the software connect to the tools we already use?",
-        a: "Often, yes. We check what your current tools allow during discovery and confirm what can be connected before the build starts.",
+        a: "Often, yes. We review the tools your business already uses during discovery and confirm which integrations are technically available and appropriate before development starts. Integration scope depends on the provider, API access and project requirements.",
       },
       {
         q: "How do you handle sensitive data?",
-        a: "We keep access role-based, store only what the system needs and agree hosting and backup arrangements with you before launch.",
+        a: "We define access permissions and data-handling requirements around the people and processes that use the system. Security controls, hosting, backups and any compliance requirements are agreed during discovery and documented in the project scope.",
       },
       {
         q: "Can we start small?",
-        a: "Yes. Most systems start with one process done well, then grow from there.",
+        a: "Yes. We can prioritise the most important workflow or user group for an initial release, then plan additional features and integrations in later phases. The first phase is agreed around your business priorities and budget.",
       },
     ],
     cta: "Tell us which process you want to move out of spreadsheets.",

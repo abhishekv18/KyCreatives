@@ -113,14 +113,16 @@ export default function Hero() {
         <div className="hero__wall-grid">
           {WALL.map((col, c) => (
             <div key={c} className="hero__wall-col">
-              {col.map((p) => (
+              {/* each column is its sites three times over, so the loop has no seam
+                  and the column always reaches past both edges of the screen */}
+              {[...col, ...col, ...col].map((p, k) => (
                 <img
-                  key={p.slug}
+                  key={`${p.slug}-${k}`}
                   src={p.image.replace(".webp", "-sm.webp")}
                   alt=""
                   width="640"
                   height="800"
-                  loading={c < 3 ? "eager" : "lazy"}
+                  loading={c < 3 && k < col.length ? "eager" : "lazy"}
                   decoding="async"
                   fetchPriority={c < 3 ? "auto" : "low"}
                 />

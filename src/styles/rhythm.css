@@ -3165,3 +3165,162 @@
   color: var(--ky-ink);
   font-variant-numeric: tabular-nums;
 }
+
+/* case-study title links to the full case study and keeps its look */
+.acases__name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.acases__name a:hover,
+.acases__name a:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+/* Phones: a single case study stacks like the others (the wide two-column
+   rule for one case is for larger screens only) */
+@media (max-width: 639px) {
+  .acases__list[role="list"]:not(:has(> li:nth-child(2))) .acases__item {
+    grid-template-columns: 1fr;
+  }
+  .acases__list[role="list"] .acases__phone {
+    width: min(170px, 100%);
+    justify-self: center;
+  }
+}
+
+/* =========================================================
+   A lone case study (Custom Software): two fanned screens on
+   the left, the story beside them, features in two columns
+   ========================================================= */
+.acases__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px clamp(1.25rem, 3vw, 2rem);
+}
+
+.acases__links .acases__link {
+  margin-top: 0;
+}
+
+.acases__store {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.72);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.acases__store:hover,
+.acases__store:focus-visible {
+  color: var(--ky-white);
+}
+
+.acases__phone-b {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .acases__list[role="list"]:not(:has(> li:nth-child(2))) .acases__item {
+    grid-template-columns: 380px minmax(0, 700px);
+    justify-content: center;
+    gap: clamp(2.5rem, 6vw, 6rem);
+    padding: clamp(2rem, 3vw, 2.75rem) clamp(2rem, 4vw, 3.5rem);
+  }
+
+  /* two screens: the main one in front, a second one tilted behind it */
+  .acases__list[role="list"]:not(:has(> li:nth-child(2))) .acases__phone {
+    position: relative;
+    width: 380px;
+    max-width: none;
+    padding-right: 128px;
+  }
+
+  .acases__list[role="list"]:not(:has(> li:nth-child(2))) .acases__phone > :first-child {
+    position: relative;
+    z-index: 1;
+  }
+
+  .acases__list[role="list"]:not(:has(> li:nth-child(2))) .acases__phone-b {
+    display: block;
+    position: absolute;
+    top: 9%;
+    right: 0;
+    width: 58%;
+    transform: rotate(7deg);
+    transform-origin: 30% 80%;
+    opacity: 0.78;
+    filter: saturate(0.9);
+  }
+
+  .acases__list[role="list"]:not(:has(> li:nth-child(2))) .acases__body {
+    max-width: 680px;
+    gap: 14px;
+  }
+
+  .acases__list[role="list"]:not(:has(> li:nth-child(2))) .acases__name {
+    font-size: clamp(1.9rem, 1.2rem + 1.3vw, 2.5rem);
+    line-height: 1.1;
+  }
+
+  .acases__list[role="list"]:not(:has(> li:nth-child(2))) .acases__summary {
+    font-size: clamp(1rem, 0.9rem + 0.3vw, 1.125rem);
+    line-height: 1.6;
+  }
+
+  /* features framed as a checklist; two columns once there is room */
+  .acases__list[role="list"]:not(:has(> li:nth-child(2))) .acases__built[role="list"] {
+    gap: 10px 24px;
+    margin-block: 6px 8px;
+    padding-block: 18px;
+    border-block: 1px solid var(--ink-line);
+  }
+}
+
+@media (min-width: 1200px) {
+  .acases__list[role="list"]:not(:has(> li:nth-child(2))) .acases__built[role="list"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* App portfolio: app names are H3s and keep their look */
+.acase__name {
+  margin: 0;
+}
+
+/* the two portfolio pages point to each other */
+.aintro__side {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  .aintro__side {
+    grid-column: 8 / span 5;
+    margin-top: 0.55em;
+  }
+  /* inside the wrapper the lead no longer places itself on the page grid */
+  .aintro__side .aintro__lead {
+    grid-column: auto;
+    margin-top: 0;
+  }
+}
+
+.aintro__more {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.pf__apps {
+  align-self: center;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--ky-ink);
+}

@@ -68,7 +68,13 @@ const ENQUIRY = {
     lines: ["Let's bring your", "app idea to life."],
     lead: "Tell us about your app idea, the people it will serve and what you want it to achieve. We’ll review your requirements and get back to you with a clear next step.",
   },
-  portals: { tone: "cobalt", theme: "portals", interest: "Custom software" },
+  portals: {
+    tone: "cobalt",
+    theme: "portals",
+    interest: "Custom software",
+    lines: ["Let's build software", "around your business."],
+    lead: "Tell us about the process you want to improve, the people who will use the system and the problem you need to solve. We’ll review your requirements and get back to you with a clear next step.",
+  },
   marketing: { tone: "orange", theme: "marketing", interest: "Marketing" },
   "design-graphics": { tone: "cyan", theme: "design", interest: "Branding" },
 };
@@ -187,12 +193,20 @@ export function AppCases({ slugs, title = ["Case studies"], lead }) {
                   src={a.screens[a.slug === "maacubs" ? 1 : 0]}
                   alt={`${a.name} ${a.kind.toLowerCase()} screen on a phone`}
                 />
+                {/* a lone case study shows a second screen, fanned behind the first */}
+                {list.length === 1 && a.screens[1] && (
+                  <div className="acases__phone-b" aria-hidden="true">
+                    <PhoneFrame src={a.screens[a.slug === "maacubs" ? 2 : 1]} alt="" />
+                  </div>
+                )}
               </div>
               <div className="acases__body">
                 <p className="acases__sector t-meta">
                   {a.kind} / {a.sector}
                 </p>
-                <h3 className="acases__name">{a.name}</h3>
+                <h3 className="acases__name">
+                  <Link to="/portfolio/apps">{a.name}</Link>
+                </h3>
                 <p className="acases__summary">{a.summary}</p>
                 <ul role="list" className="acases__built">
                   {a.built.map((b) => (
@@ -202,10 +216,19 @@ export function AppCases({ slugs, title = ["Case studies"], lead }) {
                     </li>
                   ))}
                 </ul>
-                <Link to="/portfolio/apps" className="acases__link">
-                  See the full case study<span className="sr-only">: {a.name}</span>
-                  <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
-                </Link>
+                <div className="acases__links">
+                  <Link to="/portfolio/apps" className="acases__link">
+                    See the full case study<span className="sr-only">: {a.name}</span>
+                    <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+                  </Link>
+                  {list.length === 1 && a.link && (
+                    <a className="acases__store" href={a.link.href} target="_blank" rel="noopener noreferrer">
+                      {a.link.label === "Google Play" ? "Get it on Google Play" : `Visit ${a.link.label}`}
+                      <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  )}
+                </div>
               </div>
             </li>
           ))}
