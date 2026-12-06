@@ -35,7 +35,7 @@ const SCHEMA = {
       url: PAGE_URL,
       name: "Website Portfolio",
       description:
-        "Websites and online stores designed and developed by KY Creatives for fashion, decor, wellness, media, real estate and growing businesses.",
+        "Websites and online stores designed and developed by KYCreatives for fashion, decor, wellness, media, real estate and growing businesses.",
       isPartOf: { "@id": `${ORIGIN}/#website` },
       creator: { "@id": `${ORIGIN}/#organization` },
       publisher: { "@id": `${ORIGIN}/#organization` },
@@ -66,7 +66,7 @@ const SCHEMA = {
 };
 
 /*
-  Every website in the portfolio, in KY Creatives' own order (the KY Creatives
+  Every website in the portfolio, in KYCreatives' own order (the KYCreatives
   Linktree, with BrandGap and MaaCubs at the end), as tall cards with a browser bar and a link to
   the live site.
   A row of filters narrows the grid by kind of website; the enquiry form
@@ -98,13 +98,13 @@ function HeroStack() {
 
 export default function Portfolio() {
   usePageMeta({
-    fullTitle: "Website Portfolio | E-commerce & Business Website Projects | KY Creatives",
+    fullTitle: "Website Portfolio | E-commerce & Business Website Projects | KYCreatives",
     description:
-      "Explore websites and online stores designed and developed by KY Creatives for fashion, decor, wellness, media, real estate and growing businesses.",
-    ogTitle: "Website Portfolio | KY Creatives",
-    ogDescription: "Explore live websites and online stores designed and developed by KY Creatives across multiple industries.",
+      "Explore websites and online stores designed and developed by KYCreatives for fashion, decor, wellness, media, real estate and growing businesses.",
+    ogTitle: "Website Portfolio | KYCreatives",
+    ogDescription: "Explore live websites and online stores designed and developed by KYCreatives across multiple industries.",
     ogImage: "/og/kycreatives-website-portfolio.jpg",
-    ogImageAlt: "A collage of live websites and online stores built by KY Creatives",
+    ogImageAlt: "A collage of live websites and online stores built by KYCreatives",
   });
   const [filter, setFilter] = useState("all");
   // the grid changes height when filtered, so scroll positions are re-measured
@@ -135,7 +135,7 @@ export default function Portfolio() {
         ]}
         kickerTone="aqua"
         lines={["Websites built", "to do real work."]}
-        lead="Explore websites and online stores designed and developed by KY Creatives for businesses across fashion, home decor, wellness, media, real estate and more. Every project brings together thoughtful design, reliable development and a clear purpose."
+        lead="Explore websites and online stores designed and developed by KYCreatives for businesses across fashion, home decor, wellness, media, real estate and more. Every project brings together thoughtful design, reliable development and a clear purpose."
         art={
           <>
             <Glow />

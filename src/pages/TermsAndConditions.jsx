@@ -16,13 +16,13 @@ const sections = [
     body: (
       <>
         <p>
-          This website presents KY Creatives and its services. Content is provided for general information and may
+          This website presents KYCreatives and its services. Content is provided for general information and may
           change without notice. Project screenshots show work for our clients; their names, brands and websites
           belong to them.
         </p>
         <p>
           Contacting us through this website does not create a contract. Any project is governed by a separate proposal
-          or agreement between you and KY Creatives.
+          or agreement between you and KYCreatives.
         </p>
       </>
     ),
@@ -32,7 +32,7 @@ const sections = [
     title: "Website maintenance plans",
     body: (
       <p>
-        The following terms apply to the website maintenance plans offered by KY Creatives (&ldquo;Company&rdquo;,
+        The following terms apply to the website maintenance plans offered by KYCreatives (&ldquo;Company&rdquo;,
         &ldquo;we&rdquo;, &ldquo;us&rdquo;). By purchasing and subscribing to a maintenance plan, you
         (&ldquo;Customer&rdquo;, &ldquo;you&rdquo;) agree to be bound by these terms.
       </p>
@@ -98,7 +98,7 @@ const sections = [
       <ul>
         <li>
           Intellectual property in the maintenance services, including software, tools and documentation, remains the
-          property of KY Creatives.
+          property of KYCreatives.
         </li>
         <li>You may not reproduce, distribute or modify our intellectual property without prior written consent.</li>
       </ul>
@@ -123,7 +123,7 @@ const sections = [
     body: (
       <ul>
         <li>
-          KY Creatives is not liable for any direct, indirect, incidental, consequential or punitive damages arising
+          KYCreatives is not liable for any direct, indirect, incidental, consequential or punitive damages arising
           from the use of, or inability to use, the maintenance services.
         </li>
         <li>
@@ -164,7 +164,7 @@ const sections = [
 export default function TermsAndConditions() {
   usePageMeta({
     title: "Terms & Conditions",
-    description: "Terms for using the KY Creatives website and for KY Creatives website maintenance plans.",
+    description: "Terms for using the KYCreatives website and for KYCreatives website maintenance plans.",
   });
   return (
     <LegalLayout
@@ -173,7 +173,7 @@ export default function TermsAndConditions() {
       lead="Terms for using this website and for our website maintenance plans."
       notice={
         <p>
-          <strong>For KY Creatives to review before launch.</strong> The maintenance plan terms are carried over from
+          <strong>For KYCreatives to review before launch.</strong> The maintenance plan terms are carried over from
           the current kycreatives.com website. The first section, on general use of this website, is a new draft marked
           for review. Project, payment and refund terms are not covered here and should be confirmed separately.
         </p>

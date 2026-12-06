@@ -21,7 +21,7 @@ const sections = [
     body: (
       <>
         <p>
-          Thank you for choosing a KY Creatives website maintenance plan. We work to keep your website running smoothly,
+          Thank you for choosing a KYCreatives website maintenance plan. We work to keep your website running smoothly,
           and we understand that circumstances may change. This policy explains how you can cancel a plan and when a
           refund applies.
         </p>
@@ -130,7 +130,7 @@ const sections = [
 export default function RefundsAndCancellation() {
   usePageMeta({
     title: "Refunds & Cancellation",
-    description: "How to cancel a KY Creatives website maintenance plan, and when a refund applies.",
+    description: "How to cancel a KYCreatives website maintenance plan, and when a refund applies.",
   });
   return (
     <LegalLayout
@@ -139,7 +139,7 @@ export default function RefundsAndCancellation() {
       lead="How to cancel a website maintenance plan, and when a refund applies."
       notice={
         <p>
-          <strong>For KY Creatives to review before launch.</strong> This policy is carried over from the current
+          <strong>For KYCreatives to review before launch.</strong> This policy is carried over from the current
           kycreatives.com website and covers website maintenance plans only. Refund terms for project work are not
           covered here and should be confirmed separately.
         </p>

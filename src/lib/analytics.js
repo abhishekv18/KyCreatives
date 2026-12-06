@@ -1,7 +1,8 @@
 /*
-  Conversion events for GA4. Events go to gtag when the GA4 tag is installed,
-  or to the dataLayer when Google Tag Manager is used; with neither on the
-  page they are dropped, so nothing breaks before analytics is set up.
+  Site events for Google Tag Manager (GTM-M6J9XXNB, installed in index.html).
+  Each is pushed to the dataLayer as { event, ...params }, the shape GTM
+  custom-event triggers listen for. Tags fire according to the visitor's
+  cookie choice (Consent Mode, see src/lib/consent.js).
 
   Events sent:
     generate_lead     a form was sent successfully (form: enquiry, consultation, partner, question)
@@ -9,8 +10,8 @@
 */
 export function track(event, params = {}) {
   if (typeof window === "undefined") return;
-  if (typeof window.gtag === "function") window.gtag("event", event, params);
-  else if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event, ...params });
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event, ...params });
 }
 
 /* One listener for every phone, email and WhatsApp link on the site. */

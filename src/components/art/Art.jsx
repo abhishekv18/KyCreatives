@@ -1,5 +1,5 @@
 /*
-  Original SVG artwork for KY Creatives, built only from the official palette.
+  Original SVG artwork for KYCreatives, built only from the official palette.
   The motif is the "ribbon": broad gradient bands (Flame, Dusk, Aqua) that
   carry the eye across a composition and between sections. It is deliberately
   not derived from the flame mark, which the guidelines reserve as a stamp.

@@ -1,17 +1,17 @@
 // Company facts verified against kycreatives.com (contact page, footer) and the
-// KY Creatives Brand Guidelines 2026. Update here and every page follows.
+// KYCreatives Brand Guidelines 2026. Update here and every page follows.
 
 export const company = {
-  name: "KY Creatives",
+  name: "KYCreatives",
   tagline: "We design and build digital solutions for ambitious businesses.",
   descriptor: "E-commerce, mobile apps and custom software.",
   boilerplate:
-    "KY Creatives designs and develops e-commerce platforms and websites, mobile applications and custom software for businesses worldwide. An international digital development partner, from high-performing online stores to mobile apps and business software.",
+    "KYCreatives designs and develops e-commerce platforms and websites, mobile applications and custom software for businesses worldwide. An international digital development partner, from high-performing online stores to mobile apps and business software.",
   foundedYear: 2019,
   email: "contact@kycreatives.com",
   phoneDisplay: "+91 76697 50672",
   phoneHref: "tel:+917669750672",
-  // Direct wa.me link with KY Creatives' default greeting (the same text the old
+  // Direct wa.me link with KYCreatives' default greeting (the same text the old
   // wa.link/v3qbnn short link carried). Linking straight to WhatsApp avoids the
   // redirect hop, which can drop the pre-filled message when the app opens.
   whatsapp:

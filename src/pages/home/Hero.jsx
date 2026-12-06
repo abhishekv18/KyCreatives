@@ -137,7 +137,7 @@ export default function Hero() {
         <div className="hero__center">
           {/* <p className="hero__top t-meta hero__fade">
             <span className="hero__top-brand">
-              KY Creatives<span aria-hidden="true"> · </span>
+              KYCreatives<span aria-hidden="true"> · </span>
             </span>
             Digital development partner<span aria-hidden="true"> · </span>Est. {company.foundedYear}
           </p> */}

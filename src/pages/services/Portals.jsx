@@ -59,7 +59,7 @@ const ROLES = [
   },
 ];
 
-// Portal types listed in the KY Creatives service menu on kycreatives.com.
+// Portal types listed in the KYCreatives service menu on kycreatives.com.
 const TYPES = ["Sales CRM", "B2B portals", "B2C portals", "Online exam systems", "Travel booking portals", "Custom PHP portals"];
 
 function HeroVisual() {

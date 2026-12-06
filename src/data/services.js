@@ -3,7 +3,7 @@
 // brand positioning. Anything that depends on a project's platform or scope is
 // marked `scoped: true` so the page can say so plainly instead of promising it.
 
-// Every service KY Creatives offers. Marketing and Design & Graphics are not
+// Every service KYCreatives offers. Marketing and Design & Graphics are not
 // promoted across the site for now: they stay in the footer, keep their
 // pages, and are delivered with BrandGap.
 export const allServices = [
@@ -17,18 +17,18 @@ export const allServices = [
     accent: "dusk",
     meta: {
       title: "Website development for businesses",
-      fullTitle: "Website Development Company | Business Websites & Web Design | KY Creatives",
+      fullTitle: "Website Development Company | Business Websites & Web Design | KYCreatives",
       description:
-        "KY Creatives designs and develops fast, responsive business websites, landing pages and CMS websites, with clear messaging, integrations and SEO foundations.",
-      ogTitle: "Website Development Services | KY Creatives",
+        "KYCreatives designs and develops fast, responsive business websites, landing pages and CMS websites, with clear messaging, integrations and SEO foundations.",
+      ogTitle: "Website Development Services | KYCreatives",
       ogDescription:
         "Professional business websites, landing pages and CMS websites designed to explain your business clearly and turn visitors into enquiries.",
       ogImage: "/og/kycreatives-website-development.jpg",
-      ogImageAlt: "KY Creatives website development: business websites, landing pages and CMS websites",
+      ogImageAlt: "KYCreatives website development: business websites, landing pages and CMS websites",
     },
     hero: {
       lines: ["A website that explains", "your business clearly."],
-      lead: "KY Creatives designs and develops professional business websites, landing pages and content-managed websites that make your business easy to understand and act on. We combine clear messaging, thoughtful design and reliable development to help turn visitors into enquiries and customers.",
+      lead: "KYCreatives designs and develops professional business websites, landing pages and content-managed websites that make your business easy to understand and act on. We combine clear messaging, thoughtful design and reliable development to help turn visitors into enquiries and customers.",
     },
     offerings: [
       {
@@ -96,13 +96,13 @@ export const allServices = [
     accent: "flame",
     meta: {
       title: "E-commerce development: Shopify and custom online stores",
-      fullTitle: "E-commerce Website Development Company | KY Creatives",
+      fullTitle: "E-commerce Website Development Company | KYCreatives",
       description:
-        "Build a better online store with KY Creatives. Shopify and custom e-commerce development, store redesigns, payment integrations and order automation.",
-      ogTitle: "E-commerce Development | KY Creatives",
+        "Build a better online store with KYCreatives. Shopify and custom e-commerce development, store redesigns, payment integrations and order automation.",
+      ogTitle: "E-commerce Development | KYCreatives",
       ogDescription: "E-commerce stores designed and developed around your products, customers, operations and growth goals.",
       ogImage: "/og/kycreatives-ecommerce-development.jpg",
-      ogImageAlt: "KY Creatives e-commerce development: online stores built for D2C, B2B and wholesale brands",
+      ogImageAlt: "KYCreatives e-commerce development: online stores built for D2C, B2B and wholesale brands",
     },
     hero: {
       lines: ["Build an online store", "your customers love to shop."],
@@ -174,18 +174,18 @@ export const allServices = [
     accent: "aqua",
     meta: {
       title: "Mobile app development for iOS and Android",
-      fullTitle: "Mobile App Development Company | iOS & Android Apps | KY Creatives",
+      fullTitle: "Mobile App Development Company | iOS & Android Apps | KYCreatives",
       description:
-        "KY Creatives builds iOS and Android mobile apps, from UI/UX and backend development to integrations, testing and app-store launch. Discuss your app idea.",
-      ogTitle: "Mobile App Development | KY Creatives",
+        "KYCreatives builds iOS and Android mobile apps, from UI/UX and backend development to integrations, testing and app-store launch. Discuss your app idea.",
+      ogTitle: "Mobile App Development | KYCreatives",
       ogDescription:
         "Plan, design and build iOS and Android apps with product design, backend integrations, testing and launch support.",
       ogImage: "/og/kycreatives-mobile-app-development.jpg",
-      ogImageAlt: "KY Creatives mobile app development: iOS and Android apps from idea to app store",
+      ogImageAlt: "KYCreatives mobile app development: iOS and Android apps from idea to app store",
     },
     hero: {
       lines: ["From your idea to an app", "people use every day."],
-      lead: "KY Creatives designs and develops iOS and Android mobile apps for businesses, startups and growing brands. From product strategy and UI/UX to development, integrations and app-store launch, we turn your idea into an app built around the people who use it.",
+      lead: "KYCreatives designs and develops iOS and Android mobile apps for businesses, startups and growing brands. From product strategy and UI/UX to development, integrations and app-store launch, we turn your idea into an app built around the people who use it.",
     },
     offerings: [
       {
@@ -258,18 +258,18 @@ export const allServices = [
     accent: "dusk",
     meta: {
       title: "Custom software development: business apps, CRM, ERP and SaaS",
-      fullTitle: "Custom Software Development Company | KY Creatives",
+      fullTitle: "Custom Software Development Company | KYCreatives",
       description:
-        "KY Creatives builds custom business software, web applications, CRM and ERP systems, portals and workflow automation tailored to your operations.",
-      ogTitle: "Custom Software Development | KY Creatives",
+        "KYCreatives builds custom business software, web applications, CRM and ERP systems, portals and workflow automation tailored to your operations.",
+      ogTitle: "Custom Software Development | KYCreatives",
       ogDescription:
         "Custom business software, portals, CRM, ERP and workflow automation designed around the way your organisation works.",
       ogImage: "/og/kycreatives-custom-software-development.jpg",
-      ogImageAlt: "KY Creatives custom software development: business software, portals, CRM, ERP and workflow automation",
+      ogImageAlt: "KYCreatives custom software development: business software, portals, CRM, ERP and workflow automation",
     },
     hero: {
       lines: ["Software built around your business,", "not the other way around."],
-      lead: "KY Creatives designs and develops custom business software, web applications and digital platforms around the way your organisation works. From internal management systems and customer portals to CRM, ERP and workflow automation, we build tools that bring your processes, people and data together.",
+      lead: "KYCreatives designs and develops custom business software, web applications and digital platforms around the way your organisation works. From internal management systems and customer portals to CRM, ERP and workflow automation, we build tools that bring your processes, people and data together.",
     },
     offerings: [
       {
@@ -342,7 +342,7 @@ export const allServices = [
     meta: {
       title: "Digital marketing: SEO, social media and paid advertising",
       description:
-        "KY Creatives plans and runs digital marketing: SEO, local search, social media, Google and Meta advertising, content, email, SMS and lead generation.",
+        "KYCreatives plans and runs digital marketing: SEO, local search, social media, Google and Meta advertising, content, email, SMS and lead generation.",
     },
     hero: {
       lines: ["Marketing you can", "read in the numbers."],
@@ -410,7 +410,7 @@ export const allServices = [
     meta: {
       title: "Brand identity, UI/UX and graphic design",
       description:
-        "KY Creatives designs brand identities, logos, UI/UX, social media creatives, brochures, banners and campaign assets that work together as one system.",
+        "KYCreatives designs brand identities, logos, UI/UX, social media creatives, brochures, banners and campaign assets that work together as one system.",
     },
     hero: {
       lines: ["A brand that looks", "like itself everywhere."],

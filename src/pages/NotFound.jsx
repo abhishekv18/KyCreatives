@@ -4,7 +4,7 @@ import Button from "../components/ui/Button";
 import { Glow } from "../components/art/Art";
 
 export default function NotFound() {
-  usePageMeta({ title: "Page not found", description: "This page does not exist on the KY Creatives website.", noindex: true });
+  usePageMeta({ title: "Page not found", description: "This page does not exist on the KYCreatives website.", noindex: true });
   return (
     <PageHero
       theme="ink"

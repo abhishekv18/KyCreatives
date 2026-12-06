@@ -9,10 +9,11 @@ import Logo from "../ui/Logo";
 import SocialIcon from "../ui/SocialIcon";
 import { services as liveServices } from "../../data/services";
 import { company, social, legalNav } from "../../data/site";
+import { openCookieSettings } from "../../lib/consent";
 
 // Read once when the app loads; the copyright year follows the visitor's clock.
 const YEAR = new Date().getFullYear();
-const MARK = "KY Creatives";
+const MARK = "KYCreatives";
 
 // Privacy, terms and refunds links in the bottom bar: hidden for now. The pages
 // stay live at their URLs; set this to true to show the links again.
@@ -40,7 +41,7 @@ function backToTop() {
   Footer on Ink. Four bands, top to bottom:
   1. Invitation: a short line and the email on the left, the CTA on the right.
   2. Index: company blurb and four link columns on the 12-column grid.
-  3. Wordmark: "KY Creatives" set very large in a faint tint, as a signature.
+  3. Wordmark: "KYCreatives" set very large in a faint tint, as a signature.
   4. Base: copyright, legal links and location.
 */
 // The footer's invitation, phrased for the page it closes
@@ -98,7 +99,7 @@ export default function Footer() {
         <div className="footer__invite">
           <div className="footer__invite-copy">
             <p className="footer__kicker t-meta">{invite.kicker}</p>
-            <p className="footer__line">{invite.line}</p>
+            <h2 className="footer__line">{invite.line}</h2>
             <a className="footer__mail" href={`mailto:${company.email}`}>
               {company.email}
               <ArrowUpRight size={18} strokeWidth={1.75} aria-hidden="true" />
@@ -126,8 +127,9 @@ export default function Footer() {
           <div className="footer__brand">
             <Logo size={26} />
             <p>
-              KY Creatives is a website and software development company building e-commerce platforms, mobile applications
-              and custom digital products for businesses worldwide.
+              KYCreatives is an international digital development and creative technology company based in Mathura, India.
+              We design and develop websites, e-commerce platforms, mobile applications and custom software for businesses in
+              India and worldwide.
             </p>
           </div>
 
@@ -142,6 +144,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/portfolio">Our Work</Link>
+                <ul role="list" className="footer__sub">
+                  <li>
+                    <Link to="/portfolio">Website Portfolio</Link>
+                  </li>
+                  <li>
+                    <Link to="/portfolio/apps">App Portfolio</Link>
+                  </li>
+                </ul>
               </li>
               <li>
                 <Link to="/partners">Partners</Link>
@@ -167,7 +177,7 @@ export default function Footer() {
             <h2 className="footer__h t-meta">Contact</h2>
             <ul role="list">
               <li>
-                <a href={company.phoneHref} className="footer__reach">
+                <a href={company.phoneHref} className="footer__reach" aria-label={`Call KYCreatives on ${company.phoneDisplay}`}>
                   <span className="footer__reach-icon" aria-hidden="true">
                     <Phone size={14} strokeWidth={2} />
                   </span>
@@ -178,7 +188,13 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href={company.whatsapp} target="_blank" rel="noopener noreferrer" className="footer__reach footer__reach--wa">
+                <a
+                  href={company.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer__reach footer__reach--wa"
+                  aria-label={`Message KYCreatives on WhatsApp, ${company.phoneDisplay} (opens in a new tab)`}
+                >
                   <span className="footer__reach-icon" aria-hidden="true">
                     <WhatsAppMark />
                   </span>
@@ -215,7 +231,13 @@ export default function Footer() {
             <ul role="list">
               {social.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="footer__social">
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="footer__social"
+                    aria-label={`KYCreatives on ${s.label} (opens in a new tab)`}
+                  >
                     <SocialIcon name={s.label} size={15} brand />
                     {s.label}
                     <ArrowUpRight size={13} strokeWidth={1.75} aria-hidden="true" className="footer__social-go" />
@@ -234,7 +256,10 @@ export default function Footer() {
 
       <div className="container footer__base">
         <p className="t-meta">
-          &copy; {YEAR} {company.name}. <span className="footer__rights">All rights reserved.</span>
+          &copy; {YEAR} {company.name}. <span className="footer__rights">All rights reserved.</span>{" "}
+          <button type="button" className="footer__cookies" onClick={openCookieSettings}>
+            Cookie settings
+          </button>
         </p>
         {SHOW_LEGAL && (
         <ul role="list" className="footer__legal">

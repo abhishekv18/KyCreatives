@@ -1,11 +1,466 @@
 {
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ],
+  "cleanUrls": true,
   "redirects": [
+    {
+      "source": "/about-us",
+      "destination": "https://www.kycreatives.com/about",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/",
+      "destination": "https://www.kycreatives.com/about",
+      "permanent": true
+    },
+    {
+      "source": "/about-company",
+      "destination": "https://www.kycreatives.com/about",
+      "permanent": true
+    },
+    {
+      "source": "/about-company/",
+      "destination": "https://www.kycreatives.com/about",
+      "permanent": true
+    },
+    {
+      "source": "/contacts",
+      "destination": "https://www.kycreatives.com/contact",
+      "permanent": true
+    },
+    {
+      "source": "/contacts/",
+      "destination": "https://www.kycreatives.com/contact",
+      "permanent": true
+    },
+    {
+      "source": "/our-services",
+      "destination": "https://www.kycreatives.com/",
+      "permanent": true
+    },
+    {
+      "source": "/our-services/",
+      "destination": "https://www.kycreatives.com/",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "https://www.kycreatives.com/",
+      "permanent": true
+    },
+    {
+      "source": "/services/",
+      "destination": "https://www.kycreatives.com/",
+      "permanent": true
+    },
+    {
+      "source": "/terms-conditions",
+      "destination": "https://www.kycreatives.com/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/terms-conditions/",
+      "destination": "https://www.kycreatives.com/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/refund_returns",
+      "destination": "https://www.kycreatives.com/refunds-and-cancellation",
+      "permanent": true
+    },
+    {
+      "source": "/refund_returns/",
+      "destination": "https://www.kycreatives.com/refunds-and-cancellation",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-grid",
+      "destination": "https://www.kycreatives.com/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-grid/",
+      "destination": "https://www.kycreatives.com/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-category/development",
+      "destination": "https://www.kycreatives.com/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-category/development/",
+      "destination": "https://www.kycreatives.com/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-category/marketing",
+      "destination": "https://www.kycreatives.com/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-category/marketing/",
+      "destination": "https://www.kycreatives.com/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-category/media",
+      "destination": "https://www.kycreatives.com/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio-category/media/",
+      "destination": "https://www.kycreatives.com/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "https://www.kycreatives.com/",
+      "permanent": true
+    },
+    {
+      "source": "/app-development",
+      "destination": "https://www.kycreatives.com/services/mobile-app-development",
+      "permanent": true
+    },
+    {
+      "source": "/app-development/",
+      "destination": "https://www.kycreatives.com/services/mobile-app-development",
+      "permanent": true
+    },
+    {
+      "source": "/ecommerce-website",
+      "destination": "https://www.kycreatives.com/services/ecommerce-development",
+      "permanent": true
+    },
+    {
+      "source": "/ecommerce-website/",
+      "destination": "https://www.kycreatives.com/services/ecommerce-development",
+      "permanent": true
+    },
+    {
+      "source": "/multi-vendor-marketplace",
+      "destination": "https://www.kycreatives.com/services/ecommerce-development",
+      "permanent": true
+    },
+    {
+      "source": "/multi-vendor-marketplace/",
+      "destination": "https://www.kycreatives.com/services/ecommerce-development",
+      "permanent": true
+    },
+    {
+      "source": "/web-designing",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/web-designing/",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/website-designing",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/website-designing/",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/custom-website-designing",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/custom-website-designing/",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/responsive-web-designing",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/responsive-web-designing/",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/corporate-website",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/corporate-website/",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/landing-pages",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/landing-pages/",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-website",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate-website/",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/matrimonial-website",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/matrimonial-website/",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/online-learning-website",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/online-learning-website/",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/website-development-services-for-digital-presence",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/website-development-services-for-digital-presence/",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/advertising",
+      "destination": "https://www.kycreatives.com/services/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/advertising/",
+      "destination": "https://www.kycreatives.com/services/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/ppc-advertising",
+      "destination": "https://www.kycreatives.com/services/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/ppc-advertising/",
+      "destination": "https://www.kycreatives.com/services/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/search-engine-optimization",
+      "destination": "https://www.kycreatives.com/services/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/search-engine-optimization/",
+      "destination": "https://www.kycreatives.com/services/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/social-media-marketing",
+      "destination": "https://www.kycreatives.com/services/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/social-media-marketing/",
+      "destination": "https://www.kycreatives.com/services/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/content-marketing",
+      "destination": "https://www.kycreatives.com/services/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/content-marketing/",
+      "destination": "https://www.kycreatives.com/services/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/content-writing",
+      "destination": "https://www.kycreatives.com/services/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/content-writing/",
+      "destination": "https://www.kycreatives.com/services/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/online-repuatation-management",
+      "destination": "https://www.kycreatives.com/services/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/online-repuatation-management/",
+      "destination": "https://www.kycreatives.com/services/marketing",
+      "permanent": true
+    },
+    {
+      "source": "/graphic-designing",
+      "destination": "https://www.kycreatives.com/services/design-graphics",
+      "permanent": true
+    },
+    {
+      "source": "/graphic-designing/",
+      "destination": "https://www.kycreatives.com/services/design-graphics",
+      "permanent": true
+    },
+    {
+      "source": "/graphic-designing-for-social-media",
+      "destination": "https://www.kycreatives.com/services/design-graphics",
+      "permanent": true
+    },
+    {
+      "source": "/graphic-designing-for-social-media/",
+      "destination": "https://www.kycreatives.com/services/design-graphics",
+      "permanent": true
+    },
+    {
+      "source": "/social-media-graphics",
+      "destination": "https://www.kycreatives.com/services/design-graphics",
+      "permanent": true
+    },
+    {
+      "source": "/social-media-graphics/",
+      "destination": "https://www.kycreatives.com/services/design-graphics",
+      "permanent": true
+    },
+    {
+      "source": "/logo-designing",
+      "destination": "https://www.kycreatives.com/services/design-graphics",
+      "permanent": true
+    },
+    {
+      "source": "/logo-designing/",
+      "destination": "https://www.kycreatives.com/services/design-graphics",
+      "permanent": true
+    },
+    {
+      "source": "/brochure-designing",
+      "destination": "https://www.kycreatives.com/services/design-graphics",
+      "permanent": true
+    },
+    {
+      "source": "/brochure-designing/",
+      "destination": "https://www.kycreatives.com/services/design-graphics",
+      "permanent": true
+    },
+    {
+      "source": "/business-card-designing",
+      "destination": "https://www.kycreatives.com/services/design-graphics",
+      "permanent": true
+    },
+    {
+      "source": "/business-card-designing/",
+      "destination": "https://www.kycreatives.com/services/design-graphics",
+      "permanent": true
+    },
+    {
+      "source": "/website-banner-designing",
+      "destination": "https://www.kycreatives.com/services/design-graphics",
+      "permanent": true
+    },
+    {
+      "source": "/website-banner-designing/",
+      "destination": "https://www.kycreatives.com/services/design-graphics",
+      "permanent": true
+    },
+    {
+      "source": "/graphics-feed",
+      "destination": "https://www.kycreatives.com/services/design-graphics",
+      "permanent": true
+    },
+    {
+      "source": "/graphics-feed/",
+      "destination": "https://www.kycreatives.com/services/design-graphics",
+      "permanent": true
+    },
+    {
+      "source": "/promotional-videos",
+      "destination": "https://www.kycreatives.com/services/design-graphics",
+      "permanent": true
+    },
+    {
+      "source": "/promotional-videos/",
+      "destination": "https://www.kycreatives.com/services/design-graphics",
+      "permanent": true
+    },
+    {
+      "source": "/services/d2c",
+      "destination": "https://www.kycreatives.com/services/ecommerce-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/d2c/",
+      "destination": "https://www.kycreatives.com/services/ecommerce-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/mobile-apps",
+      "destination": "https://www.kycreatives.com/services/mobile-app-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/mobile-apps/",
+      "destination": "https://www.kycreatives.com/services/mobile-app-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/portals",
+      "destination": "https://www.kycreatives.com/services/custom-software-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/portals/",
+      "destination": "https://www.kycreatives.com/services/custom-software-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/custom-software",
+      "destination": "https://www.kycreatives.com/services/custom-software-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/custom-software/",
+      "destination": "https://www.kycreatives.com/services/custom-software-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/web-apps-websites",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/web-apps-websites/",
+      "destination": "https://www.kycreatives.com/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/(.+)/",
+      "destination": "https://www.kycreatives.com/$1",
+      "permanent": true
+    },
     {
       "source": "/:path*",
       "has": [
@@ -16,31 +471,35 @@
       ],
       "destination": "https://www.kycreatives.com/:path*",
       "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
-      "source": "/services/d2c",
-      "destination": "/services/ecommerce-development",
-      "permanent": true
+      "source": "/(images|brand|og)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
     },
     {
-      "source": "/services/mobile-apps",
-      "destination": "/services/mobile-app-development",
-      "permanent": true
-    },
-    {
-      "source": "/services/portals",
-      "destination": "/services/custom-software-development",
-      "permanent": true
-    },
-    {
-      "source": "/services/custom-software",
-      "destination": "/services/custom-software-development",
-      "permanent": true
-    },
-    {
-      "source": "/services/web-apps-websites",
-      "destination": "/services/website-development",
-      "permanent": true
+      "source": "/(robots.txt|sitemap.xml)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
     }
   ]
 }

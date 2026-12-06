@@ -6,6 +6,7 @@ import Footer from "./Footer";
 import LoadingScreen from "./LoadingScreen";
 import WhatsAppButton from "../ui/WhatsAppButton";
 import Cursor from "../ui/Cursor";
+import CookieConsent from "../ui/CookieConsent";
 import { gsap, ScrollTrigger, initReveals, refreshOnImages, prefersReducedMotion } from "../../lib/motion";
 import { startSmoothScroll, stopSmoothScroll, scrollToTop, getLenis } from "../../lib/smooth";
 
@@ -105,6 +106,7 @@ export default function Layout() {
       </main>
       <Footer />
       <WhatsAppButton />
+      <CookieConsent />
       <Cursor />
     </>
   );

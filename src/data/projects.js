@@ -1,10 +1,10 @@
-// KY Creatives' websites, in the order of the KY Creatives Linktree
+// KYCreatives' websites, in the order of the KYCreatives Linktree
 // (linktr.ee/kycreatives). Descriptions only state what each site is, as
 // visible on the live site itself. No results or metrics are claimed.
 // Screenshots in /images/work were captured from the live sites (October 2026).
 //
 // group    : used by the portfolio filters (store, business, community).
-// credited : the live site's footer links back to KY Creatives.
+// credited : the live site's footer links back to KYCreatives.
 
 const img = (slug) => `/images/work/${slug}-portfolio.webp`;
 

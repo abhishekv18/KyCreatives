@@ -1,6 +1,6 @@
 import { lazy, useEffect } from "react";
-import { createBrowserRouter, RouterProvider, Navigate } from "react-router-dom";
-import Layout from "./components/layout/Layout";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { buildRoutes } from "./routes";
 import Home from "./pages/Home";
 import { whenReady } from "./lib/motion";
 
@@ -46,37 +46,26 @@ function preloadPages() {
   else setTimeout(run, 1200);
 }
 
-const router = createBrowserRouter([
-  {
-    element: <Layout />,
-    children: [
-      { path: "/", element: <Home /> },
-      { path: "/about", element: <About /> },
-      { path: "/contact", element: <Contact /> },
-      { path: "/portfolio", element: <Portfolio /> },
-      { path: "/portfolio/apps", element: <Apps /> },
-      { path: "/partners", element: <Partners /> },
-
-      // services, at their new addresses
-      { path: "/services/ecommerce-development", element: <D2C /> },
-      { path: "/services/mobile-app-development", element: <MobileApps /> },
-      { path: "/services/custom-software-development", element: <Portals /> },
-      { path: "/services/website-development", element: <WebAppsWebsites /> },
-      // earlier addresses keep working
-      { path: "/services/d2c", element: <Navigate to="/services/ecommerce-development" replace /> },
-      { path: "/services/mobile-apps", element: <Navigate to="/services/mobile-app-development" replace /> },
-      { path: "/services/portals", element: <Navigate to="/services/custom-software-development" replace /> },
-      { path: "/services/custom-software", element: <Navigate to="/services/custom-software-development" replace /> },
-      { path: "/services/web-apps-websites", element: <Navigate to="/services/website-development" replace /> },
-      { path: "/services/marketing", element: <Marketing /> },
-      { path: "/services/design-graphics", element: <DesignGraphics /> },
-      { path: "/privacy-policy", element: <PrivacyPolicy /> },
-      { path: "/terms-and-conditions", element: <Terms /> },
-      { path: "/refunds-and-cancellation", element: <Refunds /> },
-      { path: "*", element: <NotFound /> },
-    ],
-  },
-]);
+const router = createBrowserRouter(
+  buildRoutes({
+    Home,
+    About,
+    Contact,
+    Portfolio,
+    Apps,
+    Partners,
+    D2C,
+    WebAppsWebsites,
+    MobileApps,
+    Portals,
+    Marketing,
+    DesignGraphics,
+    PrivacyPolicy,
+    Terms,
+    Refunds,
+    NotFound,
+  })
+);
 
 export default function App() {
   useEffect(() => {

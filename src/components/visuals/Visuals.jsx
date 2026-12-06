@@ -476,10 +476,10 @@ export function DashboardMock() {
 }
 
 /*
-  A campaign creative set in KY Creatives' own identity, shown as the formats
+  A campaign creative set in KYCreatives' own identity, shown as the formats
   it would actually run in: a 9:16 story, a 1:1 feed post and an organic
   search listing. Headlines are the examples from the brand guidelines; the
-  search snippet is KY Creatives' own description. No metrics are shown.
+  search snippet is KYCreatives' own description. No metrics are shown.
   Sized with container query units, so it scales as one piece.
 */
 export function CampaignSet() {
@@ -521,13 +521,13 @@ export function CampaignSet() {
         <div className="cset__site">
           <img src="/brand/ky-flame-icon.png" alt="" width="512" height="512" loading="lazy" />
           <span>
-            <b>KY Creatives</b>
+            <b>KYCreatives</b>
             <em>https://www.kycreatives.com</em>
           </span>
         </div>
-        <p className="cset__title">E-commerce, Mobile Apps &amp; Custom Software | KY Creatives</p>
+        <p className="cset__title">E-commerce, Mobile Apps &amp; Custom Software | KYCreatives</p>
         <p className="cset__desc">
-          KY Creatives designs and develops e-commerce platforms, mobile applications and custom software for businesses
+          KYCreatives designs and develops e-commerce platforms, mobile applications and custom software for businesses
           worldwide.
         </p>
       </div>
@@ -536,7 +536,7 @@ export function CampaignSet() {
 }
 
 /*
-  KY Creatives' identity applied, as an agency would present it: the website
+  KYCreatives' identity applied, as an agency would present it: the website
   on screen, the brand guidelines cover, the palette, and the flame mark as an
   app icon. Real assets and real details only.
 */
@@ -550,7 +550,7 @@ export function IdentitySet() {
             <i />
             <i />
           </span>
-          <span className="iset__url">KY Creatives / Brand system</span>
+          <span className="iset__url">KYCreatives / Brand system</span>
         </div>
         <div className="iset__canvas">
           <span className="iset__tools">

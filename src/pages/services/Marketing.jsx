@@ -16,7 +16,7 @@ import { CampaignSet, ConceptLabel } from "../../components/visuals/Visuals";
 
 const service = serviceBySlug.marketing;
 
-// Channels from the KY Creatives digital marketing menu, with what each is measured by.
+// Channels from the KYCreatives digital marketing menu, with what each is measured by.
 const CHANNELS = [
   ["Search engine optimisation", "Technical fixes, content and local search", "Search visibility, organic visits, enquiries", "violet"],
   ["Google Ads and PPC", "Search and shopping campaigns, keyword and budget management", "Cost per enquiry or sale", "cobalt"],
@@ -109,7 +109,8 @@ function Promises() {
 }
 
 export default function Marketing() {
-  useServiceMeta(service);
+  // hidden from the site for now: reachable by link, kept out of search
+  useServiceMeta(service, { noindex: true });
   return (
     <div className="svcpage svcpage--orange">
       <ServiceHero service={service} theme="orange" art={<Pattern kind="chart" />} aside={<HeroVisual />} />

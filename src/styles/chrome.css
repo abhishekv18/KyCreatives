@@ -785,3 +785,130 @@
   -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.12) 0%, rgb(0 0 0 / 0.3) 40%, #000 66%);
   mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.12) 0%, rgb(0 0 0 / 0.3) 40%, #000 66%);
 }
+/* ---------- Cookie note: small, bottom left, hides on its own ---------- */
+.cc {
+  position: fixed;
+  left: max(clamp(1rem, 3vw, 1.5rem), env(safe-area-inset-left));
+  bottom: max(clamp(1rem, 3vw, 1.5rem), env(safe-area-inset-bottom));
+  z-index: 61;
+  width: min(20.5rem, calc(100vw - 6.5rem)); /* stays clear of the WhatsApp button */
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-float);
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 400ms var(--ease-out);
+}
+
+.cc.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+.cc__text {
+  margin: 0;
+  padding-right: 18px;
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.cc__link {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.cc__link:hover {
+  text-decoration-color: currentColor;
+}
+
+.cc__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cc__btn {
+  min-height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--ky-ink);
+  border-radius: var(--radius-pill);
+  background: var(--ky-ink);
+  color: var(--ky-white);
+  font: 500 var(--fs-meta) / 1 var(--font-sans);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.cc__btn:hover {
+  background: var(--action);
+  border-color: var(--action);
+}
+
+.cc__btn--ghost {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.cc__btn--ghost:hover {
+  background: transparent;
+  border-color: var(--ky-ink);
+}
+
+.cc__close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.cc__close:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc {
+    transition: opacity 200ms linear;
+    transform: none;
+  }
+}
+
+/* Footer: cookie settings, set like the copyright line */
+.footer__cookies {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-meta-sm);
+  text-decoration: underline;
+  text-decoration-color: var(--line-on-dark);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.footer__cookies:hover {
+  color: var(--ky-white);
+}

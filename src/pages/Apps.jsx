@@ -27,7 +27,7 @@ const SCHEMA = {
       "@id": `${PAGE_URL}#page`,
       url: PAGE_URL,
       name: "Mobile App Portfolio",
-      description: "Mobile apps designed and developed by KY Creatives, including MaaCubs healthcare and Achievam exam preparation applications.",
+      description: "Mobile apps designed and developed by KYCreatives, including MaaCubs healthcare and Achievam exam preparation applications.",
       isPartOf: { "@id": `${ORIGIN}/#website` },
       creator: { "@id": `${ORIGIN}/#organization` },
       publisher: { "@id": `${ORIGIN}/#organization` },
@@ -241,13 +241,13 @@ function DesignCase({ design }) {
 
 export default function Apps() {
   usePageMeta({
-    fullTitle: "Mobile App Portfolio | Healthcare & Education Apps | KY Creatives",
+    fullTitle: "Mobile App Portfolio | Healthcare & Education Apps | KYCreatives",
     description:
-      "Explore mobile apps designed and developed by KY Creatives, including MaaCubs healthcare and Achievam exam preparation applications.",
-    ogTitle: "Mobile App Portfolio | KY Creatives",
-    ogDescription: "See mobile applications designed and developed by KY Creatives, with real app screens and feature highlights.",
+      "Explore mobile apps designed and developed by KYCreatives, including MaaCubs healthcare and Achievam exam preparation applications.",
+    ogTitle: "Mobile App Portfolio | KYCreatives",
+    ogDescription: "See mobile applications designed and developed by KYCreatives, with real app screens and feature highlights.",
     ogImage: "/og/kycreatives-app-portfolio.jpg",
-    ogImageAlt: "MaaCubs and Achievam app screens, designed and developed by KY Creatives",
+    ogImageAlt: "MaaCubs and Achievam app screens, designed and developed by KYCreatives",
   });
 
   return (
@@ -262,7 +262,7 @@ export default function Apps() {
         ]}
         kickerTone="aqua"
         lines={["Apps people", "keep on their phone."]}
-        lead="Explore mobile applications designed and developed by KY Creatives for healthcare, education and everyday needs. From user journeys and interface design to app development and release, we bring the complete product experience together."
+        lead="Explore mobile applications designed and developed by KYCreatives for healthcare, education and everyday needs. From user journeys and interface design to app development and release, we bring the complete product experience together."
         art={
           <>
             <Glow />

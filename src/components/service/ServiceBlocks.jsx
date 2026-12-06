@@ -249,9 +249,13 @@ export function RelatedWork({ slugs, title = ["Work in this area"], lead }) {
             <SplitHeading className="rwork__title" lines={title} />
           </div>
           {lead && (
-            <p className="rwork__lead" data-reveal="up">
-              {lead}
-            </p>
+            <div className="rwork__side" data-reveal="up">
+              <p className="rwork__lead">{lead}</p>
+              <Link to="/portfolio" className="rwork__all">
+                View the full website portfolio
+                <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+            </div>
           )}
         </div>
         <ul role="list" className="rwork__list">

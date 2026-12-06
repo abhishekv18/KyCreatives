@@ -34,7 +34,7 @@ export default function WhatsAppButton() {
       href={company.whatsapp}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with KY Creatives on WhatsApp (opens in a new tab)"
+      aria-label="Chat with KYCreatives on WhatsApp (opens in a new tab)"
     >
       <span className="wa__label" aria-hidden="true">
         <span className="wa__title">Chat with us</span>

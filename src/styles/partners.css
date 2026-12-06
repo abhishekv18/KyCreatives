@@ -242,7 +242,7 @@
   letter-spacing: var(--ls-h2);
 }
 
-/* ---------- Why KY Creatives ---------- */
+/* ---------- Why KYCreatives ---------- */
 .pwhy {
   background: var(--ky-white);
 }
@@ -1705,7 +1705,7 @@ a.ptag--light:hover {
   color: var(--ky-violet);
 }
 
-/* Why KY Creatives: facts and link sit close to each other */
+/* Why KYCreatives: facts and link sit close to each other */
 
 .pwhy .pwhy__facts li {
   padding-block: var(--s-3);
@@ -2536,4 +2536,20 @@ p.ptag {
   white-space: normal;
   text-wrap: balance;
   line-height: 1.35;
+}
+
+/* Hero heading: a step smaller than the shared page-hero size, so the
+   heading holds three lines and the buttons sit above the fold on
+   laptops and phones. Only the size changes; it is still the page's h1. */
+.phero--partners .phero__title {
+  font-size: clamp(2rem, 1.2rem + 2.2vw, 3.25rem);
+  max-width: none;
+}
+
+/* Phones: sized to the screen so it keeps the same three lines and the
+   first button stays in view even on small handsets */
+@media (max-width: 639px) {
+  .phero--partners .phero__title {
+    font-size: min(2rem, 7vw);
+  }
 }

@@ -675,7 +675,7 @@ function Apply() {
   const draft = () => {
     const subject = `Founding Partner application: ${v.name.trim()} (${v.country.trim()})`;
     const body = [
-      "Hello KY Creatives,",
+      "Hello KYCreatives,",
       "",
       v.about.trim(),
       "",
@@ -902,12 +902,12 @@ function Apply() {
 
 export default function Partners() {
   usePageMeta({
-    fullTitle: "Founding Partner Programme | Earn Commission with KY Creatives",
+    fullTitle: "Founding Partner Programme | Earn Commission with KYCreatives",
     description:
-      "Partner with KY Creatives to connect businesses with website, e-commerce, app and software development. Earn commission on eligible projects you help bring in.",
-    ogTitle: "Become a KY Creatives Founding Partner",
+      "Partner with KYCreatives to connect businesses with website, e-commerce, app and software development. Earn commission on eligible projects you help bring in.",
+    ogTitle: "Become a KYCreatives Founding Partner",
     ogDescription:
-      "Bring businesses that need digital products. KY Creatives handles technical discovery and delivery while you earn commission on eligible closed projects.",
+      "Bring businesses that need digital products. KYCreatives handles technical discovery and delivery while you earn commission on eligible closed projects.",
   });
 
   // apply-CTA and contact clicks, by where they sit on the page
@@ -945,7 +945,7 @@ export default function Partners() {
         kicker="Founding partner programme"
         kickerTone="aqua"
         lines={["Build global relationships.", "Earn on the business", "you create."]}
-        lead="Join KY Creatives as an independent founding partner. Introduce businesses that need websites, e-commerce platforms, mobile apps or custom software. You build the relationship and bring the opportunity; our team handles technical discovery, proposals and delivery."
+        lead="Join KYCreatives as an independent founding partner. Introduce businesses that need websites, e-commerce platforms, mobile apps or custom software. You build the relationship and bring the opportunity; our team handles technical discovery, proposals and delivery."
         art={
           <>
             <Glow />
@@ -1031,11 +1031,11 @@ export default function Partners() {
         </div>
       </section>
 
-      {/* 5. Why KY Creatives */}
+      {/* 5. Why KYCreatives */}
       <section className="pwhy section" data-tone="light" aria-labelledby="why-title">
         <div className="container">
           <div className="offer__head">
-            <p className="kicker pbadge t-meta">Why KY Creatives</p>
+            <p className="kicker pbadge t-meta">Why KYCreatives</p>
             <div id="why-title">
               <SplitHeading className="offer__title" lines={["You find the opportunity.", "We build, handle and deliver", "what it needs."]} />
             </div>
@@ -1117,7 +1117,7 @@ export default function Partners() {
               </ul>
             </div>
             <div className="proles__col proles__col--us">
-              <h3 className="proles__h">KY Creatives handles</h3>
+              <h3 className="proles__h">KYCreatives handles</h3>
               <ul role="list">
                 {ROLES.us.map((x) => (
                   <li key={x}>

@@ -7,7 +7,7 @@ const SPEED = 1.25; // the intro plays a quarter faster than authored
 const MAX_MS = 3200; // hard ceiling: the visitor can never be stuck here
 
 /**
- * "Spin and split" first-load screen, built from the KY Creatives logo.
+ * "Spin and split" first-load screen, built from the KYCreatives logo.
  * The flame spins in at the centre and lands with a slight overshoot, then
  * slides to its place as "KY" and "Creatives" slide out from behind it, and
  * the three services settle in beneath.
@@ -103,9 +103,9 @@ export default function LoadingScreen() {
   if (!show) return null;
 
   return (
-    <div className="lor" ref={rootRef} role="status" aria-live="polite" aria-label="Loading KY Creatives">
+    <div className="lor" ref={rootRef} role="status" aria-live="polite" aria-label="Loading KYCreatives">
       <div className="lor__center">
-        <div className="lor__logo" role="img" aria-label="KY Creatives">
+        <div className="lor__logo" role="img" aria-label="KYCreatives">
           <span className="lor__flame" />
           <span className="lor__ky" />
           <span className="lor__cr" />

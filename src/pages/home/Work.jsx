@@ -60,7 +60,7 @@ function Panel({ item, index }) {
             <span key={s}> / {s}</span>
           ))}
         </p>
-        {p.credited && <p className="wpanel__credit t-meta">Footer credit: KY Creatives</p>}
+        {p.credited && <p className="wpanel__credit t-meta">Footer credit: KYCreatives</p>}
         <LiveLink project={p} />
       </div>
       <div className="wpanel__visual">

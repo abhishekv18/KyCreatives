@@ -6,6 +6,8 @@ import PartnersStrip from "../components/ui/PartnersStrip";
 import Button from "../components/ui/Button";
 import { Arcs, Glow } from "../components/art/Art";
 import { Link } from "react-router-dom";
+import JsonLd from "../components/seo/JsonLd";
+import { ORIGIN } from "../lib/serviceSchema";
 import { WhatsAppMark } from "../components/ui/WhatsAppButton";
 import { serviceIcons } from "../components/ui/serviceIcons";
 import SocialIcon from "../components/ui/SocialIcon";
@@ -42,7 +44,7 @@ function ReachCard() {
   return (
     <div className="reach reach--v2" data-reveal="up" data-delay="0.25">
       <div className="reach__head">
-        <p className="reach__title">Talk to our team</p>
+        <h2 className="reach__title">Quickest ways to reach us</h2>
         <p className="reach__sub">Write, message or call. Your message goes straight to the people who build your project.</p>
       </div>
       <ul role="list" className="reach__list">
@@ -124,7 +126,7 @@ function validate(v) {
 function buildEmail(v) {
   const subject = `Project enquiry: ${serviceSummary(v.services)}${v.company ? ` for ${v.company}` : ""}`;
   const lines = [
-    "Hello KY Creatives,",
+    "Hello KYCreatives,",
     "",
     v.details.trim(),
     "",
@@ -479,19 +481,35 @@ function EnquiryForm() {
 
 export default function Contact() {
   usePageMeta({
-    title: "Contact and start a project",
+    fullTitle: "Contact KYCreatives | Start Your Website, App or Software Project",
     description:
-      "Tell KY Creatives about your project. Email contact@kycreatives.com or call +91 76697 50672. Office in Mathura, working with clients worldwide.",
+      "Contact KYCreatives to discuss website development, e-commerce, mobile apps and custom software. Tell us about your project and get started.",
+    ogTitle: "Contact KYCreatives | Let's Discuss Your Project",
+    ogDescription: "Get in touch with KYCreatives about your website, e-commerce store, mobile app or custom software project.",
   });
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "@id": `${ORIGIN}/contact#page`,
+          url: `${ORIGIN}/contact`,
+          name: "Contact KYCreatives",
+          description:
+            "Contact KYCreatives to discuss website development, e-commerce, mobile apps and custom software.",
+          isPartOf: { "@id": `${ORIGIN}/#website` },
+          about: { "@id": `${ORIGIN}/#organization` },
+          mainEntity: { "@id": `${ORIGIN}/#organization` },
+        }}
+      />
       <PageHero
         theme="ink"
         kicker="Contact"
         kickerTone="aqua"
         lines={["Tell us what", "you want to build."]}
-        lead="A few lines are enough to start. We will reply with questions, an honest view of what it takes, and the next step."
+        lead="Tell us about your business, the product or website you want to build, and what you want to achieve. Our team will review your requirements, ask the right questions and help you plan the next step."
         className="phero--contact"
         art={
           <>
@@ -522,7 +540,17 @@ export default function Contact() {
               <p className="kicker kicker--dusk t-meta">Project enquiry</p>
               <h2 className="contact__title">Prefer to write it down?</h2>
               <p className="t-muted">
-                Tell us a little about the business and what you want to build. We reply within 24 hours, usually with a few questions.
+                Tell us a little about your business and what you want to build. We’ll review your requirements and get back to you
+                with any questions and a clear next step.
+              </p>
+              <p className="contact__explore">
+                Still exploring? See what we build:{" "}
+                <Link to="/services/website-development">websites</Link>,{" "}
+                <Link to="/services/ecommerce-development">e-commerce</Link>,{" "}
+                <Link to="/services/mobile-app-development">mobile apps</Link> and{" "}
+                <Link to="/services/custom-software-development">custom software</Link>. Or browse our{" "}
+                <Link to="/portfolio">website portfolio</Link>, <Link to="/portfolio/apps">app portfolio</Link> and{" "}
+                <Link to="/about">who we are</Link>.
               </p>
               <dl className="contact__facts">
                 <div>
@@ -583,7 +611,7 @@ export default function Contact() {
               </ul>
 
               <div className="scard__social">
-                <p className="scard__label t-meta">Follow KY Creatives</p>
+                <p className="scard__label t-meta">Follow KYCreatives</p>
                 <ul role="list" className="scard__icons">
                   {social.map((s) => (
                     <li key={s.label}>
@@ -591,7 +619,7 @@ export default function Contact() {
                         href={s.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`${s.label} (opens in a new tab)`}
+                        aria-label={`KYCreatives on ${s.label} (opens in a new tab)`}
                         title={s.label}
                       >
                         <SocialIcon name={s.label} size={18} brand />

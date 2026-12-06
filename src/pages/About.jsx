@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { useGSAP } from "@gsap/react";
-import { ArrowRight, MessageSquareText, Users, MonitorCheck, Clock, PenTool, Code2, TrendingUp } from "lucide-react";
+import { ArrowRight, Check, MessageSquareText, Users, MonitorCheck, Clock, PenTool, Code2, TrendingUp } from "lucide-react";
 import { usePageMeta } from "../hooks/usePageMeta";
 import PageHero from "../components/ui/PageHero";
 import SplitHeading from "../components/ui/SplitHeading";
@@ -15,39 +15,51 @@ import { company } from "../data/site";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "../lib/motion";
 import { Glow, Guides } from "../components/art/Art";
 import { projects } from "../data/projects";
+import JsonLd from "../components/seo/JsonLd";
+import { ORIGIN } from "../lib/serviceSchema";
+
+const YEARS = new Date().getFullYear() - company.foundedYear;
+
+// The four core services, described for this page
+const SERVICE_COPY = {
+  d2c: "Online stores built to make shopping simple for customers and store management practical for your team.",
+  "mobile-apps": "iOS and Android applications designed around the people who use them and the business behind them.",
+  portals: "Business software, web applications, portals and workflows built around the way your organisation works.",
+  "web-apps-websites": "Professional company websites and landing pages that explain your business clearly and are easy to update.",
+};
 
 // From the brand guidelines: "Brand essence, what we are, in five lines".
 const ESSENCE = [
-  ["What we are", "An international digital development partner for e-commerce, mobile apps and custom software."],
-  ["Who we serve", "Ambitious businesses worldwide, from online brands to companies that run on their own software."],
-  ["Purpose", "To build software that lets businesses grow without limits."],
-  ["Promise", "Every product we ship launches fast and scales cleanly."],
+  ["What we are", "KYCreatives is an international digital development and creative technology partner, bringing design, development and digital expertise together."],
+  ["Who we serve", "We work with ambitious businesses, from emerging brands to established companies, across India and international markets."],
+  ["Our purpose", "We build digital experiences and software that help businesses reach customers, improve operations and grow with confidence."],
+  ["Our promise", "We combine thoughtful design, dependable engineering and clear communication to deliver digital products built for real-world use."],
 ];
 
 const WAYS = [
   {
     icon: Users,
     title: "One team, start to finish",
-    body: "The people who design your product are the people who build it. Decisions are made together, not passed along.",
+    body: "The people who understand your requirements help shape the design and build. Decisions are made together, with clear ownership from start to finish.",
   },
   {
     icon: MessageSquareText,
     title: "Plain words",
-    body: "We explain options and trade-offs in plain language, so you can make decisions without a glossary.",
+    body: "We explain options, trade-offs and technical decisions in clear language, so you can make informed choices without needing a technical glossary.",
   },
   {
     icon: MonitorCheck,
     title: "Working builds over slides",
-    body: "We show progress as something you can click and test, and we let the finished product make the case.",
+    body: "We share working progress you can review and test, so feedback is based on the product taking shape, not just presentations.",
   },
   {
     icon: Clock,
     title: "Across time zones",
-    body: "Written updates, shared boards and calls planned around your working hours, wherever you are.",
+    body: "We share updates, keep communication organised and plan collaboration around your working hours, wherever your business is based.",
   },
 ];
 
-/* Hero centrepiece: a concept "About us" screen for KY Creatives, on one phone */
+/* Hero centrepiece: a concept "About us" screen for KYCreatives, on one phone */
 function HeroVisual() {
   return (
     <figure className="ahero">
@@ -73,7 +85,7 @@ function HeroVisual() {
               <strong>{company.foundedYear}</strong>Founded
             </span>
             <span>
-              <strong>3</strong>Services
+              <strong>{YEARS}+</strong>Years
             </span>
             <span>
               <strong>Global</strong>Clients
@@ -137,13 +149,13 @@ const FIGURES = [
 
 // The kinds of website in the portfolio.
 const KINDS = [
-  ["E-commerce", "Online stores for brands and B2B"],
-  ["Business", "Business and agency websites"],
-  ["Platforms", "Platforms and news portals"],
-  ["Non-profit", "Non-profits and organisations"],
+  ["E-commerce", "Online stores for consumer brands, retailers and B2B businesses."],
+  ["Business", "Company websites, service-business websites and digital experiences for growing organisations."],
+  ["Platforms", "Web applications, customer portals, management systems and media platforms."],
+  ["Non-profit", "Websites and digital platforms for non-profits and organisations."],
 ];
 
-// The first ten websites, in the order of KY Creatives own list.
+// The first ten websites, in the order of KYCreatives own list.
 const STRIP = projects.slice(0, 10).map((p) => p.slug);
 
 /*
@@ -168,7 +180,8 @@ function WorkStrip() {
           ease: "none",
           scrollTrigger: {
             trigger: ref.current,
-            start: "top top",
+            // pin just below the fixed header, so the strip needs no header-sized padding
+            start: () => `top ${parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 76}px`,
             end: () => "+=" + distance(),
             pin: true,
             anticipatePin: 1,
@@ -184,9 +197,9 @@ function WorkStrip() {
   return (
     <section className="astrip" ref={ref} data-tone="light" aria-labelledby="astrip-title">
       <div className="container astrip__head">
-        <h2 id="astrip-title" className="kicker t-meta">
+        <p id="astrip-title" className="kicker t-meta">
           Selected work
-        </h2>
+        </p>
       </div>
       <div className="astrip__viewport">
         <ol role="list" className="astrip__track">
@@ -195,7 +208,7 @@ function WorkStrip() {
             return (
               <li key={slug} className="astrip__item">
                 <figure>
-                  <img src={p.image} alt={`${p.name} website`} loading="lazy" width="520" height="650" />
+                  <img src={p.image} alt={`${p.name} website: home page screenshot`} loading="lazy" width="520" height="650" />
                   <figcaption>
                     <span className="astrip__name">{p.name}</span>
                     <span className="astrip__sector t-meta">{p.sector}</span>
@@ -272,20 +285,37 @@ function Essence() {
 
 export default function About() {
   usePageMeta({
-    title: "About KY Creatives",
+    fullTitle: "About KYCreatives | Digital Development & Creative Technology Company",
     description:
-      "KY Creatives is an international digital development partner, based in Mathura, building e-commerce platforms, mobile apps and custom software for businesses worldwide since 2019.",
+      "Meet KYCreatives, an international digital development company based in India. We build websites, e-commerce platforms, mobile apps and custom software for businesses worldwide.",
+    ogTitle: "About KYCreatives | Who We Are and What We Build",
+    ogDescription:
+      "Discover KYCreatives, our story, services, approach and digital work across websites, e-commerce, mobile apps and custom software.",
   });
   const quote = testimonials[1];
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          "@id": `${ORIGIN}/about#page`,
+          url: `${ORIGIN}/about`,
+          name: "About KYCreatives",
+          description:
+            "KYCreatives is an international digital development and creative technology company based in Mathura, India.",
+          isPartOf: { "@id": `${ORIGIN}/#website` },
+          about: { "@id": `${ORIGIN}/#organization` },
+          mainEntity: { "@id": `${ORIGIN}/#organization` },
+        }}
+      />
       <PageHero
         theme="ink"
-        kicker="About KY Creatives"
+        kicker="About KYCreatives"
         kickerTone="aqua"
         lines={["Engineers with", "a designer's eye."]}
-        lead={company.boilerplate}
+        lead="KYCreatives is an international digital development and creative technology company based in Mathura, India. We design and build e-commerce websites, business websites, mobile apps and custom software for businesses worldwide, from the first idea to launch and ongoing support."
         art={
           <>
             <Glow />
@@ -301,7 +331,7 @@ export default function About() {
           </li>
           <li>
             <span>What we build</span>
-            Websites, stores and apps
+            Websites, online stores and apps
           </li>
           <li>
             <span>First reply</span>
@@ -313,26 +343,40 @@ export default function About() {
       <section className="astory section" data-tone="light" aria-labelledby="astory-title">
         <div className="container astory__grid">
           <div className="astory__side">
-            <h2 id="astory-title" className="kicker t-meta" data-reveal="fade">
+            <p className="kicker t-meta" data-reveal="fade">
               Our story
-            </h2>
-            <p className="astory__where t-meta" data-reveal="fade">
-              Based in {company.address.short}. Working with clients worldwide.
             </p>
+            <p className="astory__where t-meta" data-reveal="fade">
+              Based in Mathura, Uttar Pradesh, India. Working with clients across India and international markets.
+            </p>
+            <dl className="astory__glance" data-reveal="fade">
+              {[
+                ["Founded", String(company.foundedYear)],
+                ["Office", "Mathura, Uttar Pradesh"],
+                ["Team", "In-house design and engineering"],
+                ["We build", "Websites, online stores, apps and software"],
+                ["Clients", "India and international markets"],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
           <div className="astory__body">
-            <p className="astory__big" data-reveal="up">
+            <h2 id="astory-title" className="astory__big" data-reveal="up">
               We started in {company.foundedYear} as a web design and development team in India.
-            </p>
+            </h2>
             <div className="astory__cols prose" data-reveal="up" data-delay="0.1">
               <p>
-                Since then we have worked with customers of every size, from a single retailer to multinational
-                companies, on their websites, applications and marketing. Our portfolio spans online stores, company
-                websites, portals, news platforms and non-profits, for clients at home and overseas.
+                KYCreatives began with a simple focus: helping businesses build a stronger presence online. Over time, our
+                work has grown from websites and online stores to mobile applications, custom software and connected
+                digital platforms.
               </p>
               <p>
-                Today we work as an international digital development partner, focused on three things: e-commerce
-                development, mobile application development and custom software development.
+                We have worked with businesses across different sizes and industries, supporting projects from early-stage
+                ideas to established brands looking to improve how they operate and serve customers.
               </p>
             </div>
             <div className="astory__kinds">
@@ -347,6 +391,16 @@ export default function About() {
                   </li>
                 ))}
               </ul>
+              <p className="astory__links" data-reveal="fade">
+                <Link to="/portfolio">
+                  Explore our website portfolio
+                  <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+                </Link>
+                <Link to="/portfolio/apps">
+                  Explore our app portfolio
+                  <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+                </Link>
+              </p>
             </div>
           </div>
         </div>
@@ -392,6 +446,23 @@ export default function About() {
             <p className="t-muted" data-reveal="up">
               Each service has its own page with what is included and how a project runs.
             </p>
+            <div className="acap__includes" data-reveal="up">
+              <p className="acap__includes-title t-meta">Every project includes</p>
+              <ul role="list">
+                {[
+                  "Discovery and a written scope",
+                  "User experience and interface design",
+                  "Development, testing and quality checks",
+                  "Launch, handover and training",
+                  "Support after launch",
+                ].map((x) => (
+                  <li key={x}>
+                    <Check size={15} strokeWidth={2.25} aria-hidden="true" />
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </div>
             <dl className="acap__figs" data-stagger="">
               {FIGURES.map(([value, label]) => (
                 <div key={label} className="acap__fig">
@@ -405,8 +476,8 @@ export default function About() {
             {services.map((s) => (
               <li key={s.slug} data-reveal="up">
                 <Link to={s.path} className="acap__item">
-                  <span className="acap__name">{s.name}</span>
-                  <span className="t-muted">{s.short}</span>
+                  <h3 className="acap__name">{s.name}</h3>
+                  <span className="t-muted">{SERVICE_COPY[s.slug] || s.short}</span>
                   <ArrowRight size={20} strokeWidth={1.5} aria-hidden="true" className="acap__arrow" />
                 </Link>
               </li>
@@ -430,9 +501,9 @@ export default function About() {
       <section className="aquote section" data-tone="light" aria-labelledby="aquote-title">
         <div className="container aquote__grid">
           <div className="aquote__side">
-            <h2 id="aquote-title" className="kicker kicker--dusk t-meta">
+            <p id="aquote-title" className="kicker kicker--dusk t-meta">
               From a client
-            </h2>
+            </p>
             <div className="aquote__by" data-reveal="up">
               <span className="aquote__avatar" aria-hidden="true">
                 {quote.name
@@ -472,7 +543,11 @@ export default function About() {
       </section>
 
       <PartnersStrip />
-      <ContactCTA lines={["Let's talk about", "your next build."]} />
+      <ContactCTA
+        lines={["Let's talk about", "your next build."]}
+        lead="Tell us about your business, what you want to build and the challenge you are trying to solve. We’ll review your requirements and help you identify a practical next step."
+        to="/contact#enquiry"
+      />
     </>
   );
 }

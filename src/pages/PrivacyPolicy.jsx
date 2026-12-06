@@ -33,7 +33,7 @@ const sections = [
         <dl className="legal__dl">
           <dt>Company</dt>
           <dd>
-            KY Creatives (also &ldquo;we&rdquo;, &ldquo;us&rdquo; or &ldquo;our&rdquo;), 16-212, 58 D, Radha Nagar,
+            KYCreatives (also &ldquo;we&rdquo;, &ldquo;us&rdquo; or &ldquo;our&rdquo;), 16-212, 58 D, Radha Nagar,
             Krishna Nagar, Mathura, Uttar Pradesh, India.
           </dd>
           <dt>Cookies</dt>
@@ -51,7 +51,7 @@ const sections = [
           <dt>Usage data</dt>
           <dd>Data collected automatically when the website is used, such as the duration of a page visit.</dd>
           <dt>Website</dt>
-          <dd>KY Creatives, accessible from https://www.kycreatives.com/</dd>
+          <dd>KYCreatives, accessible from https://www.kycreatives.com/</dd>
           <dt>You</dt>
           <dd>The individual using the website, or the company or legal entity on whose behalf they use it.</dd>
         </dl>
@@ -232,7 +232,7 @@ const sections = [
 export default function PrivacyPolicy() {
   usePageMeta({
     title: "Privacy Policy",
-    description: "How KY Creatives collects, uses and protects personal data when you use this website.",
+    description: "How KYCreatives collects, uses and protects personal data when you use this website.",
   });
   return (
     <LegalLayout
@@ -242,7 +242,7 @@ export default function PrivacyPolicy() {
       notice={
         <>
           <p>
-            <strong>For KY Creatives to review before launch.</strong> This text is carried over from the Privacy Policy
+            <strong>For KYCreatives to review before launch.</strong> This text is carried over from the Privacy Policy
             on the current kycreatives.com website, reorganised for readability. Please confirm it still reflects your
             practices and add an effective date.
           </p>

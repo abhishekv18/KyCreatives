@@ -29,7 +29,7 @@ function HeroVisual() {
 }
 
 /* How a brand system works: a few rules on the left, the same rules applied on
-   the right. Shown in the KY Creatives identity with the official logo,
+   the right. Shown in the KYCreatives identity with the official logo,
    palette and type. */
 const RULES = [
   { n: "01", name: "Logo", note: "Full logo and flame icon" },
@@ -186,14 +186,15 @@ function SystemGallery() {
             </div>
           </div>
         </div>
-        <p className="sys__note t-meta">Concept applications in the KY Creatives identity.</p>
+        <p className="sys__note t-meta">Concept applications in the KYCreatives identity.</p>
       </div>
     </section>
   );
 }
 
 export default function DesignGraphics() {
-  useServiceMeta(service);
+  // hidden from the site for now: reachable by link, kept out of search
+  useServiceMeta(service, { noindex: true });
   return (
     <div className="svcpage svcpage--cyan">
       <ServiceHero service={service} theme="cyan" art={<Pattern kind="layout" />} aside={<HeroVisual />} />

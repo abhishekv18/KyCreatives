@@ -1,4 +1,4 @@
-// KY Creatives' clients, in the order of the KY Creatives Linktree, with BrandGap
+// KYCreatives' clients, in the order of the KYCreatives Linktree, with BrandGap
 // and MaaCubs at the end. Each logo
 // is taken from the client's own live website header, with that header's
 // background, so it is shown as a small rounded tile.

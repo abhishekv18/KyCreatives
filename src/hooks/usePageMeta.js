@@ -1,11 +1,12 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { ssrHead } from "../lib/ssrHead";
 
-const SITE = "KY Creatives";
+const SITE = "KYCreatives";
 const ORIGIN = "https://www.kycreatives.com";
 const DEFAULT_IMAGE = {
   src: "/og/kycreatives-website-software-development.jpg",
-  alt: "KY Creatives: website, e-commerce and application development for growing businesses",
+  alt: "KYCreatives: website, e-commerce and application development for growing businesses",
 };
 
 function setMeta(selector, attr, value) {
@@ -29,8 +30,32 @@ function setCanonical(href) {
   el.setAttribute("href", href);
 }
 
+/**
+ * Everything a page puts in <head>, worked out once. The browser applies it
+ * in an effect; the build-time pre-render writes it straight into the HTML.
+ */
+export function pageHead(pathname, { title, fullTitle, description, ogTitle, ogDescription, ogImage, ogImageAlt, noindex = false }) {
+  const full = fullTitle || (title ? `${title} | ${SITE}` : `${SITE} | E-commerce, Mobile Apps & Custom Software`);
+  // one self-referencing canonical per route, without a trailing slash
+  const path = pathname !== "/" ? pathname.replace(/\/+$/, "") : "/";
+  const url = `${ORIGIN}${path}`;
+  const shareTitle = ogTitle || full;
+  return {
+    title: full,
+    description,
+    canonical: url,
+    robots: noindex ? "noindex, follow" : "index, follow, max-image-preview:large",
+    noindex,
+    ogTitle: shareTitle,
+    ogDescription: ogDescription || description,
+    // a page may have its own 1200 x 630 social image; otherwise the site default
+    ogImage: `${ORIGIN}${ogImage || DEFAULT_IMAGE.src}`,
+    ogImageAlt: ogImage ? ogImageAlt || shareTitle : DEFAULT_IMAGE.alt,
+  };
+}
+
 /** Page meta for a service page, from its entry in data/services. */
-export function useServiceMeta(service) {
+export function useServiceMeta(service, extra = {}) {
   const m = service.meta;
   usePageMeta({
     title: m.title,
@@ -40,6 +65,7 @@ export function useServiceMeta(service) {
     ogDescription: m.ogDescription,
     ogImage: m.ogImage,
     ogImageAlt: m.ogImageAlt,
+    ...extra,
   });
 }
 
@@ -50,34 +76,28 @@ export function useServiceMeta(service) {
  * from its search snippet. `noindex` keeps a page (such as the 404) out of
  * search results.
  */
-export function usePageMeta({ title, fullTitle, description, ogTitle, ogDescription, ogImage, ogImageAlt, noindex = false }) {
+export function usePageMeta(opts) {
   const { pathname } = useLocation();
+  const { title, fullTitle, description, ogTitle, ogDescription, ogImage, ogImageAlt, noindex = false } = opts;
+
+  // build-time pre-render: report the head instead of touching a document
+  if (ssrHead.current) ssrHead.current.meta = pageHead(pathname, opts);
 
   useEffect(() => {
-    const full = fullTitle || (title ? `${title} | ${SITE}` : `${SITE} | E-commerce, Mobile Apps & Custom Software`);
-    document.title = full;
-
-    // one self-referencing canonical per route, without a trailing slash
-    const path = pathname !== "/" ? pathname.replace(/\/+$/, "") : "/";
-    const url = `${ORIGIN}${path}`;
-    setCanonical(url);
-    setMeta('meta[property="og:url"]', "content", url);
-    setMeta('meta[name="robots"]', "content", noindex ? "noindex, follow" : "index, follow, max-image-preview:large");
-
-    if (description) setMeta('meta[name="description"]', "content", description);
-    const shareTitle = ogTitle || full;
-    const shareDescription = ogDescription || description;
-    setMeta('meta[property="og:title"]', "content", shareTitle);
-    setMeta('meta[name="twitter:title"]', "content", shareTitle);
-    if (shareDescription) {
-      setMeta('meta[property="og:description"]', "content", shareDescription);
-      setMeta('meta[name="twitter:description"]', "content", shareDescription);
+    const h = pageHead(pathname, { title, fullTitle, description, ogTitle, ogDescription, ogImage, ogImageAlt, noindex });
+    document.title = h.title;
+    setCanonical(h.canonical);
+    setMeta('meta[property="og:url"]', "content", h.canonical);
+    setMeta('meta[name="robots"]', "content", h.robots);
+    if (h.description) setMeta('meta[name="description"]', "content", h.description);
+    setMeta('meta[property="og:title"]', "content", h.ogTitle);
+    setMeta('meta[name="twitter:title"]', "content", h.ogTitle);
+    if (h.ogDescription) {
+      setMeta('meta[property="og:description"]', "content", h.ogDescription);
+      setMeta('meta[name="twitter:description"]', "content", h.ogDescription);
     }
-
-    // a page may have its own 1200 x 630 social image; otherwise the site default
-    const image = `${ORIGIN}${ogImage || DEFAULT_IMAGE.src}`;
-    setMeta('meta[property="og:image"]', "content", image);
-    setMeta('meta[name="twitter:image"]', "content", image);
-    setMeta('meta[property="og:image:alt"]', "content", ogImage ? ogImageAlt || shareTitle : DEFAULT_IMAGE.alt);
+    setMeta('meta[property="og:image"]', "content", h.ogImage);
+    setMeta('meta[name="twitter:image"]', "content", h.ogImage);
+    setMeta('meta[property="og:image:alt"]', "content", h.ogImageAlt);
   }, [title, fullTitle, description, ogTitle, ogDescription, ogImage, ogImageAlt, noindex, pathname]);
 }
