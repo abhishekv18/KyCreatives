@@ -1,4 +1,4 @@
-import { CalendarDays, Check, LayoutGrid, Plus, Settings, Users } from "lucide-react";
+import { CalendarDays, LayoutGrid, Plus, Settings, Users } from "lucide-react";
 
 /*
   The Website development hero: what the service makes, drawn rather than
@@ -228,7 +228,7 @@ export default function WebBuildScene() {
     <div
       className="wbs"
       role="img"
-      aria-label="A concept website for an interior design firm in a browser window, the booking app behind it and a panel of the code that joins them."
+      aria-label="A website for an interior design firm in a browser window, the booking app behind it and a panel of the code that joins them."
     >
       <div className="wbs__code" data-reveal="up" data-delay="0.1" aria-hidden="true">
         <Code />
@@ -239,12 +239,6 @@ export default function WebBuildScene() {
       <div className="wbs__app" data-reveal="up" data-delay="0.35" aria-hidden="true">
         <App />
       </div>
-      <p className="wbs__toast" data-reveal="up" data-delay="0.5" aria-hidden="true">
-        <i>
-          <Check strokeWidth={2.75} />
-        </i>
-        New booking from the website
-      </p>
     </div>
   );
 }

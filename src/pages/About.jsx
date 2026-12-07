@@ -7,7 +7,6 @@ import PageHero from "../components/ui/PageHero";
 import SplitHeading from "../components/ui/SplitHeading";
 import ContactCTA from "../components/ui/ContactCTA";
 import PartnersStrip from "../components/ui/PartnersStrip";
-import { ConceptLabel } from "../components/visuals/Visuals";
 import { services } from "../data/services";
 import { projectBySlug } from "../data/projects";
 import { testimonials } from "../data/testimonials";
@@ -132,9 +131,6 @@ function HeroVisual() {
           </span>
         </div>
       </div>
-      <figcaption>
-        <ConceptLabel tone="dark">Concept screen</ConceptLabel>
-      </figcaption>
     </figure>
   );
 }
@@ -315,7 +311,7 @@ export default function About() {
         kicker="About KYCreatives"
         kickerTone="aqua"
         lines={["Engineers with", "a designer's eye."]}
-        lead="KYCreatives is an international digital development company based in Mathura, India, building websites, online stores, mobile apps and custom software worldwide."
+        lead="KYCreatives is an international digital development company based in Mathura, India, building websites, online stores, mobile apps and custom software worldwide. One dedicated team stays with each project, from the first brief to launch and beyond."
         art={
           <>
             <Glow />

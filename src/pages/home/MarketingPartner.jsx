@@ -32,12 +32,14 @@ export default function MarketingPartner() {
         <div className="mkp__panel" data-reveal="up">
           <div className="mkp__copy">
             <p className="mkp__brand">
-              <span className="mkp__mark">
-                <img src="/images/partners/brandgap-mark.svg" alt="" width="389" height="505" loading="lazy" decoding="async" />
-              </span>
-              <span className="mkp__name">
-                Brand<em>Gap</em>
-              </span>
+              <img
+                src="/images/partners/brandgap-logo-light.webp"
+                alt="BrandGap"
+                width="720"
+                height="140"
+                loading="lazy"
+                decoding="async"
+              />
             </p>
             <p className="mkp__tagline">Where brand becomes growth.</p>
             <p className="mkp__body">

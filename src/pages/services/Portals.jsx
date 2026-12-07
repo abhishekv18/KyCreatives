@@ -14,7 +14,7 @@ import SplitHeading from "../../components/ui/SplitHeading";
 import ContactCTA from "../../components/ui/ContactCTA";
 import PartnersStrip from "../../components/ui/PartnersStrip";
 import { Blueprint } from "../../components/art/Art";
-import { PortalMock, ConceptLabel } from "../../components/visuals/Visuals";
+import { PortalMock } from "../../components/visuals/Visuals";
 import JsonLd from "../../components/seo/JsonLd";
 import { serviceSchema } from "../../lib/serviceSchema";
 
@@ -23,23 +23,41 @@ const service = serviceBySlug.portals;
 // The MaaCubs web platform: screens captured from the live site.
 const MAACUBS_PORTAL = {
   name: "MaaCubs",
-  kind: "Web platform",
+  kind: "Admin portal",
   sector: "Mother and baby healthcare",
   to: "/portfolio",
   link: { href: "https://www.maacubs.com/", label: "maacubs.com" },
+  windowTitle: "MaaCubs Admin",
   summary:
-    "A doctor-led healthcare platform for mothers and families, with care journeys for every stage, a searchable health library and a portal that brings doctors on board.",
+    "The admin portal behind the MaaCubs app. The client’s team manages doctors, consultations and payouts, live doctor sessions, patients and every piece of content the app shows, from one place.",
   built: [
-    "Care journeys for each life stage",
-    "Health library with category search",
-    "Doctor onboarding and credential approval",
-    "Consultations by specialty and language",
+    "Dashboard for users, doctors and approvals",
+    "Consultation ledger, escrow and weekly doctor payouts",
+    "Live doctor meetings with bookings and attendance",
+    "Content management for diet plans, FAQs and articles",
+    "Free and premium access set per piece of content",
   ],
+  // Real screens from the live portal.
   screens: [
     {
-      src: "/images/work/maacubs-wide-sm.webp",
-      url: "maacubs.com",
-      alt: "MaaCubs web platform home page: India's doctor-led healthcare platform for mother and baby",
+      label: "Dashboard",
+      src: "/images/work/maacubs-admin-dashboard-sm.webp",
+      alt: "MaaCubs admin dashboard: total users, doctors, patients and pending approvals, with platform growth and weekly registration charts",
+    },
+    {
+      label: "Health library",
+      src: "/images/work/maacubs-admin-health-library-sm.webp",
+      alt: "MaaCubs admin health library: 123 published articles across eight health pillars, with category filters and article actions",
+    },
+    {
+      label: "Diet plans",
+      src: "/images/work/maacubs-admin-diet-plans-sm.webp",
+      alt: "MaaCubs admin diet plans: plans for pregnancy, baby care and planning, each with its week or month range and meals",
+    },
+    {
+      label: "FAQs and paywall",
+      src: "/images/work/maacubs-admin-faq-sm.webp",
+      alt: "MaaCubs admin FAQ control centre: 221 doctor-verified FAQs, with free and premium access set for each",
     },
   ],
 };
@@ -88,15 +106,16 @@ const TYPES = ["Sales CRM", "B2B portals", "B2C portals", "Online exam systems",
 
 function HeroVisual() {
   return (
-    <div
-      className="portal-hero"
-      role="img"
-      aria-label="Concept screen of a supplier portal, showing the supplier role and a purchase order waiting for approval"
-    >
-      <div className="portal-hero__mock" data-reveal="up">
-        <PortalMock />
+    <div className="hero-fit hero-fit--portal">
+      <div
+        className="portal-hero"
+        role="img"
+        aria-label="A supplier portal, showing the supplier role and a purchase order waiting for approval"
+      >
+        <div className="portal-hero__mock" data-reveal="up">
+          <PortalMock />
+        </div>
       </div>
-      <ConceptLabel>Concept screen</ConceptLabel>
     </div>
   );
 }
@@ -212,7 +231,7 @@ export default function Portals() {
       <PortalCase
         item={MAACUBS_PORTAL}
         title={["Software we have", "designed and built."]}
-        lead="A doctor-led healthcare platform with care journeys, a health library and doctor onboarding, designed and built by our team."
+        lead="The admin portal that runs a doctor-led healthcare app: doctors, payouts, live sessions and all in-app content, managed in one place."
       />
       <Deliverables items={service.deliverables} tone="violet" title={["From process map", "to trained team."]} />
       <ServiceFaq faqs={service.faqs} />

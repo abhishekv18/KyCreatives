@@ -132,14 +132,28 @@
   color: var(--ky-slate);
 }
 
-.ahphones__tag--a {
-  right: calc(50% + 6px);
+/* the three tags sit in one centred row under the phones */
+.ahphones__tags {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
   bottom: -64px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--gutter));
+  transform: translateX(-50%);
 }
 
-.ahphones__tag--b {
-  left: calc(50% + 6px);
-  bottom: -64px;
+.ahphones__tags .ahphones__tag {
+  position: static;
+}
+
+@media (max-width: 599px) {
+  .ahphones__tags .ahphones__tag span {
+    display: none;
+  }
 }
 
 @keyframes ahFloat {

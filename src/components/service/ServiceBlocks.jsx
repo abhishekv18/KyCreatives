@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import PageHero from "../ui/PageHero";
@@ -170,7 +171,74 @@ const domainOf = (url) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 /** Case studies for apps and software: each app on a phone with its story. */
 export function AppCases({ slugs, title = ["Case studies"], lead }) {
   const list = slugs.map((s) => apps.find((a) => a.slug === s)).filter(Boolean);
+  const railRef = useRef(null);
+  const drag = useRef(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+  const [current, setCurrent] = useState(0);
   if (!list.length) return null;
+  // More than two apps: the cards sit in a row that scrolls sideways.
+  const scroll = list.length > 2;
+
+  const cards = () => [...(railRef.current?.querySelectorAll(".acases__item") || [])];
+  const onRail = () => {
+    const el = railRef.current;
+    if (!el) return;
+    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+    // the current card is the one whose left edge is nearest the rail's
+    const left = el.getBoundingClientRect().left + parseFloat(getComputedStyle(el).paddingLeft || 0);
+    let best = 0;
+    let dist = Infinity;
+    cards().forEach((c, i) => {
+      const d = Math.abs(c.getBoundingClientRect().left - left);
+      if (d < dist) {
+        dist = d;
+        best = i;
+      }
+    });
+    if (el.scrollLeft + el.clientWidth > el.scrollWidth - 8) best = list.length - 1;
+    setCurrent(best);
+  };
+  const goTo = (i) => {
+    const el = railRef.current;
+    const card = cards()[i];
+    if (!el || !card) return;
+    const pad = parseFloat(getComputedStyle(el).paddingLeft || 0);
+    el.scrollTo({ left: card.offsetLeft - pad, behavior: "smooth" });
+  };
+  const step = (dir) => goTo(Math.min(list.length - 1, Math.max(0, current + dir)));
+
+  // Mouse: drag the row sideways. Touch and trackpads scroll it natively.
+  const onDown = (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    const el = railRef.current;
+    drag.current = { x: e.clientX, left: el.scrollLeft, moved: false };
+    el.classList.add("is-dragging");
+  };
+  const onMove = (e) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    if (Math.abs(dx) > 4) d.moved = true;
+    railRef.current.scrollLeft = d.left - dx;
+  };
+  const onUp = () => {
+    const d = drag.current;
+    if (!d) return;
+    drag.current = null;
+    const el = railRef.current;
+    el.classList.remove("is-dragging");
+    if (d.moved) {
+      // settle on the nearest card, and do not follow a link the drag ended on
+      const stop = (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+      };
+      el.addEventListener("click", stop, { capture: true, once: true });
+      setTimeout(() => el.removeEventListener("click", stop, { capture: true }), 0);
+      onRail();
+    }
+  };
+
   return (
     <section className="acases section on-dark" data-tone="dark" aria-labelledby="acases-title">
       <div className="container">
@@ -185,7 +253,58 @@ export function AppCases({ slugs, title = ["Case studies"], lead }) {
             </p>
           )}
         </div>
-        <ul role="list" className="acases__list">
+        {scroll && (
+          <div className="acases__nav">
+            <p className="acases__count t-meta" aria-live="polite">
+              <b>{String(current + 1).padStart(2, "0")}</b> / {String(list.length).padStart(2, "0")}
+              <span className="acases__now">{list[current]?.name}</span>
+            </p>
+            <div className="acases__dots" role="group" aria-label="Choose an app">
+              {list.map((a, i) => (
+                <button
+                  key={a.slug}
+                  type="button"
+                  className="acases__dot"
+                  aria-label={a.name}
+                  aria-current={i === current ? "true" : undefined}
+                  onClick={() => goTo(i)}
+                />
+              ))}
+            </div>
+            <div className="acases__arrows">
+              <button type="button" className="acases__arrow" onClick={() => step(-1)} disabled={edge.start} aria-label="Previous app">
+                <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" style={{ transform: "scaleX(-1)" }} />
+              </button>
+              <button type="button" className="acases__arrow" onClick={() => step(1)} disabled={edge.end} aria-label="Next app">
+                <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        )}
+        <div
+          className={scroll ? `acases__rail${edge.end ? " is-end" : ""}${edge.start ? "" : " is-moved"}` : undefined}
+          ref={scroll ? railRef : undefined}
+          onScroll={scroll ? onRail : undefined}
+          onPointerDown={scroll ? onDown : undefined}
+          onPointerMove={scroll ? onMove : undefined}
+          onPointerUp={scroll ? onUp : undefined}
+          onPointerLeave={scroll ? onUp : undefined}
+          onKeyDown={
+            scroll
+              ? (e) => {
+                  if (e.target !== e.currentTarget) return;
+                  const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+                  if (!dir) return;
+                  e.preventDefault();
+                  step(dir);
+                }
+              : undefined
+          }
+          tabIndex={scroll ? 0 : undefined}
+          role={scroll ? "region" : undefined}
+          aria-label={scroll ? "App case studies, scrolls sideways" : undefined}
+        >
+        <ul role="list" className={`acases__list${scroll ? " acases__list--scroll" : ""}`}>
           {list.map((a) => (
             <li key={a.slug} className="acases__item" data-reveal="up">
               <div className="acases__phone">
@@ -233,18 +352,36 @@ export function AppCases({ slugs, title = ["Case studies"], lead }) {
             </li>
           ))}
         </ul>
+        </div>
       </div>
     </section>
   );
 }
 
 /**
- * A web platform shown as layered browser windows (the main screen in front,
- * two more pages of the same product behind), with the story beside it.
- * Shares the case-study card styles with AppCases.
+ * A web platform shown as one large browser window with a tab for each
+ * screen, so every screen is shown big enough to read. The story sits above
+ * it. Shares the case-study card styles with AppCases.
  */
 export function PortalCase({ item, title = ["Case studies"], lead }) {
-  const [front, ...back] = item.screens;
+  const [active, setActive] = useState(0);
+  const tabsRef = useRef(null);
+  const screen = item.screens[active];
+
+  // Arrow keys move between the screen tabs (WAI-ARIA tabs pattern).
+  const onKey = (e) => {
+    const n = item.screens.length;
+    let next = null;
+    if (e.key === "ArrowRight") next = (active + 1) % n;
+    else if (e.key === "ArrowLeft") next = (active - 1 + n) % n;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = n - 1;
+    if (next === null) return;
+    e.preventDefault();
+    setActive(next);
+    tabsRef.current?.querySelectorAll("[role=tab]")[next]?.focus();
+  };
+
   return (
     <section className="acases section on-dark" data-tone="dark" aria-labelledby="pcase-title">
       <div className="container">
@@ -259,40 +396,10 @@ export function PortalCase({ item, title = ["Case studies"], lead }) {
             </p>
           )}
         </div>
-        <ul role="list" className="acases__list">
-          <li className="acases__item acases__item--portal" data-reveal="up">
-            <div className="pcase__media">
-              {back.map((s, i) => (
-                <figure key={s.src} className={`pcase__win pcase__win--b${i + 1}`} aria-hidden="true">
-                  <span className="pcase__bar">
-                    <i />
-                    <i />
-                    <i />
-                    <span>{s.url}</span>
-                  </span>
-                  <img src={s.src} alt="" width="720" height="450" loading="lazy" decoding="async" />
-                </figure>
-              ))}
-              <figure className="pcase__win pcase__win--front">
-                <span className="pcase__bar" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                  <span>{front.url}</span>
-                </span>
-                <img
-                  src={front.src}
-                  srcSet={`${front.src} 720w, ${front.src.replace("-sm.webp", ".webp")} 1440w`}
-                  sizes="(min-width: 960px) 560px, 92vw"
-                  alt={front.alt}
-                  width="720"
-                  height="450"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </figure>
-            </div>
-            <div className="acases__body">
+
+        <article className="pcase" data-reveal="up">
+          <div className="pcase__story">
+            <div className="pcase__intro">
               <p className="acases__sector t-meta">
                 {item.kind} / {item.sector}
               </p>
@@ -300,14 +407,6 @@ export function PortalCase({ item, title = ["Case studies"], lead }) {
                 <Link to={item.to}>{item.name}</Link>
               </h3>
               <p className="acases__summary">{item.summary}</p>
-              <ul role="list" className="acases__built">
-                {item.built.map((b) => (
-                  <li key={b}>
-                    <Check size={15} strokeWidth={2} aria-hidden="true" />
-                    {b}
-                  </li>
-                ))}
-              </ul>
               <div className="acases__links">
                 <Link to={item.to} className="acases__link">
                   See it in our portfolio<span className="sr-only">: {item.name}</span>
@@ -320,8 +419,63 @@ export function PortalCase({ item, title = ["Case studies"], lead }) {
                 </a>
               </div>
             </div>
-          </li>
-        </ul>
+            <ul role="list" className="acases__built pcase__built">
+              {item.built.map((b) => (
+                <li key={b}>
+                  <Check size={15} strokeWidth={2} aria-hidden="true" />
+                  {b}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="pcase__viewer">
+            <div className="pcase__tabs" role="tablist" aria-label={`${item.name} screens`} ref={tabsRef} onKeyDown={onKey}>
+              {item.screens.map((s, i) => (
+                <button
+                  key={s.src}
+                  type="button"
+                  role="tab"
+                  id={`pcase-tab-${i}`}
+                  aria-selected={i === active}
+                  aria-controls="pcase-panel"
+                  tabIndex={i === active ? 0 : -1}
+                  className="pcase__tab"
+                  onClick={() => setActive(i)}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+            <figure className="pcase__win" id="pcase-panel" role="tabpanel" aria-labelledby={`pcase-tab-${active}`}>
+              <span className="pcase__bar" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <span>
+                  {item.windowTitle} <b>/ {screen.label}</b>
+                </span>
+              </span>
+              <div className="pcase__screens">
+                {item.screens.map((s, i) => (
+                  <img
+                    key={s.src}
+                    src={s.src}
+                    srcSet={`${s.src} 720w, ${s.src.replace("-sm.webp", ".webp")} 1280w`}
+                    sizes="(min-width: 1280px) 1200px, 94vw"
+                    alt={i === active ? s.alt : ""}
+                    aria-hidden={i === active ? undefined : "true"}
+                    className={i === active ? "is-active" : undefined}
+                    width="720"
+                    height="390"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ))}
+              </div>
+            </figure>
+          </div>
+        </article>
       </div>
     </section>
   );

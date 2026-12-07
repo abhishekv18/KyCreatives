@@ -12,7 +12,7 @@ import SplitHeading from "../../components/ui/SplitHeading";
 import ContactCTA from "../../components/ui/ContactCTA";
 import PartnersStrip from "../../components/ui/PartnersStrip";
 import { Pattern } from "../../components/art/Art";
-import { CampaignSet, ConceptLabel } from "../../components/visuals/Visuals";
+import { CampaignSet } from "../../components/visuals/Visuals";
 
 const service = serviceBySlug.marketing;
 
@@ -40,9 +40,6 @@ function HeroVisual() {
       <div data-reveal="up">
         <CampaignSet />
       </div>
-      <figcaption>
-        <ConceptLabel>Concept campaign, in our own identity</ConceptLabel>
-      </figcaption>
     </figure>
   );
 }

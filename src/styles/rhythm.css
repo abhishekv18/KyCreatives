@@ -120,7 +120,7 @@
   position: absolute;
   inset: -96px 0 0;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cg fill='none' stroke-width='1.25'%3E%3Crect x='14' y='14' width='68' height='68' rx='18' stroke='%23E4DBFF' stroke-opacity='.16'/%3E%3Crect x='110' y='14' width='68' height='68' rx='18' stroke='%23E4DBFF' stroke-opacity='.16'/%3E%3Crect x='14' y='110' width='68' height='68' rx='18' stroke='%23E4DBFF' stroke-opacity='.16'/%3E%3Crect x='110' y='110' width='68' height='68' rx='18' stroke='%236FE3F5' stroke-opacity='.3'/%3E%3C/g%3E%3Ccircle cx='48' cy='48' r='3' fill='%23A98AEA' fill-opacity='.35'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cg fill='none' stroke-width='1.25'%3E%3Crect x='14' y='14' width='68' height='68' rx='18' stroke='%23E4DBFF' stroke-opacity='.34'/%3E%3Crect x='110' y='14' width='68' height='68' rx='18' stroke='%23E4DBFF' stroke-opacity='.34'/%3E%3Crect x='14' y='110' width='68' height='68' rx='18' stroke='%23E4DBFF' stroke-opacity='.34'/%3E%3Crect x='110' y='110' width='68' height='68' rx='18' stroke='%236FE3F5' stroke-opacity='.5'/%3E%3C/g%3E%3Ccircle cx='48' cy='48' r='3' fill='%23A98AEA' fill-opacity='.55'/%3E%3C/svg%3E");
   background-size: 96px 96px;
   -webkit-mask-image: radial-gradient(ellipse 65% 80% at 76% 50%, #000 20%, transparent 72%);
   mask-image: radial-gradient(ellipse 65% 80% at 76% 50%, #000 20%, transparent 72%);
@@ -191,9 +191,6 @@
 @media (min-width: 960px) {
   .ahero__phone {
     zoom: 0.8;
-  }
-  .app-hero .mock-phone {
-    zoom: 0.78;
   }
   /* Contact: the quick-reach card a touch smaller */
   .reach {
@@ -1011,19 +1008,6 @@
   }
 }
 
-/* D2C hero: the three store phones scale with the column on smaller
-   desktops, so the outer phones are never cut by the hero edge */
-@media (min-width: 960px) and (max-width: 1279px) {
-  .d2c-phones .mock-phone {
-    zoom: 0.56;
-  }
-}
-
-@media (min-width: 640px) and (max-width: 959px) {
-  .d2c-phones .mock-phone {
-    zoom: 0.62;
-  }
-}
 
 /* =========================================================
    Contact, "What happens next": intro on the left, the three
@@ -3561,118 +3545,176 @@
 
 
 /* =========================================================
-   Custom Software case study: a web platform as layered
-   browser windows, the story beside it
+   Custom Software case study: the story above, then the real
+   portal in one large browser window with a tab per screen
    ========================================================= */
-.acases__list[role="list"] .acases__item--portal {
-  grid-template-columns: 1fr;
-  gap: clamp(1.75rem, 4vw, 3rem);
+.pcase {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 2.75rem);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: var(--radius-card);
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: inset 0 0 0 1px var(--ink-line);
 }
 
-@media (min-width: 960px) {
-  .acases__list[role="list"]:not(:has(> li:nth-child(2))) .acases__item--portal {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    justify-content: stretch;
-    gap: clamp(2.5rem, 5vw, 4.5rem);
-  }
+.pcase__story {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
 }
 
-.pcase__media {
-  position: relative;
+.pcase__intro {
+  display: grid;
+  gap: 10px;
+  align-content: start;
   min-width: 0;
 }
 
-/* room for the windows that peek out above and to the right */
-.pcase__media:has(.pcase__win--b1) {
-  padding: 9% 9% 0 0;
+.pcase__built[role="list"] {
+  align-content: start;
+  gap: 10px;
+  margin: 0;
+}
+
+@media (min-width: 960px) {
+  .pcase__story {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .pcase__built[role="list"] {
+    padding-left: clamp(1.5rem, 3vw, 2.5rem);
+    border-left: 1px solid var(--ink-line);
+  }
+}
+
+.pcase__viewer {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* screen tabs: a quiet segmented row that scrolls sideways on phones */
+.pcase__tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-inline: calc(-1 * clamp(1.25rem, 3vw, 2.5rem));
+  padding-inline: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.pcase__tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.pcase__tab {
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  color: rgb(255 255 255 / 0.72);
+  font: inherit;
+  font-size: var(--fs-small);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 220ms var(--ease-out),
+    color 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
+}
+
+.pcase__tab:hover {
+  color: var(--ky-white);
+  background: rgb(255 255 255 / 0.1);
+}
+
+.pcase__tab[aria-selected="true"] {
+  background: var(--ky-white);
+  box-shadow: none;
+  color: var(--ky-ink);
+}
+
+.pcase__tab:focus-visible {
+  outline: 2px solid var(--ky-cyan);
+  outline-offset: 2px;
 }
 
 .pcase__win {
   margin: 0;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--ky-white);
   box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.1),
-    0 30px 60px -28px rgb(0 0 0 / 0.75);
-}
-
-.pcase__win img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top;
-}
-
-.pcase__win--front {
-  position: relative;
-  z-index: 2;
-}
-
-.pcase__win--b1,
-.pcase__win--b2 {
-  position: absolute;
-  width: 78%;
-}
-
-.pcase__win--b1 {
-  top: 0;
-  right: 0;
-  z-index: 1;
-  opacity: 0.9;
-}
-
-.pcase__win--b2 {
-  top: 4.5%;
-  right: 4.5%;
-  z-index: 0;
-  opacity: 0.55;
+    0 0 0 1px rgb(255 255 255 / 0.12),
+    0 40px 80px -40px rgb(0 0 0 / 0.8);
 }
 
 .pcase__bar {
   display: flex;
   align-items: center;
-  gap: 5px;
-  height: 22px;
-  padding-inline: 10px;
+  gap: 6px;
+  height: clamp(26px, 3vw, 34px);
+  padding-inline: clamp(10px, 1.4vw, 16px);
   background: #f1eef6;
   border-bottom: 1px solid rgb(23 18 31 / 0.08);
 }
 
 .pcase__bar i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: rgb(23 18 31 / 0.18);
   flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgb(23 18 31 / 0.16);
 }
 
 .pcase__bar span {
-  flex: 1;
+  flex: 0 1 26rem;
   min-width: 0;
-  margin-inline: 8px 26px;
+  margin-inline: auto;
   overflow: hidden;
-  padding: 2px 8px;
+  padding: 3px 12px;
   border-radius: 999px;
   background: var(--ky-white);
-  font-size: 10px;
-  line-height: 1.3;
+  font-size: clamp(10px, 1vw, 12px);
+  line-height: 1.4;
   color: var(--ky-slate);
   text-align: center;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
-/* phones: just the front window, full width */
-@media (max-width: 639px) {
-  .pcase__media {
-    padding: 0;
-  }
-  .pcase__win--b1,
-  .pcase__win--b2 {
-    display: none;
+.pcase__bar b {
+  font-weight: 400;
+  color: rgb(23 18 31 / 0.45);
+}
+
+/* every screen is stacked in the same box; the chosen one fades in */
+.pcase__screens {
+  display: grid;
+  aspect-ratio: 1280 / 694;
+  background: #f7f7f9;
+}
+
+.pcase__screens img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-out);
+}
+
+.pcase__screens img.is-active {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcase__screens img {
+    transition: none;
   }
 }
 
@@ -3710,4 +3752,314 @@
 .legal__updated {
   margin: 0 0 var(--s-3, 1.5rem);
   color: var(--text-muted, rgb(23 18 31 / 0.62));
+}
+
+/* =========================================================
+   App case studies with more than two apps: a row of cards
+   that scrolls sideways, one card snapping at a time, with
+   arrow buttons above it
+   ========================================================= */
+.acases__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: var(--space-block);
+}
+
+.acases__count {
+  color: var(--text-on-dark-muted);
+}
+
+.acases__arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.acases__arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+  color: var(--ky-white);
+  cursor: pointer;
+  transition:
+    background-color 220ms var(--ease-out),
+    color 220ms var(--ease-out),
+    opacity 220ms var(--ease-out);
+}
+
+.acases__arrow:hover:not(:disabled) {
+  background: var(--ky-white);
+  color: var(--ky-ink);
+}
+
+.acases__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.acases__arrow:focus-visible,
+.acases__rail:focus-visible {
+  outline: 2px solid var(--ky-cyan);
+  outline-offset: 3px;
+}
+
+.acases__rail {
+  position: relative;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  border-radius: var(--radius-card);
+}
+
+.acases__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.acases__rail .acases__list[role="list"].acases__list--scroll {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(88%, 30rem);
+  grid-template-columns: none;
+  margin-top: 0;
+  padding-bottom: 4px;
+}
+
+.acases__list--scroll > .acases__item {
+  scroll-snap-align: start;
+  height: 100%;
+}
+
+@media (min-width: 640px) {
+  .acases__rail .acases__list[role="list"].acases__list--scroll {
+    grid-auto-columns: min(78%, 36rem);
+  }
+}
+
+@media (min-width: 960px) {
+  .acases__rail .acases__list[role="list"].acases__list--scroll {
+    grid-auto-columns: calc((100% - var(--grid-gap)) / 2.15);
+  }
+}
+
+@media (min-width: 1440px) {
+  .acases__rail {
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acases__rail {
+    scroll-behavior: auto;
+  }
+}
+
+/* App case row: counter and dots between the heading and the arrows */
+.acases__count b {
+  font-weight: 700;
+  color: var(--ky-white);
+}
+
+.acases__now {
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid var(--ink-line);
+  color: rgb(255 255 255 / 0.86);
+}
+
+.acases__dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline: auto;
+}
+
+.acases__dot {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.acases__dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.28);
+  transform: translate(-50%, -50%);
+  transition:
+    width 320ms var(--ease-out),
+    background-color 320ms var(--ease-out);
+}
+
+.acases__dot:hover::before {
+  background: rgb(255 255 255 / 0.6);
+}
+
+.acases__dot[aria-current="true"]::before {
+  width: 24px;
+  background: var(--ky-cyan);
+}
+
+.acases__dot:focus-visible {
+  outline: 2px solid var(--ky-cyan);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
+/* mouse drag: no snapping mid-drag, a grabbing hand, no text selection */
+@media (hover: hover) and (pointer: fine) {
+  .acases__rail {
+    cursor: grab;
+  }
+}
+
+.acases__rail.is-dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.acases__rail img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* a soft fade on the edge where more cards wait */
+@media (min-width: 640px) {
+  .acases__rail {
+    mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent);
+  }
+}
+
+@media (max-width: 639px) {
+  .acases__now {
+    display: none;
+  }
+  .acases__dots {
+    margin-inline: auto 0;
+  }
+  .acases__arrows {
+    display: none;
+  }
+}
+
+.acases__rail.is-end {
+  mask-image: none;
+}
+
+@media (min-width: 640px) {
+  .acases__rail.is-moved {
+    mask-image: linear-gradient(to right, transparent, #000 72px, #000 calc(100% - 72px), transparent);
+  }
+  .acases__rail.is-moved.is-end {
+    mask-image: linear-gradient(to right, transparent, #000 72px);
+  }
+}
+
+/* =========================================================
+   Service hero visuals that scale as one piece: each is laid
+   out at its desktop width (--fit-w) and shrunk to fit its
+   column, so a phone shows the same composition as a desktop.
+   tan(atan2(a, b)) is a / b as a plain number.
+   ========================================================= */
+.hero-fit {
+  container-type: inline-size;
+  width: 100%;
+  justify-self: stretch;
+}
+
+.hero-fit > * {
+  width: var(--fit-w);
+  max-width: none;
+  margin-inline: auto;
+  zoom: min(1, tan(atan2(100cqi, var(--fit-w))));
+}
+
+.hero-fit--d2c {
+  --fit-w: 560px;
+}
+
+.hero-fit--app {
+  --fit-w: 474px;
+}
+
+.hero-fit--portal {
+  --fit-w: 474px;
+}
+
+.app-hero .mock-phone {
+  zoom: 0.78;
+}
+
+/* =========================================================
+   HERO BACKGROUND LINES, ONE STRENGTH: the Contact page's rings
+   are the reference. Every hero's lines are tuned to read at the
+   same strength on phone, tablet and desktop; denser grids sit a
+   step lighter per line so the overall texture matches.
+   ========================================================= */
+.art-guides--dark {
+  --g-line: rgb(255 255 255 / 0.14);
+}
+
+.phero--partners .phero__art .pp-globe {
+  color: rgb(228 219 255 / 0.34);
+}
+
+.d2c-hero__arcs {
+  opacity: 0.72;
+}
+
+/* Website (Ink) and Custom Software (Cobalt) blueprint grids */
+.shero .phero__art .art-grid {
+  opacity: 1;
+}
+
+.phero--ink .phero__art .art-grid path[d^="M16"] {
+  stroke: rgb(111 227 245 / 0.2);
+}
+
+.phero--ink .phero__art .art-grid path[d^="M128"] {
+  stroke: rgb(111 227 245 / 0.4);
+}
+
+.phero--cobalt .phero__art .art-grid path[d^="M16"] {
+  stroke: rgb(23 18 31 / 0.15);
+}
+
+.phero--cobalt .phero__art .art-grid path[d^="M128"] {
+  stroke: rgb(23 18 31 / 0.28);
+}
+
+/* Marketing: chart grid */
+.art-pattern--chart {
+  background-image:
+    repeating-linear-gradient(180deg, rgb(23 18 31 / 0.15) 0 1px, transparent 1px 56px),
+    repeating-linear-gradient(90deg, rgb(23 18 31 / 0.1) 0 1px, transparent 1px 96px);
+}
+
+/* Design and Graphics: layout grid */
+.art-pattern--layout {
+  background-image:
+    linear-gradient(90deg, rgb(23 18 31 / 0.17) 0 1px, transparent 1px),
+    linear-gradient(180deg, rgb(23 18 31 / 0.075) 0 1px, transparent 1px);
 }

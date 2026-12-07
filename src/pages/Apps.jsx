@@ -27,7 +27,7 @@ const SCHEMA = {
       "@id": `${PAGE_URL}#page`,
       url: PAGE_URL,
       name: "Mobile App Portfolio",
-      description: "Mobile apps designed and developed by KYCreatives, including MaaCubs healthcare and Achievam exam preparation applications.",
+      description: "Mobile apps designed and developed by KYCreatives, including MaaCubs healthcare, Achievam exam preparation and Pokhara Food Delivery apps.",
       isPartOf: { "@id": `${ORIGIN}/#website` },
       creator: { "@id": `${ORIGIN}/#organization` },
       publisher: { "@id": `${ORIGIN}/#organization` },
@@ -71,27 +71,29 @@ function Phone({ src, alt = "", className = "", eager = false }) {
   );
 }
 
-/* Hero: MaaCubs up front with a second of its screens, Achievam beside it */
+/* Hero: one screen from each app, MaaCubs up front, with a name tag for each */
+const HERO_APPS = [
+  ["maacubs", 0, "Healthcare"],
+  ["achievam", 0, "Exam prep"],
+  ["pokhara", 0, "Food delivery"],
+];
+
 function HeroPhones() {
   const byApp = Object.fromEntries(apps.map((a) => [a.slug, a]));
-  const set = [byApp.maacubs?.screens[0], byApp.maacubs?.screens[1], byApp.achievam?.screens[0]].filter(Boolean);
+  const set = HERO_APPS.filter(([slug]) => byApp[slug]);
   return (
     <div className="ahphones" aria-hidden="true">
-      {set.map((src, k) => (
-        <Phone key={src} src={src} className={`ahphones__p ahphones__p--${k + 1}`} eager />
+      {set.map(([slug, i], k) => (
+        <Phone key={slug} src={byApp[slug].screens[i]} className={`ahphones__p ahphones__p--${k + 1}`} eager />
       ))}
-      {byApp.maacubs && (
-        <p className="ahphones__tag ahphones__tag--a" style={{ "--c": byApp.maacubs.accent }}>
-          <i />
-          MaaCubs <span>Healthcare</span>
-        </p>
-      )}
-      {byApp.achievam && (
-        <p className="ahphones__tag ahphones__tag--b" style={{ "--c": byApp.achievam.accent }}>
-          <i />
-          Achievam <span>Exam prep</span>
-        </p>
-      )}
+      <div className="ahphones__tags">
+        {set.map(([slug, , sub]) => (
+          <p key={slug} className="ahphones__tag" style={{ "--c": byApp[slug].accent }}>
+            <i />
+            {byApp[slug].name.replace(" Food Delivery", "")} <span>{sub}</span>
+          </p>
+        ))}
+      </div>
     </div>
   );
 }
@@ -243,7 +245,7 @@ export default function Apps() {
   usePageMeta({
     fullTitle: "Mobile App Portfolio | Healthcare & Education Apps | KYCreatives",
     description:
-      "Explore mobile apps designed and developed by KYCreatives, including MaaCubs healthcare and Achievam exam preparation applications.",
+      "Explore mobile apps designed and developed by KYCreatives, including MaaCubs healthcare, Achievam exam preparation and Pokhara Food Delivery apps.",
     ogTitle: "Mobile App Portfolio | KYCreatives",
     ogDescription: "See mobile applications designed and developed by KYCreatives, with real app screens and feature highlights.",
     ogImage: "/og/kycreatives-app-portfolio.jpg",
@@ -262,7 +264,7 @@ export default function Apps() {
         ]}
         kickerTone="aqua"
         lines={["Apps people", "keep on their phone."]}
-        lead="Mobile apps designed and developed by KYCreatives for healthcare, education and everyday needs, from user journeys and interface design to development and release."
+        lead="Mobile apps designed and developed by KYCreatives for healthcare, education and food delivery, from user journeys and interface design to development and release."
         art={
           <>
             <Glow />
@@ -283,11 +285,11 @@ export default function Apps() {
         <ul role="list" className="afacts t-meta" data-reveal="up" data-delay="0.4">
           <li>
             <span>Live apps</span>
-            MaaCubs and Achievam
+            MaaCubs, Achievam, Pokhara
           </li>
           <li>
             <span>Sectors</span>
-            Healthcare and education
+            Health, education, food
           </li>
           <li>
             <span>Delivered</span>

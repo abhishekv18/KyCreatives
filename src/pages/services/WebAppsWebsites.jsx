@@ -30,7 +30,6 @@ function HeroVisual() {
   return (
     <div className="web-hero">
       <WebBuildScene />
-      <p className="web-hero__cap t-meta">Concept: an interior design firm’s website and booking app</p>
     </div>
   );
 }

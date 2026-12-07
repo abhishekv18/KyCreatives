@@ -123,23 +123,6 @@
   margin-left: -14px;
 }
 
-@media (max-width: 639px) {
-  .d2c-phones .mock-phone {
-    zoom: 0.5;
-  }
-}
-
-@media (max-width: 479px) {
-  .d2c-phones .mock-phone {
-    zoom: 0.44;
-  }
-}
-
-@media (max-width: 359px) {
-  .d2c-phones .mock-phone {
-    zoom: 0.36;
-  }
-}
 
 .d2c-phones__a {
   grid-column: 2;
@@ -930,29 +913,6 @@
   box-shadow: 0 50px 90px -30px rgb(23 18 31 / 0.7);
 }
 
-@media (min-width: 960px) {
-  .app-hero .mock-phone {
-    zoom: 0.9;
-  }
-}
-
-@media (max-width: 639px) {
-  .app-hero .mock-phone {
-    zoom: 0.78;
-  }
-}
-
-@media (max-width: 479px) {
-  .app-hero .mock-phone {
-    zoom: 0.62;
-  }
-}
-
-@media (max-width: 359px) {
-  .app-hero .mock-phone {
-    zoom: 0.5;
-  }
-}
 
 .app-hero__cap {
   position: relative;
@@ -1069,14 +1029,6 @@
   box-shadow: 0 50px 90px -30px rgb(23 18 31 / 0.55);
 }
 
-@media (max-width: 639px) {
-  .portal-hero .mock-portal {
-    grid-template-columns: 1fr;
-  }
-  .portal-hero .mock-portal__side {
-    display: none;
-  }
-}
 
 .roles {
   position: relative;

@@ -13,6 +13,7 @@ import "./styles/global.css";
 import "./styles/components.css";
 import "./styles/layout.css";
 import "./styles/visuals.css";
+import "./styles/hero-fit.css";
 import "./styles/chrome.css";
 import "./styles/pages.css";
 import "./styles/inner.css";

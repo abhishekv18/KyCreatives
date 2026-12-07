@@ -27,15 +27,16 @@ const SCHEMA = serviceSchema(service, {
 
 function HeroPhones() {
   return (
-    <div className="app-hero">
-      <Arcs className="app-hero__arcs" />
-      <div className="app-hero__a" data-reveal="up" data-delay="0.1">
-        <PhoneMock variant="home" />
+    <div className="hero-fit hero-fit--app">
+      <div className="app-hero">
+        <Arcs className="app-hero__arcs" />
+        <div className="app-hero__a" data-reveal="up" data-delay="0.1">
+          <PhoneMock variant="home" />
+        </div>
+        <div className="app-hero__b" data-reveal="up" data-delay="0.3">
+          <PhoneMock variant="order" />
+        </div>
       </div>
-      <div className="app-hero__b" data-reveal="up" data-delay="0.3">
-        <PhoneMock variant="order" />
-      </div>
-      <p className="app-hero__cap t-meta">Concept app: home screen and order tracking</p>
     </div>
   );
 }
@@ -112,7 +113,7 @@ export default function MobileApps() {
         lead="We design every state of every screen: loading, empty, error and offline, not only the happy path."
       />
       <AppCases
-        slugs={["maacubs", "achievam"]}
+        slugs={["maacubs", "achievam", "pokhara"]}
         title={["Apps we have", "designed and built."]}
         lead="Live apps in use today, designed and engineered by the same team, from first screens to store release."
       />

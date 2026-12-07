@@ -631,3 +631,10 @@
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
+
+/* BrandGap's own logo, in a light version for the Ink panel */
+.mkp__brand img {
+  display: block;
+  width: clamp(190px, 22vw, 270px);
+  height: auto;
+}

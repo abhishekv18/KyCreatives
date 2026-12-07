@@ -35,20 +35,21 @@ const ANATOMY = [
 
 function HeroPhones() {
   return (
-    <div className="d2c-hero">
-      <Arcs className="d2c-hero__arcs" color="#17121F" />
-      <div className="d2c-phones" aria-hidden="true">
-        <div className="d2c-phones__b">
-          <PhoneMock variant="cart" />
-        </div>
-        <div className="d2c-phones__a">
-          <PhoneMock variant="product" />
-        </div>
-        <div className="d2c-phones__c">
-          <PhoneMock variant="order" />
+    <div className="hero-fit hero-fit--d2c">
+      <div className="d2c-hero">
+        <Arcs className="d2c-hero__arcs" color="#17121F" />
+        <div className="d2c-phones" aria-hidden="true">
+          <div className="d2c-phones__b">
+            <PhoneMock variant="cart" />
+          </div>
+          <div className="d2c-phones__a">
+            <PhoneMock variant="product" />
+          </div>
+          <div className="d2c-phones__c">
+            <PhoneMock variant="order" />
+          </div>
         </div>
       </div>
-      <p className="d2c-hero__tag t-meta">Concept store: product, bag and delivery, on a phone</p>
     </div>
   );
 }
