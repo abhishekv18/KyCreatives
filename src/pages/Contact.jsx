@@ -509,7 +509,7 @@ export default function Contact() {
         kicker="Contact"
         kickerTone="aqua"
         lines={["Tell us what", "you want to build."]}
-        lead="Tell us about your business, the product or website you want to build, and what you want to achieve. Our team will review your requirements, ask the right questions and help you plan the next step."
+        lead="Tell us about your business and what you want to build. Our team will review your requirements, ask the right questions and help you plan the next step."
         className="phero--contact"
         art={
           <>

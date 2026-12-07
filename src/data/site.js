@@ -41,7 +41,6 @@ export const reviewLinks = {
 };
 
 export const mainNav = [
-  { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
 ];

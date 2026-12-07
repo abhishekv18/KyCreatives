@@ -1063,38 +1063,10 @@
   position: relative;
   display: grid;
   gap: 14px;
-  padding: 6% 4% 0;
 }
 
 .portal-hero__mock .mock {
   box-shadow: 0 50px 90px -30px rgb(23 18 31 / 0.55);
-}
-
-.portal-hero__chip {
-  position: absolute;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: clamp(8px, 1.5vw, 10px) clamp(10px, 2vw, 14px);
-  border-radius: var(--radius-control);
-  font-size: var(--fs-meta);
-  font-weight: 700;
-  box-shadow: var(--shadow-float-lg);
-}
-
-.portal-hero__chip--a {
-  left: -2%;
-  top: 0;
-  background: var(--ky-ink);
-  color: var(--ky-cyan);
-}
-
-.portal-hero__chip--b {
-  right: -2%;
-  bottom: 14%;
-  background: var(--ky-white);
-  color: var(--ky-ink);
 }
 
 @media (max-width: 639px) {
@@ -1102,9 +1074,6 @@
     grid-template-columns: 1fr;
   }
   .portal-hero .mock-portal__side {
-    display: none;
-  }
-  .portal-hero__chip--b {
     display: none;
   }
 }

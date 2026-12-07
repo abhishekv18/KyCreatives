@@ -362,15 +362,6 @@ function MobileMenu({ open, onClose }) {
         </button>
       </div>
       <nav className="mnav__body container" aria-label="Mobile">
-        <ul role="list" className="mnav__main mnav__main--home">
-          <li style={{ "--i": 0 }}>
-            <NavLink to="/" end onClick={onClose}>
-              <span>Home</span>
-              <ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" />
-            </NavLink>
-          </li>
-        </ul>
-
         <p className="mnav__label t-meta">Services</p>
         <ul role="list" className="mnav__svc">
           {SERVICE_LINKS.map(({ key, path, name, Icon, hue }, i) => (

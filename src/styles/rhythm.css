@@ -1729,9 +1729,6 @@
 }
 
 /* phone menu: Home sits first, above the Services tiles */
-.mnav__main.mnav__main--home {
-  margin-bottom: var(--s-3);
-}
 
 /* E-commerce hero: light rings like the Mobile App hero, and the same
    generous height on desktop */
@@ -2399,11 +2396,12 @@
 }
 
 /* Hero H1: three set lines, each kept on one row. The size never exceeds what
-   fits the longest line ("Application Development", about 12.2em) inside the
-   page gutters, and the measure is wide enough to hold it. */
+   fits the longest line ("Application Development", about 12.8em in the
+   semibold cut) inside the page gutters, and the measure is wide enough to
+   hold it. */
 .hero__title.hero__title--long {
-  max-width: 12.6em;
-  font-size: min(clamp(2.25rem, 0.85rem + 3.9vw, 4.25rem), calc((100vw - 2 * var(--gutter)) / 12.5));
+  max-width: 13.4em;
+  font-size: min(clamp(2.15rem, 0.8rem + 3.4vw, 3.85rem), calc((100vw - 2 * var(--gutter)) / 13.8));
 }
 
 .hero__title--long .split-line > span {
@@ -3527,26 +3525,6 @@
   padding-bottom: var(--s-5);
 }
 
-/* Footer: the two portfolios sit under Our Work as a quiet, indented pair */
-.footer__col .footer__sub {
-  display: grid;
-  gap: 0;
-  margin: 0 0 4px 2px;
-  padding-left: 12px;
-  border-left: 1px solid rgb(255 255 255 / 0.12);
-}
-
-.footer__col .footer__sub a {
-  min-height: 28px;
-  font-size: var(--fs-small);
-  color: rgb(255 255 255 / 0.6);
-}
-
-.footer__col .footer__sub a:hover,
-.footer__col .footer__sub a:focus-visible {
-  color: var(--ky-white);
-}
-
 /* Service work sections: the lead and a link to the full website portfolio */
 .rwork__side {
   display: grid;
@@ -3579,4 +3557,157 @@
   .rwork__side .rwork__lead {
     grid-column: auto;
   }
+}
+
+
+/* =========================================================
+   Custom Software case study: a web platform as layered
+   browser windows, the story beside it
+   ========================================================= */
+.acases__list[role="list"] .acases__item--portal {
+  grid-template-columns: 1fr;
+  gap: clamp(1.75rem, 4vw, 3rem);
+}
+
+@media (min-width: 960px) {
+  .acases__list[role="list"]:not(:has(> li:nth-child(2))) .acases__item--portal {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    justify-content: stretch;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+}
+
+.pcase__media {
+  position: relative;
+  min-width: 0;
+}
+
+/* room for the windows that peek out above and to the right */
+.pcase__media:has(.pcase__win--b1) {
+  padding: 9% 9% 0 0;
+}
+
+.pcase__win {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--ky-white);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.1),
+    0 30px 60px -28px rgb(0 0 0 / 0.75);
+}
+
+.pcase__win img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
+.pcase__win--front {
+  position: relative;
+  z-index: 2;
+}
+
+.pcase__win--b1,
+.pcase__win--b2 {
+  position: absolute;
+  width: 78%;
+}
+
+.pcase__win--b1 {
+  top: 0;
+  right: 0;
+  z-index: 1;
+  opacity: 0.9;
+}
+
+.pcase__win--b2 {
+  top: 4.5%;
+  right: 4.5%;
+  z-index: 0;
+  opacity: 0.55;
+}
+
+.pcase__bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding-inline: 10px;
+  background: #f1eef6;
+  border-bottom: 1px solid rgb(23 18 31 / 0.08);
+}
+
+.pcase__bar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(23 18 31 / 0.18);
+  flex: none;
+}
+
+.pcase__bar span {
+  flex: 1;
+  min-width: 0;
+  margin-inline: 8px 26px;
+  overflow: hidden;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ky-white);
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--ky-slate);
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* phones: just the front window, full width */
+@media (max-width: 639px) {
+  .pcase__media {
+    padding: 0;
+  }
+  .pcase__win--b1,
+  .pcase__win--b2 {
+    display: none;
+  }
+}
+
+/* =========================================================
+   Headings: the display serif in its semibold (600) cut, so every
+   heading reads with weight and authority. Sans-serif labels set as
+   headings (footer column names, kickers, FAQ questions, legal
+   sub-heads, small card labels) keep their own weights.
+   ========================================================= */
+:is(h1, h2, h3, h4):not(.footer__h, .t-h3, .ptier__label, .psteps__t, .faq__q, .kicker, .anat__h, .legal__h, .legal__h3, .sr-only) {
+  font-weight: 600 !important;
+}
+
+/* Small phones: long sentence headings keep to three lines */
+@media (max-width: 419px) {
+  .astory__big {
+    font-size: min(var(--fs-quote), calc((100vw - 2 * var(--gutter)) / 14.6));
+  }
+  .svcx__name {
+    font-size: min(var(--fs-title), 6vw);
+  }
+}
+
+/* Enquiry heading on phones: each of its two lines stays on one row */
+@media (max-width: 639px) {
+  .qe__title {
+    font-size: min(var(--fs-h2), calc((100vw - 2 * var(--gutter)) / var(--fit, 12)));
+  }
+  .faq__q button > span {
+    min-width: 0;
+  }
+}
+
+/* Policies: the date the text was last updated, above the first section */
+.legal__updated {
+  margin: 0 0 var(--s-3, 1.5rem);
+  color: var(--text-muted, rgb(23 18 31 / 0.62));
 }

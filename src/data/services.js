@@ -28,7 +28,7 @@ export const allServices = [
     },
     hero: {
       lines: ["A website that explains", "your business clearly."],
-      lead: "KYCreatives designs and develops professional business websites, landing pages and content-managed websites that make your business easy to understand and act on. We combine clear messaging, thoughtful design and reliable development to help turn visitors into enquiries and customers.",
+      lead: "KYCreatives designs and develops business websites, landing pages and content-managed sites that make your business easy to understand and turn visitors into enquiries.",
     },
     offerings: [
       {
@@ -105,8 +105,8 @@ export const allServices = [
       ogImageAlt: "KYCreatives e-commerce development: online stores built for D2C, B2B and wholesale brands",
     },
     hero: {
-      lines: ["Build an online store", "your customers love to shop."],
-      lead: "We design and develop Shopify and custom e-commerce stores for D2C brands, B2B businesses and wholesale teams. From product pages and checkout to payments, shipping and order workflows, we build shopping experiences around the way your business sells.",
+      lines: ["Build an online store", "your customers", "love to shop."],
+      lead: "We design and develop Shopify and custom e-commerce stores for D2C, B2B and wholesale brands, from product pages and checkout to payments, shipping and orders.",
     },
     offerings: [
       {
@@ -184,8 +184,8 @@ export const allServices = [
       ogImageAlt: "KYCreatives mobile app development: iOS and Android apps from idea to app store",
     },
     hero: {
-      lines: ["From your idea to an app", "people use every day."],
-      lead: "KYCreatives designs and develops iOS and Android mobile apps for businesses, startups and growing brands. From product strategy and UI/UX to development, integrations and app-store launch, we turn your idea into an app built around the people who use it.",
+      lines: ["From your idea", "to an app people", "use every day."],
+      lead: "KYCreatives designs and develops iOS and Android apps for businesses and startups, from product strategy and UI/UX to development, integrations and app-store launch.",
     },
     offerings: [
       {
@@ -268,8 +268,8 @@ export const allServices = [
       ogImageAlt: "KYCreatives custom software development: business software, portals, CRM, ERP and workflow automation",
     },
     hero: {
-      lines: ["Software built around your business,", "not the other way around."],
-      lead: "KYCreatives designs and develops custom business software, web applications and digital platforms around the way your organisation works. From internal management systems and customer portals to CRM, ERP and workflow automation, we build tools that bring your processes, people and data together.",
+      lines: ["Software built around", "your business, not", "the other way around."],
+      lead: "KYCreatives designs and develops custom business software, web apps and portals, from internal systems, CRM and ERP to workflow automation, around the way you work.",
     },
     offerings: [
       {

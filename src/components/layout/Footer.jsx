@@ -143,15 +143,10 @@ export default function Footer() {
                 <Link to="/about">About</Link>
               </li>
               <li>
-                <Link to="/portfolio">Our Work</Link>
-                <ul role="list" className="footer__sub">
-                  <li>
-                    <Link to="/portfolio">Website Portfolio</Link>
-                  </li>
-                  <li>
-                    <Link to="/portfolio/apps">App Portfolio</Link>
-                  </li>
-                </ul>
+                <Link to="/portfolio">Website Portfolio</Link>
+              </li>
+              <li>
+                <Link to="/portfolio/apps">App Portfolio</Link>
               </li>
               <li>
                 <Link to="/partners">Partners</Link>

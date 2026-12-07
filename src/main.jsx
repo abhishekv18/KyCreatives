@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 
 // Fonts are self-hosted (no third-party request), only the weights the brand uses.
 import "@fontsource/libre-baskerville/400.css";
+import "@fontsource/libre-baskerville/600.css";
 import "@fontsource/dm-sans/400.css";
 import "@fontsource/dm-sans/500.css";
 import "@fontsource/dm-sans/700.css";

@@ -315,7 +315,7 @@ export default function About() {
         kicker="About KYCreatives"
         kickerTone="aqua"
         lines={["Engineers with", "a designer's eye."]}
-        lead="KYCreatives is an international digital development and creative technology company based in Mathura, India. We design and build e-commerce websites, business websites, mobile apps and custom software for businesses worldwide, from the first idea to launch and ongoing support."
+        lead="KYCreatives is an international digital development company based in Mathura, India, building websites, online stores, mobile apps and custom software worldwide."
         art={
           <>
             <Glow />

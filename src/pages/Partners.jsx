@@ -945,7 +945,8 @@ export default function Partners() {
         kicker="Founding partner programme"
         kickerTone="aqua"
         lines={["Build global relationships.", "Earn on the business", "you create."]}
-        lead="Join KYCreatives as an independent founding partner. Introduce businesses that need websites, e-commerce platforms, mobile apps or custom software. You build the relationship and bring the opportunity; our team handles technical discovery, proposals and delivery."
+        smLines={["Build global", "relationships. Earn on", "the business you create."]}
+        lead="Join KYCreatives as an independent founding partner. You introduce businesses that need websites, apps or software; our team handles discovery, proposals and delivery."
         art={
           <>
             <Glow />

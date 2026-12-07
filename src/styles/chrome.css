@@ -900,8 +900,7 @@
   border: 0;
   background: none;
   color: inherit;
-  font: inherit;
-  font-size: var(--fs-meta-sm);
+  font: inherit; /* same size as the copyright line it sits in */
   text-decoration: underline;
   text-decoration-color: var(--line-on-dark);
   text-underline-offset: 3px;
@@ -911,4 +910,22 @@
 
 .footer__cookies:hover {
   color: var(--ky-white);
+}
+
+/* Phones: copyright on one line, Cookie settings under it, clear of the
+   divider above and lined up with the footer columns */
+@media (max-width: 639px) {
+  .footer__base {
+    padding-top: var(--s-3);
+  }
+  .footer__base > .t-meta {
+    line-height: 1.6;
+  }
+  .footer__rights {
+    display: inline;
+  }
+  .footer__cookies {
+    display: block;
+    margin-top: 6px;
+  }
 }

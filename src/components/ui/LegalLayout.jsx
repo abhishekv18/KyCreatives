@@ -6,7 +6,7 @@ import PageHero from "./PageHero";
  * screens and a comfortable measure for the text. `notice` is shown above the
  * content when the text needs review by the company.
  */
-export default function LegalLayout({ title, lines, lead, notice, sections }) {
+export default function LegalLayout({ title, lines, lead, notice, updated, sections }) {
   return (
     <>
       <PageHero kicker={title} lines={lines} lead={lead} className="phero--legal" />
@@ -23,6 +23,7 @@ export default function LegalLayout({ title, lines, lead, notice, sections }) {
             </ol>
           </nav>
           <article className="legal__body">
+            {updated && <p className="legal__updated t-meta">Last updated: {updated}</p>}
             {notice && (
               <div className="legal__notice" role="note">
                 <AlertTriangle size={20} strokeWidth={1.75} aria-hidden="true" />

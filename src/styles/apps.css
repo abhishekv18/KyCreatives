@@ -616,6 +616,24 @@
   }
 }
 
+/* Phones and tablets: the heading, then the website preview, then the
+   list of stores under it */
+@media (max-width: 959px) {
+  .fsites__side {
+    display: contents;
+  }
+  .fsites__head {
+    order: 1;
+  }
+  .fsites__stage {
+    order: 2;
+  }
+  .fsites__tabs[role="list"] {
+    order: 3;
+    margin-top: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fsites__shots img {
     transition: none;

@@ -89,9 +89,6 @@ function HeroStack() {
           <img src={shotSrc(p.slug, "portfolio").src.replace(".webp", "-sm.webp")} alt="" width="640" height="800" />
         </figure>
       ))}
-      <span className="pf-stack__badge pf-stack__badge--b">
-        <i /> Every site is live today
-      </span>
     </div>
   );
 }
@@ -135,7 +132,7 @@ export default function Portfolio() {
         ]}
         kickerTone="aqua"
         lines={["Websites built", "to do real work."]}
-        lead="Explore websites and online stores designed and developed by KYCreatives for businesses across fashion, home decor, wellness, media, real estate and more. Every project brings together thoughtful design, reliable development and a clear purpose."
+        lead="Websites and online stores designed and developed by KYCreatives for fashion, home decor, wellness, media, real estate and more, each built with a clear purpose."
         art={
           <>
             <Glow />

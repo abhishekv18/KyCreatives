@@ -262,7 +262,7 @@ export default function Apps() {
         ]}
         kickerTone="aqua"
         lines={["Apps people", "keep on their phone."]}
-        lead="Explore mobile applications designed and developed by KYCreatives for healthcare, education and everyday needs. From user journeys and interface design to app development and release, we bring the complete product experience together."
+        lead="Mobile apps designed and developed by KYCreatives for healthcare, education and everyday needs, from user journeys and interface design to development and release."
         art={
           <>
             <Glow />

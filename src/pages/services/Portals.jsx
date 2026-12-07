@@ -1,4 +1,4 @@
-import { ShoppingCart, Truck, IdCard, ShieldCheck, Database, Lock } from "lucide-react";
+import { ShoppingCart, Truck, IdCard, ShieldCheck, Database } from "lucide-react";
 import { serviceBySlug } from "../../data/services";
 import { useServiceMeta } from "../../hooks/usePageMeta";
 import {
@@ -8,7 +8,7 @@ import {
   Deliverables,
   ServiceFaq,
   OtherServices,
-  AppCases,
+  PortalCase,
 } from "../../components/service/ServiceBlocks";
 import SplitHeading from "../../components/ui/SplitHeading";
 import ContactCTA from "../../components/ui/ContactCTA";
@@ -19,6 +19,30 @@ import JsonLd from "../../components/seo/JsonLd";
 import { serviceSchema } from "../../lib/serviceSchema";
 
 const service = serviceBySlug.portals;
+
+// The MaaCubs web platform: screens captured from the live site.
+const MAACUBS_PORTAL = {
+  name: "MaaCubs",
+  kind: "Web platform",
+  sector: "Mother and baby healthcare",
+  to: "/portfolio",
+  link: { href: "https://www.maacubs.com/", label: "maacubs.com" },
+  summary:
+    "A doctor-led healthcare platform for mothers and families, with care journeys for every stage, a searchable health library and a portal that brings doctors on board.",
+  built: [
+    "Care journeys for each life stage",
+    "Health library with category search",
+    "Doctor onboarding and credential approval",
+    "Consultations by specialty and language",
+  ],
+  screens: [
+    {
+      src: "/images/work/maacubs-wide-sm.webp",
+      url: "maacubs.com",
+      alt: "MaaCubs web platform home page: India's doctor-led healthcare platform for mother and baby",
+    },
+  ],
+};
 
 const SCHEMA = serviceSchema(service, {
   serviceType: "Custom software development",
@@ -72,12 +96,6 @@ function HeroVisual() {
       <div className="portal-hero__mock" data-reveal="up">
         <PortalMock />
       </div>
-      <span className="portal-hero__chip portal-hero__chip--a" data-reveal="up" data-delay="0.3">
-        <Lock size={14} strokeWidth={1.75} aria-hidden="true" /> Role: Supplier
-      </span>
-      <span className="portal-hero__chip portal-hero__chip--b" data-reveal="up" data-delay="0.45">
-        <ShieldCheck size={14} strokeWidth={1.75} aria-hidden="true" /> Approval needed: Purchasing
-      </span>
       <ConceptLabel>Concept screen</ConceptLabel>
     </div>
   );
@@ -191,10 +209,10 @@ export default function Portals() {
           </ul>
         </div>
       </section>
-      <AppCases
-        slugs={["achievam"]}
+      <PortalCase
+        item={MAACUBS_PORTAL}
         title={["Software we have", "designed and built."]}
-        lead="An exam-preparation platform with test series, practice papers and instructor browsing, designed and built by our team."
+        lead="A doctor-led healthcare platform with care journeys, a health library and doctor onboarding, designed and built by our team."
       />
       <Deliverables items={service.deliverables} tone="violet" title={["From process map", "to trained team."]} />
       <ServiceFaq faqs={service.faqs} />

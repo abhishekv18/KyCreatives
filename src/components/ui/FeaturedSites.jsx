@@ -29,12 +29,14 @@ export default function FeaturedSites({ slugs }) {
     <section className="fsites" data-tone="light" aria-labelledby="fsites-title">
       <div className="container fsites__grid" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
         <div className="fsites__side">
-          <p className="kicker t-meta">Featured</p>
-          <h2 id="fsites-title" className="fsites__title">
-            Stores that sell{" "}
-            <br />
-            <span>every day.</span>
-          </h2>
+          <div className="fsites__head">
+            <p className="kicker t-meta">Featured</p>
+            <h2 id="fsites-title" className="fsites__title">
+              Stores that sell{" "}
+              <br />
+              <span>every day.</span>
+            </h2>
+          </div>
           <ol role="list" className="fsites__tabs">
             {items.map((p, k) => (
               <li key={p.slug}>

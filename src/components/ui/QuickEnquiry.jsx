@@ -4,6 +4,7 @@ import { AlertCircle, Send, ShieldCheck, Check } from "lucide-react";
 import Toast, { formErrorToast } from "./Toast";
 import LaptopSlides from "./LaptopSlides";
 import { Qmark } from "./SplitHeading";
+import { fitEm } from "../../lib/textFit";
 import { ENQUIRY_EMAIL, sendEnquiry } from "../../lib/enquiry";
 
 const EMPTY = { name: "", email: "", phone: "", message: "", other: "" };
@@ -135,7 +136,7 @@ export default function QuickEnquiry({
       <div className="container qe__grid">
         <div className="qe__intro">
           <p className="kicker t-meta">{kicker}</p>
-          <h2 id={id("title")} className="qe__title">
+          <h2 id={id("title")} className="qe__title" style={{ "--fit": fitEm(lines) }}>
             <Qmark text={lines[0]} />{" "}
             <br />
             <span>

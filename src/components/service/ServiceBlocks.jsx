@@ -238,6 +238,95 @@ export function AppCases({ slugs, title = ["Case studies"], lead }) {
   );
 }
 
+/**
+ * A web platform shown as layered browser windows (the main screen in front,
+ * two more pages of the same product behind), with the story beside it.
+ * Shares the case-study card styles with AppCases.
+ */
+export function PortalCase({ item, title = ["Case studies"], lead }) {
+  const [front, ...back] = item.screens;
+  return (
+    <section className="acases section on-dark" data-tone="dark" aria-labelledby="pcase-title">
+      <div className="container">
+        <div className="rwork__head">
+          <p className="kicker kicker--aqua t-meta">Case study</p>
+          <div id="pcase-title">
+            <SplitHeading className="rwork__title" lines={title} />
+          </div>
+          {lead && (
+            <p className="rwork__lead" data-reveal="up">
+              {lead}
+            </p>
+          )}
+        </div>
+        <ul role="list" className="acases__list">
+          <li className="acases__item acases__item--portal" data-reveal="up">
+            <div className="pcase__media">
+              {back.map((s, i) => (
+                <figure key={s.src} className={`pcase__win pcase__win--b${i + 1}`} aria-hidden="true">
+                  <span className="pcase__bar">
+                    <i />
+                    <i />
+                    <i />
+                    <span>{s.url}</span>
+                  </span>
+                  <img src={s.src} alt="" width="720" height="450" loading="lazy" decoding="async" />
+                </figure>
+              ))}
+              <figure className="pcase__win pcase__win--front">
+                <span className="pcase__bar" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                  <span>{front.url}</span>
+                </span>
+                <img
+                  src={front.src}
+                  srcSet={`${front.src} 720w, ${front.src.replace("-sm.webp", ".webp")} 1440w`}
+                  sizes="(min-width: 960px) 560px, 92vw"
+                  alt={front.alt}
+                  width="720"
+                  height="450"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+            <div className="acases__body">
+              <p className="acases__sector t-meta">
+                {item.kind} / {item.sector}
+              </p>
+              <h3 className="acases__name">
+                <Link to={item.to}>{item.name}</Link>
+              </h3>
+              <p className="acases__summary">{item.summary}</p>
+              <ul role="list" className="acases__built">
+                {item.built.map((b) => (
+                  <li key={b}>
+                    <Check size={15} strokeWidth={2} aria-hidden="true" />
+                    {b}
+                  </li>
+                ))}
+              </ul>
+              <div className="acases__links">
+                <Link to={item.to} className="acases__link">
+                  See it in our portfolio<span className="sr-only">: {item.name}</span>
+                  <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+                </Link>
+                <a className="acases__store" href={item.link.href} target="_blank" rel="noopener noreferrer">
+                  Visit {item.link.label}
+                  <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export function RelatedWork({ slugs, title = ["Work in this area"], lead }) {
   if (!slugs?.length) return null;
   return (

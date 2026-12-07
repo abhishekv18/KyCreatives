@@ -14,6 +14,7 @@ export default function PageHero({
   breadcrumb,
   kickerTone,
   lines,
+  smLines,
   lead,
   aside,
   art,
@@ -59,7 +60,7 @@ export default function PageHero({
           ) : (
             kicker && <p className={`kicker ${kickerTone ? `kicker--${kickerTone}` : ""} t-meta`}>{kicker}</p>
           )}
-          <SplitHeading as="h1" className="phero__title" lines={lines} />
+          <SplitHeading as="h1" className="phero__title" lines={lines} smLines={smLines} />
           {lead && (
             <p className="t-lead phero__lead" data-reveal="up" data-delay="0.2">
               {lead}

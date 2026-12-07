@@ -3,9 +3,11 @@ import LegalLayout from "../components/ui/LegalLayout";
 import { company } from "../data/site";
 
 /*
-  Content carried over from the Privacy Policy published on kycreatives.com,
-  reorganised for readability. Wording is condensed but the substance is kept.
-  The review notice lists points the company should confirm before launch.
+  Based on the Privacy Policy published on kycreatives.com, reorganised for
+  readability and brought in line with what this website actually does:
+  forms send through Web3Forms (with a copy to the team's Google Sheet), and
+  Google Tag Manager loads with Consent Mode defaults set to denied, so
+  analytics and advertising cookies are used only after the visitor accepts.
 */
 const sections = [
   {
@@ -18,8 +20,8 @@ const sections = [
           information when you use this website, and tells you about your privacy rights and how the law protects you.
         </p>
         <p>
-          We use your personal data to provide and improve the website. By using the website, you agree to the
-          collection and use of information in accordance with this policy.
+          KYCreatives is responsible for the personal data described here. We use it to answer your enquiries, provide
+          our services and improve the website. We collect only what we need for those purposes.
         </p>
       </>
     ),
@@ -39,7 +41,7 @@ const sections = [
           <dt>Cookies</dt>
           <dd>Small files placed on your device by a website, containing details of your browsing on that website.</dd>
           <dt>Country</dt>
-          <dd>Uttar Pradesh, India.</dd>
+          <dd>India.</dd>
           <dt>Device</dt>
           <dd>Any device that can access the website, such as a computer, mobile phone or tablet.</dd>
           <dt>Personal data</dt>
@@ -63,43 +65,63 @@ const sections = [
     title: "Data we collect",
     body: (
       <>
-        <h3 className="legal__h3">Personal data</h3>
+        <h3 className="legal__h3">Information you give us</h3>
         <p>
-          While you use the website, we may ask you to provide information that can be used to contact or identify you.
-          This may include your email address, your first and last name, and your phone number.
+          When you send an enquiry, request a consultation or apply to our partner program, we collect what you enter in
+          the form: usually your name, email address and phone number, and any details you add about your business,
+          project, budget or timeline. We also note the page the form was sent from.
+        </p>
+        <p>
+          If you contact us by email, phone or WhatsApp instead, we receive the details you choose to share in that
+          message or call.
         </p>
         <h3 className="legal__h3">Usage data</h3>
         <p>
-          Usage data may be collected automatically. It may include your device&rsquo;s IP address, browser type and
-          version, the pages you visit, the time and date of your visit, the time spent on those pages, unique device
-          identifiers and other diagnostic data. When you use a mobile device, it may also include the type of device,
-          its operating system and the type of mobile browser.
+          If you accept cookies, Google tags record how the website is used: for example the pages you visit, how long
+          you stay, the type of device and browser, your approximate location and how you arrived. We also record when a
+          form is sent or a phone, email or WhatsApp link is used, without the content of your message.
+        </p>
+        <p>
+          If you decline or have not chosen yet, analytics and advertising cookies are not used. Google may still
+          receive limited signals without cookies, such as that a page was viewed, which do not identify you.
+        </p>
+        <h3 className="legal__h3">Technical data</h3>
+        <p>
+          Like any website, our hosting provider receives technical information when your browser requests a page,
+          such as your IP address, browser type and the time of the request. It is used to deliver the website and keep
+          it secure.
         </p>
       </>
     ),
   },
   {
     id: "cookies",
-    title: "Cookies and tracking technologies",
+    title: "Cookies and similar technologies",
     body: (
       <>
         <p>
-          The policy published on our current website states that we may use cookies and similar technologies, such as
-          web beacons, to track activity and store certain information. You can set your browser to refuse cookies or to
-          warn you when a cookie is being sent. If you refuse cookies, some parts of the website may not work.
+          A short cookie notice appears when you first visit. The website sets no cookies of its own. Until you choose
+          &ldquo;Accept&rdquo;, analytics and advertising cookies stay switched off (Google Consent Mode), and if you
+          choose &ldquo;Decline&rdquo;, they stay off.
+          You can change your choice at any time with &ldquo;Cookie settings&rdquo; in the footer.
         </p>
-        <p>The categories described are:</p>
         <ul>
           <li>
-            <strong>Necessary cookies</strong> (session): needed to provide the website and its features.
+            <strong>Your cookie choice</strong>: saved in your browser&rsquo;s local storage (not a cookie) so we do not
+            ask again on every visit.
           </li>
           <li>
-            <strong>Cookie acceptance cookies</strong> (persistent): remember whether you have accepted cookies.
+            <strong>Notice shown</strong>: a flag kept for the current visit only, so the cookie notice appears once per
+            visit rather than on every page.
           </li>
           <li>
-            <strong>Functionality cookies</strong> (persistent): remember choices such as language preferences.
+            <strong>Analytics and advertising cookies</strong> (only after you accept): set by Google Tag Manager and the
+            Google tags it loads, to measure visits and the performance of our campaigns.
           </li>
         </ul>
+        <p>
+          You can also block or delete cookies in your browser settings. The website still works if you do.
+        </p>
       </>
     ),
   },
@@ -108,21 +130,40 @@ const sections = [
     title: "How we use your personal data",
     body: (
       <>
-        <p>We may use personal data to:</p>
+        <p>We use personal data to:</p>
         <ul>
-          <li>provide, maintain and monitor the website;</li>
-          <li>perform a contract for products or services you have bought or asked for;</li>
-          <li>contact you by email, phone, SMS or similar about updates and services you asked about;</li>
+          <li>reply to your enquiry and discuss your project;</li>
+          <li>prepare proposals and deliver the services you ask us for;</li>
+          <li>contact you by email, phone or WhatsApp about your request or an ongoing project;</li>
+          <li>review partner program applications;</li>
+          <li>understand how the website is used and improve it, where you have accepted cookies;</li>
+          <li>meet our legal obligations.</li>
+        </ul>
+        <p>We do not sell your personal data.</p>
+      </>
+    ),
+  },
+  {
+    id: "service-providers",
+    title: "Service providers",
+    body: (
+      <>
+        <p>We use a small number of trusted services to run the website:</p>
+        <ul>
           <li>
-            send you news and information about similar services, unless you have opted out of receiving them;
+            <strong>Vercel</strong> hosts the website and delivers its pages.
           </li>
-          <li>attend to and manage your requests;</li>
-          <li>evaluate a merger, sale or similar transfer of our business, if that happens;</li>
-          <li>analyse usage, measure campaigns and improve our website and services.</li>
+          <li>
+            <strong>Web3Forms</strong> delivers each form submission to our inbox, {company.email}.
+          </li>
+          <li>
+            <strong>Google</strong>: a copy of each submission is saved to a Google Sheet that only our team can access,
+            and Google Tag Manager runs the analytics described above when you accept cookies.
+          </li>
         </ul>
         <p>
-          We may share personal information with service providers, with affiliates and business partners, in
-          connection with a business transfer, or with your consent.
+          Links to WhatsApp, Google Maps and our social media pages open those services, which handle your data under
+          their own privacy policies.
         </p>
       </>
     ),
@@ -146,13 +187,21 @@ const sections = [
   },
   {
     id: "your-rights",
-    title: "Deleting your data",
+    title: "Your rights",
     body: (
-      <p>
-        You have the right to ask us to delete personal data we hold about you, or to access or correct it. Contact us
-        using the details below. We may need to keep some information where we have a legal obligation or lawful basis
-        to do so.
-      </p>
+      <>
+        <p>You can ask us to:</p>
+        <ul>
+          <li>tell you what personal data we hold about you and how we use it;</li>
+          <li>correct or complete data that is inaccurate or out of date;</li>
+          <li>delete your personal data;</li>
+          <li>stop using your data where you previously gave consent, such as for analytics cookies.</li>
+        </ul>
+        <p>
+          To make a request or raise a concern, contact us using the details below. We will reply as soon as we can. We
+          may need to confirm your identity first, and we may keep some information where the law requires us to.
+        </p>
+      </>
     ),
   },
   {
@@ -191,8 +240,9 @@ const sections = [
     title: "Children's privacy",
     body: (
       <p>
-        The website is not directed at anyone under 13, and we do not knowingly collect personal data from children
-        under 13. If you believe a child has given us personal data, contact us and we will take steps to remove it.
+        The website is meant for businesses and is not directed at children under 18. We do not knowingly collect
+        personal data from children. If you believe a child has given us personal data, contact us and we will remove
+        it.
       </p>
     ),
   },
@@ -211,9 +261,8 @@ const sections = [
     title: "Changes to this policy",
     body: (
       <p>
-        We may update this policy from time to time. We will post the new policy on this page and let you know by email
-        and/or a prominent notice on the website before the change takes effect, updating the &ldquo;last
-        updated&rdquo; date. Please review this policy periodically.
+        We may update this policy from time to time, for example when we add a new service to the website. The current
+        version is always published on this page, with the date it was last updated at the top.
       </p>
     ),
   },
@@ -239,20 +288,7 @@ export default function PrivacyPolicy() {
       title="Privacy Policy"
       lines={["Privacy Policy"]}
       lead="How we collect, use and protect personal information when you use this website."
-      notice={
-        <>
-          <p>
-            <strong>For KYCreatives to review before launch.</strong> This text is carried over from the Privacy Policy
-            on the current kycreatives.com website, reorganised for readability. Please confirm it still reflects your
-            practices and add an effective date.
-          </p>
-          <p>
-            Note for review: this rebuilt site has no user accounts, does not set cookies of its own and uses no
-            analytics. Its contact form opens the visitor&rsquo;s own email app and does not store or send data. It
-            keeps one small session flag in the browser so the opening animation is not repeated.
-          </p>
-        </>
-      }
+      updated="7 December 2026"
       sections={sections}
     />
   );

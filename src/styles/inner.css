@@ -121,15 +121,29 @@
   gap: clamp(0.75rem, 2vw, 1rem);
   justify-items: start;
   min-width: 0;
+  /* the heading measures itself against this column */
+  container-type: inline-size;
 }
 
+/* Hero H1: each set line stays on one row (at most three lines on any
+   screen), and the type is as large as the column allows, up to the usual
+   H1 size. --fit is the longest line in em, set by PageHero. */
 .phero__title {
   font-family: var(--font-display);
-  font-size: var(--fs-h1);
+  font-size: min(var(--h1-max, var(--fs-h1)), calc(100cqi / var(--fit, 12)));
   line-height: var(--lh-h1);
   letter-spacing: var(--ls-h1);
-  max-width: var(--measure-heading);
-  text-wrap: balance;
+  max-width: none;
+}
+
+.phero__title .split-line > span {
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .phero__title {
+    font-size: min(var(--h1-max, var(--fs-h1)), calc(100cqi / var(--fit-sm, var(--fit, 12))));
+  }
 }
 
 .phero__lead {

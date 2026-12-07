@@ -466,6 +466,40 @@ html.motion-ok .split-line > span {
   display: inline-block;
 }
 
+/* Split headings: every set line stays on one row and spans the heading's
+   width as far as its size allows. A line too long for the column scales
+   down to fit (--fit is the longest line in em, set by SplitHeading), so a
+   heading never breaks into ragged fragments bunched on the left. */
+.split-fit {
+  container-type: inline-size;
+  justify-self: stretch;
+  /* the set lines are the measure; an older max-width would only shrink the type */
+  max-width: none !important;
+}
+
+.split-fit > .split-line {
+  font-size: min(1em, calc(100cqi / var(--fit, 99)));
+}
+
+.split-fit .split-line > span {
+  white-space: nowrap;
+}
+
+/* phone line breaks, where a heading has them */
+.split-fit > .split-line--sm {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .split-fit:has(> .split-line--sm) > .split-line--lg {
+    display: none;
+  }
+  .split-fit > .split-line--sm {
+    display: block;
+    font-size: min(1em, calc(100cqi / var(--fit-sm, 99)));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
