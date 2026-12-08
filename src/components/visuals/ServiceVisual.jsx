@@ -44,9 +44,9 @@ export default function ServiceVisual({ slug, compact = false }) {
       return (
         <div className="sv sv--portals">
           <PortalMock />
-          <p className="sv__cap">
+          {/* <p className="sv__cap">
             <ConceptLabel>Concept screen</ConceptLabel>
-          </p>
+          </p> */}
         </div>
       );
     case "marketing":
