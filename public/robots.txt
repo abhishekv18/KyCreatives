@@ -1,4 +1,25 @@
+# KYCreatives: every public page is open to search engines and AI search
+# crawlers. Marketing and Design pages carry their own noindex tag.
+
 User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
 Allow: /
 
 Sitemap: https://www.kycreatives.com/sitemap.xml

@@ -12,6 +12,9 @@
      so dates move only when content does.
 
   To add a page: add its route in src/routes.jsx and an entry in PAGES below.
+  The build stops if a route is missing from PAGES, if a page renders without
+  its own <h1>, or if two pages render the same content, so the sitemap and
+  the HTML crawlers receive always match the live routes.
 */
 import fs from "node:fs";
 import path from "node:path";
@@ -91,13 +94,31 @@ function write(rel, content) {
 }
 
 const template = fs.readFileSync(path.join(DIST, "index.html"), "utf8");
+if (!template.includes('<div id="root"></div>')) {
+  throw new Error("dist/index.html is not the fresh Vite shell (it was already pre-rendered). Run the full `npm run build`.");
+}
+
+// Every real page route must be listed above, so a new page can never be
+// missing from the pre-rendered HTML or the sitemap. Redirect routes
+// (<Navigate>) and the catch-all are skipped.
+const routeSrc = fs.readFileSync(path.resolve("src/routes.jsx"), "utf8");
+const routePaths = [...routeSrc.matchAll(/\{\s*path:\s*"([^"]+)",\s*element:\s*<P\./g)].map((m) => m[1]).filter((p) => p !== "*");
+const missing = routePaths.filter((p) => !PAGES.some((page) => page.path === p));
+if (missing.length) throw new Error(`Add these routes to PAGES in scripts/prerender.mjs: ${missing.join(", ")}`);
 const vite = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "error" });
 const sitemap = [];
 try {
   const { render } = await vite.ssrLoadModule("/src/entry-server.jsx");
 
-  for (const page of PAGES) {
+  const seen = new Map();
+  // the home page is written last, because its file is also the template
+  const order = [...PAGES.filter((p) => p.path !== "/"), ...PAGES.filter((p) => p.path === "/")];
+  for (const page of order) {
     const result = await render(page.path);
+    if (!/<h1[\s>]/.test(result.html)) throw new Error(`${page.path} rendered without an <h1>`);
+    const main = result.html.match(/<main[\s\S]*<\/main>/)?.[0] ?? result.html;
+    if (seen.has(main)) throw new Error(`${page.path} rendered the same content as ${seen.get(main)}`);
+    seen.set(main, page.path);
     // about.html etc.; the host serves them at /about (cleanUrls in vercel.json)
     const file = page.path === "/" ? "index.html" : `${page.path.slice(1)}.html`;
     write(file, pageHtml(template, result));
@@ -107,12 +128,15 @@ try {
   }
 
   // the not-found page, served by the host with a 404 status
-  write("404.html", pageHtml(template, await render("/404")));
+  // no canonical on the not-found page: it is not a URL of its own
+  write("404.html", pageHtml(template, await render("/404")).replace(/\s*<link rel="canonical" href="[^"]*" \/>/, ""));
   console.log("prerendered 404.html");
 } finally {
   await vite.close();
 }
 
+const rank = (p) => PAGES.findIndex((x) => x.path === p.path);
+sitemap.sort((a, b) => rank(a) - rank(b));
 const urls = sitemap
   .map((p) =>
     [
